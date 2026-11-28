@@ -147,6 +147,15 @@
  .nav button{background:var(--card);border:none;color:#ddd;border-radius:8px;padding:8px 0;font-size:18px;cursor:pointer;margin:0}
  .nav button:hover{background:var(--card2);color:#fff}
  #review{font-size:13px;color:#cfcbc0;margin-top:8px;line-height:1.5}
+ .rvprog{padding:6px 0}.rvbar{height:6px;background:#3c3a37;border-radius:3px;margin-top:6px;overflow:hidden}.rvbar i{display:block;height:100%;background:#81b64c}
+ .rvmv{background:#2b2926;border-radius:8px;padding:9px 10px;margin-bottom:8px;font-size:13.5px;line-height:1.45;min-height:40px}
+ .rvhd{display:flex;align-items:center;gap:7px;margin-bottom:4px;font-size:14.5px}.rvev{margin-left:auto;font-weight:700;color:#bab9b8}
+ .rvic{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;color:#fff;font-weight:800;font-size:12px;padding:0 3px;box-sizing:border-box}
+ .rvic.sm{min-width:17px;height:17px;font-size:10px;vertical-align:middle}
+ .rvnav{display:flex;gap:6px;margin-bottom:6px}.rvnav button{flex:1;background:#3c3a37;color:#fff;border:0;border-radius:6px;padding:6px;cursor:pointer;font-size:12.5px}
+ #rvgraph{width:100%;height:64px;border-radius:5px;cursor:pointer;display:block;margin-bottom:8px}
+ .rvtab{width:100%;border-collapse:collapse;font-size:13px}.rvtab td,.rvtab th{padding:3px 4px;text-align:center}.rvtab td:first-child{text-align:left}.rvtab th{font-weight:700;color:#fff}
+ .rvacc{font-size:18px;color:#fff;background:#3c3a37;border-radius:5px;padding:1px 7px}
  #review b.b3{color:#e0413a}#review b.b2{color:#ec8a3a}#review b.b1{color:#e8c44a}
  .bwrap{display:flex;gap:6px}
  #evalbar{display:none;position:relative;width:22px;border-radius:4px;overflow:hidden;background:#403d39;flex:none}
@@ -1182,8 +1191,12 @@ class Chess {
     else if (m.summon) s = (m.summon === "N" ? "♞@" : m.summon === "Ь" ? "♔@" : "♟@") + sqName(m.to);
     else if (m.swap) s = t + "⇄" + sqName(m.to);
     else if (t === "K" && Math.abs(m.to - m.from) === 2 && !this.c960) s = m.to > m.from ? "O-O" : "O-O-O";
-    else if (t === "A" || t === "G") // Evolution: P+ = Pawn+, GP = Grand pawn; ↺ = captured without moving
-      s = (t === "A" ? "P+" : "GP") + (this.b[m.to] ? "x" : "") + sqName(m.to) + (m.stay ? "↺" : "") + (m.promo ? "=" + m.promo.toUpperCase() : "");
+    else if (t === "A" || t === "G") { // Evolution: P+ = Pawn+, GP = Grand pawn; ↺ = captured without moving
+      const others = this.legal().filter(o => o.to === m.to && o.from !== m.from && this.b[o.from] === p && !!o.stay === !!m.stay);
+      let dis = ""; // which one, when two of them can go there (GPcxd5)
+      if (others.length) dis = !others.some(o => fileOf(o.from) === fileOf(m.from)) ? "abcdefgh"[fileOf(m.from)] : !others.some(o => rankOf(o.from) === rankOf(m.from)) ? String(rankOf(m.from) + 1) : sqName(m.from);
+      s = (t === "A" ? "P+" : "GP") + dis + (this.b[m.to] ? "x" : "") + sqName(m.to) + (m.stay ? "↺" : "") + (m.promo ? "=" + m.promo.toUpperCase() : "");
+    }
     else {
         const cap = !!this.b[m.to] || (t === "P" && m.to === this.ep) || m.jcap >= 0;
       if (t === "P") s = (cap ? "abcdefgh"[fileOf(m.from)] + "x" : "") + sqName(m.to) + (m.promo ? "=" + m.promo.toUpperCase() : "");
@@ -1733,7 +1746,8 @@ function evoFeatures(g) { // the same terms as evalEvo, as White-minus-Black fea
   for (const k in F) if (!F[k]) delete F[k];
   return F;
 }
-function searchEvo(g, level, ms) {
+// opt (game review): { only: Set of UCI root moves to score, exact: every root move gets a full-window (exact) score }
+function searchEvo(g, level, ms, opt) {
   const t0 = Date.now(), INF = 1e9, MATE = 100000;
   // Strength by level: search depth, random noise on the move scores, and (below 2000) human-like blunders
   const maxD = level < 1000 ? 1 : level < 1400 ? 2 : level < 1800 ? 3 : level < 2100 ? 4 : 40, noise = Math.max(0, (2200 - level) / 5);
@@ -1819,15 +1833,16 @@ function searchEvo(g, level, ms) {
   }
   // root: every move and every evolution choice; exact scores so weaker levels can pick among near-best moves
   const us = g.turn, root = [];
-  for (const m of g.pseudo()) { const u = g._apply(m); const ok = legalAfter(us); g._undo(u); if (ok) root.push([m, 0]); }
+  for (const m of g.pseudo()) { if (opt && opt.only && !opt.only.has(g.uci(m))) continue; const u = g._apply(m); const ok = legalAfter(us); g._undo(u); if (ok) root.push([m, 0]); }
   if (!root.length) return { move: null, depth: 0, nodes: 0, ranked: [] };
+  const exact = !!(noise || (opt && opt.exact));
   path[0] = hash();
   let done = [], depth = 0;
   for (let d = 1; d <= maxD && !stop; d++) {
     const sc = []; let a = -INF;
     for (const [m] of root) {
       const u = g._apply(m); let v;
-      if (noise || !sc.length) v = -ab(d - 1, -INF, INF, 1, true);
+      if (exact || !sc.length) v = -ab(d - 1, -INF, INF, 1, true);
       else { v = -ab(d - 1, -a - 1, -a, 1, true); if (!stop && v > a) v = -ab(d - 1, -INF, -a, 1, true); }
       g._undo(u); if (stop) break;
       sc.push([m, v]); if (v > a) a = v;
@@ -2524,7 +2539,7 @@ function draw(){const B=$('board');B.innerHTML='';const rv=reviewOn(),n=rv?view:
   for(;i<sn.length;i+=2)h+='<div class="mr"><span class="n">'+(f0+Math.floor((i+(bf?1:0))/2))+'.</span>'+ms(i)+ms(i+1)+'</div>'}
  mv.innerHTML=h;mv.classList.toggle('rv',rv);
  if(rv){const c=mv.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest'});else if(view==0)mv.scrollTop=0}else mv.scrollTop=1e9;
- $('nav').style.display=rv?'grid':'none';evalUI(wb);explainUI();abilUI();evoBrUI();
+ $('nav').style.display=rv?'grid':'none';evalUI(wb);explainUI();abilUI();evoBrUI();if(rv&&RV.evo)evoRevUI();
  drawClocks()}
 // Evolution: a Tree button in the game buttons opens the Evolution tree
 function evoBrUI(){const el=$('evotr');if(!el)return;el.style.display=S&&S.rule=='evo'?'':'none';el.onclick=()=>evoTree()}
@@ -2586,7 +2601,7 @@ $('board').addEventListener('pointerup',e=>{if(e.button!=2||!RCL)return;const t=
 function wp(e){if(!e)return null;const cp=e.mate!=null?((e.mate||e.win)>0?1000:-1000):Math.max(-1000,Math.min(1000,e.cp));return 50+50*(2/(1+Math.exp(-0.00368208*cp))-1)}
 function cls(n){const a=RV.ev[n-1],b=RV.ev[n];if(!a||!b)return 0;const w=n%2==1,d=w?wp(a)-wp(b):wp(b)-wp(a);return d>=30?3:d>=20?2:d>=10?1:0}
 const GL=['','?!','?','??'];
-function glyph(n){const c=cls(n);return c?'<span class="g b'+c+'">'+GL[c]+'</span>':''}
+function glyph(n){if(RV.evo){const k=RV.evo.cl[n];return k&&['brilliant','great','inaccuracy','mistake','miss','blunder'].includes(k)?'<span class="g" style="color:'+RVL[k][1]+'">'+RVL[k][0]+'</span>':''}const c=cls(n);return c?'<span class="g b'+c+'">'+GL[c]+'</span>':''}
 function evTxt(e){if(!e)return '';if(e.mate!=null)return e.mate==0?'#':'M'+Math.abs(e.mate);const v=e.cp/100;return (Math.abs(v)<10?Math.abs(v).toFixed(1):Math.round(Math.abs(v)))}
 function evalUI(wb){const bar=$('evalbar');const rv=reviewOn()&&(IMG.sf||S&&S.rule=='evo')&&!(GAME&&GAME.lib&&!$('explain').checked);bar.style.display=rv?'block':'none';if(!rv)return;
  const e=RV.ev[view];bar.classList.toggle('fl',!wb);
@@ -2597,25 +2612,121 @@ function sfEval(ucis){return new Promise(res=>{let sc=null,best=null;
   if(l.startsWith('bestmove')){SFh=null;best=l.split(' ')[1];res({sc,best:best&&best!='(none)'?best:null})}};
  SF.postMessage(sfPos(ucis));SF.postMessage('go depth 14 movetime 600')})}
 // Evolution: Stockfish can't play it, so HumanBot's own Evolution engine (full strength) checks the game in a worker
+// ---- Evolution game review (like a full chess.com review): every position is searched at full strength; the move played
+// and the best move are scored together at the same depth, so the labels compare like with like.
+// Labels from the drop in winning chances (win%): best 0 · excellent ≤2 · good ≤5 · inaccuracy ≤10 · mistake ≤20 · blunder >20;
+// great = the only good move; brilliant = a working sacrifice; miss = not punishing the opponent's mistake.
 let EVW=null;
+function EVO_REVIEW_WORKER(){ // runs inside the worker (after the engine code)
+ const MATE=100000,ROY="KКГЛПЙЫЇЗЪ",val=p=>p&&!ROY.includes(p.toUpperCase())?(VAL[p.toUpperCase()]||0):0;
+ const mat=(g,side)=>{let s=0;for(const p of g.b)if(p)s+=(isWhite(p)===(side==="w")?1:-1)*val(p);return s};
+ const capOf=(g,m)=>{const c=[],b=g.b;if(b[m.to]&&colorOf(b[m.to])!==g.turn)c.push(b[m.to]);if(m.jcap>=0&&b[m.jcap])c.push(b[m.jcap]);if(m.jcap2>=0&&b[m.jcap2])c.push(b[m.jcap2]);
+  if(b[m.from]&&b[m.from].toUpperCase()==="P"&&m.to===g.ep&&!b[m.to])c.push(g.turn==="w"?"p":"P");return c};
+ const scoreMap=(g,r)=>{const o={};for(const [m,v] of r.ranked)o[g.uci(m)]=v;return o};
+ onmessage=e=>{const d=e.data,g=new Chess(undefined,"evo");if(d.setup)g.setFen(d.setup);for(const u of d.ucis)g.push(g.fromUci(u));
+  const L=g.legal(),out={id:d.id,white:g.turn==="w",n:L.length,mat:mat(g,g.turn),chk:g.inCheck()};
+  if(!L.length){out.end=g.inCheck()?"mate":"stalemate";postMessage(out);return}
+  const o=g.outcome();if(o){out.end=o.winner?"win":"draw";out.winner=o.winner||null;postMessage(out);return}
+  const r=searchEvo(g.clone(),2400,d.ms),bu=g.uci(r.move),bm=g.fromUci(bu);
+  Object.assign(out,{best:bu,bestSan:g.san(bm),bs:r.ranked[0][1],bestCap:capOf(g,bm),bestEvo:bm.evo||null,depth:r.depth});
+  if(d.played){const pm=g.fromUci(d.played);
+   Object.assign(out,{cap:pm?capOf(g,pm):[],evo:pm&&pm.evo||null,stay:!!(pm&&pm.stay),summon:pm&&pm.summon||null});
+   if(d.played===bu){out.ps=out.bs;const sec=r.ranked[1]&&g.uci(r.ranked[1][0]);
+    if(sec&&L.length>1){const s=scoreMap(g,searchEvo(g.clone(),2400,d.ms*0.6,{only:new Set([bu,sec]),exact:true}));if(s[bu]!=null){out.bs=out.ps=s[bu]}if(s[sec]!=null)out.s2=s[sec]}}
+   else{const s=scoreMap(g,searchEvo(g.clone(),2400,d.ms*0.7,{only:new Set([bu,d.played]),exact:true}));if(s[bu]!=null)out.bs=s[bu];out.ps=s[d.played]!=null?s[d.played]:out.bs-300}}
+  postMessage(out)}}
 function evoWorker(){if(EVW)return EVW;const eng=document.getElementById('eng');if(!eng)return null;
- const wk='onmessage=e=>{const d=e.data,g=new Chess(undefined,"evo");if(d.setup)g.setFen(d.setup);for(const u of d.ucis)g.push(g.fromUci(u));'+
-  'const L=g.legal(),W=g.turn==="w";if(!L.length){postMessage({id:d.id,sc:g.inCheck()?{mate:0,win:W?-1:1}:{cp:0},white:W});return}'+
-  'const o=g.outcome();if(o){postMessage({id:d.id,sc:{cp:o.winner==="w"?3000:o.winner==="b"?-3000:0},white:W,abs:1});return}'+
-  'const r=searchEvo(g.clone(),2400,d.ms),v=r.ranked.length?r.ranked[0][1]:0;'+
-  'postMessage({id:d.id,sc:Math.abs(v)>50000?{mate:(v>0?1:-1)*Math.max(1,Math.ceil((100000-Math.abs(v))/2))}:{cp:Math.round(v)},white:W,best:g.uci(r.move)})}';
- EVW=new Worker(URL.createObjectURL(new Blob([eng.textContent+'\n'+wk],{type:'text/javascript'})));EVW.q={};EVW.n=0;
+ EVW=new Worker(URL.createObjectURL(new Blob([eng.textContent+'\n('+EVO_REVIEW_WORKER.toString()+')()'],{type:'text/javascript'})));EVW.q={};EVW.n=0;
  EVW.onmessage=e=>{const f=EVW.q[e.data.id];delete EVW.q[e.data.id];if(f)f(e.data)};return EVW}
-function evoEval(ucis,ms){const w=evoWorker();if(!w)return Promise.resolve(null);const id=++w.n;return new Promise(res=>{w.q[id]=res;w.postMessage({id,ucis,setup:S&&S.setup,ms})})}
-async function evoAnalyse(){const tok=++RV.tok,us=S.ucis.slice(),N=us.length;RV.ev=[];RV.best=[];
+function evoEval(ucis,played,ms){const w=evoWorker();if(!w)return Promise.resolve(null);const id=++w.n;return new Promise(res=>{w.q[id]=res;w.postMessage({id,ucis,played,setup:S&&S.setup,ms})})}
+const RVL={brilliant:['!!','#1baca6','Brilliant'],great:['!','#5c8bb0','Great move'],best:['★','#81b64c','Best move'],excellent:['👍','#96bc4b','Excellent'],good:['✓','#97af8b','Good'],
+ inaccuracy:['?!','#f7c631','Inaccuracy'],mistake:['?','#e6912c','Mistake'],miss:['✗','#ff7769','Miss'],blunder:['??','#fa412d','Blunder'],forced:['□','#97af8b','Forced']};
+const RVORDER=['brilliant','great','best','excellent','good','inaccuracy','mistake','miss','blunder'];
+const evMateN=v=>Math.max(1,Math.ceil((100000-Math.abs(v))/2));
+const evCp=v=>v==null?0:Math.abs(v)>50000?(v>0?10000:-10000):v; // side-to-move centipawns (mates as ±100 pawns)
+const winP=v=>{const c=Math.max(-1000,Math.min(1000,evCp(v)));return 50+50*(2/(1+Math.exp(-0.00368208*c))-1)};
+// game rating from accuracy; calibrated on reviewed games (bots at 900 ≈ 55%, 1500 ≈ 86%, 2400 ≈ 99%; people around 1200 ≈ 50%)
+function rvElo(a){const P=[[0,200],[30,400],[45,1000],[55,1350],[65,1650],[75,1950],[85,2250],[95,2600],[100,2850]];
+ for(let i=1;i<P.length;i++)if(a<=P[i][0]){const [x0,y0]=P[i-1],[x1,y1]=P[i];return Math.round((y0+(y1-y0)*(a-x0)/(x1-x0))/50)*50}return 2850}
+function rvPName(p){if(!p)return 'piece';const t=p.toUpperCase(),b={P:'pawn',N:'knight',B:'bishop',R:'rook',Q:'queen',K:'king'}[t];if(b)return b;
+ const n=(EVOP[t]&&EVOP[t][3])||PNAME[t]||'piece';return n.replace(/^[^A-Za-z]+/,'')}
+function rvVal(list){return (list||[]).reduce((s,p)=>s+(typeof VAL!='undefined'?(VAL[p.toUpperCase()]||0):100),0)}
+// labels, accuracy and explanations from the worker's data D[0..N]
+function evoClassify(D,us){const N=us.length,cl=[],acc=[],txt=[],loss=[];
+ for(let i=1;i<=N;i++){const a=D[i-1],b=D[i]||{};if(!a||a.bs==null){cl[i]=null;continue}
+  const mover=a.white?'White':'Black',opp=a.white?'Black':'White',wB=winP(a.bs),wP=winP(a.ps),l=Math.max(0,wB-wP);loss[i]=l;
+  acc[i]=Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*l)-3.1669));
+  const best=us[i-1]==a.best,mated=b.end=='mate',prev=cl[i-1];
+  const sac=b.bestCap&&rvVal(b.bestCap)-rvVal(a.cap)>=300&&!b.end; // the reply the engine expects takes at least a minor piece more than this move took
+  let k;
+  if(a.n==1)k='forced';
+  else if(mated)k='best';
+  else if(l<=0.5&&sac&&wB<90&&wP>30)k='brilliant';
+  else if(best&&a.s2!=null&&winP(a.bs)-winP(a.s2)>=12&&wB<97&&wB>15)k='great';
+  else if(best||l<0.5)k='best';
+  else if(l<=2)k='excellent';else if(l<=5)k='good';
+  else if((prev=='mistake'||prev=='blunder'||prev=='miss')&&l>8&&wP>=35)k='miss';
+  else if(l<=10)k='inaccuracy';else if(l<=20)k='mistake';else k='blunder';
+  cl[i]=k;
+  // what the move did
+  const p=posAt(i-1)[us[i-1].slice(0,2)],did=[];
+  if(a.cap&&a.cap.length)did.push('takes the '+a.cap.map(rvPName).join(' and the ')+(a.stay?' without moving':''));
+  if(a.summon)did.push('summons '+(a.summon=='N'?'a knight':a.summon=='Ь'?'an empty king':'a pawn'));
+  if(a.evo)did.push('evolves into '+(/^[AEIOU]/i.test(rvPName(a.evo))?'an ':'a ')+rvPName(a.evo));
+  let t='The '+rvPName(p)+(did.length?' '+did.join(' and '):' moves')+'. ';
+  const lp=l>=0.5?' Winning chances drop by '+Math.round(l)+'%.':'';
+  const bestTxt=a.bestSan?(a.bestSan+(a.bestCap&&a.bestCap.length?' (taking the '+rvPName(a.bestCap[0])+')':a.bestEvo?' (evolving into '+(/^[AEIOU]/i.test(rvPName(a.bestEvo))?'an ':'a ')+rvPName(a.bestEvo)+')':'')):'';
+  if(mated)t+='Checkmate!';
+  else if(k=='forced')t+='It was the only legal move.';
+  else if(k=='brilliant')t+='A sacrifice that works: '+opp+' can take material, but '+mover+'\'s position stays strong.';
+  else if(k=='great')t+='The only good move here: every other move was clearly worse.';
+  else if(k=='best')t+='This is the engine\'s top move.';
+  else if(k=='excellent'||k=='good')t+='Close to the best move. The engine slightly preferred '+bestTxt+'.';
+  else{const threat=b.bestCap&&rvVal(b.bestCap)>=150,mateNext=b.bs!=null&&b.bs>50000;
+   if(k=='miss')t+=opp+' had just made a mistake, and '+bestTxt+' would have punished it.';
+   else if(mateNext)t+='It allows '+opp+' a forced mate, starting with '+b.bestSan+'.';
+   else if(threat)t+='It lets '+opp+' take the '+rvPName(b.bestCap[0])+' with '+b.bestSan+'.';
+   else t+='It gives '+opp+' the better game.';
+   if(k!='miss')t+=' Better was '+bestTxt+'.';t+=lp}
+  txt[i]=t}
+ const side=w=>{const ix=[];for(let i=1;i<=N;i++)if(D[i-1]&&D[i-1].white==w&&acc[i]!=null&&cl[i]!='forced')ix.push(i);
+  if(!ix.length)return {acc:null,elo:null,n:{}};const A=ix.map(i=>acc[i]),mean=A.reduce((s,x)=>s+x,0)/A.length,harm=A.length/A.reduce((s,x)=>s+1/Math.max(1,x),0);
+  const al=ix.reduce((s,i)=>s+Math.min(40,loss[i]),0)/ix.length,n={};ix.forEach(i=>n[cl[i]]=(n[cl[i]]||0)+1);
+  return {acc:(mean+harm)/2,elo:rvElo((mean+harm)/2),n}};
+ return {cl,acc,txt,loss,w:side(true),b:side(false)}}
+async function evoAnalyse(){const tok=++RV.tok,us=S.ucis.slice(),N=us.length;RV.ev=[];RV.best=[];RV.evo=null;
  if(!evoWorker()){$('review').innerHTML='<div class="small">Use ◀ ▶ to replay the game.</div>';return}
- let done;RV.busy=new Promise(r=>done=r);
+ let done;RV.busy=new Promise(r=>done=r);const D=[],ms=N>100?300:N>60?400:500;
  try{for(let n=0;n<=N;n++){if(tok!=RV.tok)break;
-   $('review').textContent='The Evolution engine is checking the game… '+Math.round(100*n/(N+1))+'%';
-   const r=await evoEval(us.slice(0,n),N>80?350:600);if(tok!=RV.tok||!r)break;
-   const s=r.sc;RV.ev[n]=r.abs||s.win?s:s.mate!=null?{mate:r.white?s.mate:-s.mate}:{cp:r.white?s.cp:-s.cp}; // White's view
+   $('review').innerHTML='<div class="rvprog">🧬 Game review: the Evolution engine is checking every move… <b>'+Math.round(100*n/(N+1))+'%</b><div class="rvbar"><i style="width:'+Math.round(100*n/(N+1))+'%"></i></div></div>';
+   const r=await evoEval(us.slice(0,n),us[n],ms);if(tok!=RV.tok||!r)break;D[n]=r;
+   RV.ev[n]=r.end=='mate'?{mate:0,win:r.white?-1:1}:r.end?{cp:r.winner=='w'?3000:r.winner=='b'?-3000:0}:Math.abs(r.bs)>50000?{mate:(r.white?1:-1)*(r.bs>0?1:-1)*evMateN(r.bs)}:{cp:Math.round(r.white?r.bs:-r.bs)}; // White's view
    RV.best[n]=r.best||null;if(reviewOn())draw()}
-  if(tok==RV.tok){summary();$('review').innerHTML=$('review').innerHTML.replace('Stockfish\'s best move','the Evolution engine\'s best move')}}finally{done();RV.busy=null}}
+  if(tok==RV.tok&&D.length==N+1){RV.evo=Object.assign(evoClassify(D,us),{D});if(reviewOn())draw();else evoRevUI()}}finally{done();RV.busy=null}}
+function rvGraph(){const E=RV.ev,N=E.length-1;if(N<1)return '';const W=300,H=64,x=i=>(i/N*W).toFixed(1),y=e=>(H-(e?(e.mate!=null?((e.mate||e.win)>0?100:0):wp(e)):50)/100*H).toFixed(1);
+ let d='M0,'+H;for(let i=0;i<=N;i++)d+=' L'+x(i)+','+y(E[i]);d+=' L'+W+','+H+' Z';
+ const R=RV.evo,dots=R?R.cl.map((k,i)=>k&&['brilliant','great','mistake','miss','blunder'].includes(k)?'<circle cx="'+x(i)+'" cy="'+y(E[i])+'" r="2.6" fill="'+RVL[k][1]+'"/>':'').join(''):'';
+ const cur=view!=null?'<line x1="'+x(view)+'" x2="'+x(view)+'" y1="0" y2="'+H+'" stroke="#81b64c" stroke-width="1.5"/>':'';
+ return '<svg id="rvgraph" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none"><rect width="'+W+'" height="'+H+'" fill="#403d39"/><path d="'+d+'" fill="#e8e6e1"/><line x1="0" x2="'+W+'" y1="'+H/2+'" y2="'+H/2+'" stroke="#888" stroke-width=".5"/>'+cur+dots+'</svg>'}
+function evoRevUI(){const R=RV.evo,el=$('review');if(!R||!el||!S)return;const n=view==null?nPly():view,N=S.ucis.length;
+ const nm=w=>GAME?(GAME.bvb||GAME.lib?GAME.short[w?'me':'bot']:((S.you=='white')==w?'You':GAME.short.bot)):(w?'White':'Black');
+ let h='';
+ if(n>0&&R.cl[n]){const k=R.cl[n],L=RVL[k],bf=blackFirst(),j=n-1+(bf?1:0),num=fullFirst()+Math.floor(j/2)+(j%2?'… ':'. ');
+  h+='<div class="rvmv"><div class="rvhd"><span class="rvic" style="background:'+L[1]+'">'+L[0]+'</span><b>'+esc(num+S.sans[n-1])+'</b> is '+(k=='excellent'||k=='inaccuracy'?'an ':'a ')+L[2].toLowerCase()+
+   '<span class="rvev">'+evTxtW(RV.ev[n])+'</span></div><div>'+esc(R.txt[n]||'')+'</div></div>'}
+ else h+='<div class="rvmv"><div>'+(n==0?'Start position. Press ▶ or pick a move to see how good it was.':'')+'</div></div>';
+ h+='<div class="rvnav"><button id="rvprev">◀ Key moment</button><button id="rvnext">Key moment ▶</button></div>'+rvGraph();
+ const row=(lbl,f)=>'<tr><td>'+lbl+'</td><td>'+f(R.w)+'</td><td>'+f(R.b)+'</td></tr>';
+ h+='<table class="rvtab"><tr><th></th><th>♔ '+esc(nm(true))+'</th><th>♚ '+esc(nm(false))+'</th></tr>'+
+  row('Accuracy',s=>s.acc==null?'–':'<b class="rvacc">'+s.acc.toFixed(1)+'</b>')+row('Game rating',s=>s.elo==null?'–':'≈ '+s.elo)+
+  RVORDER.map(k=>row('<span class="rvic sm" style="background:'+RVL[k][1]+'">'+RVL[k][0]+'</span> '+RVL[k][2],s=>'<span style="color:'+(s.n[k]?RVL[k][1]:'#777')+'">'+(s.n[k]||0)+'</span>')).join('')+'</table>'+
+  '<div class="small" style="margin-top:6px">Checked by HumanBot\'s Evolution engine. The game rating is a rough estimate from how much each move lost. Green arrow = the engine\'s best move.</div>';
+ el.innerHTML=h;
+ const key=i=>R.cl[i]&&['brilliant','great','inaccuracy','mistake','miss','blunder'].includes(R.cl[i]);
+ $('rvprev').onclick=()=>{for(let i=n-1;i>=1;i--)if(key(i)){view=i;draw();return}};
+ $('rvnext').onclick=()=>{for(let i=n+1;i<=N;i++)if(key(i)){view=i;draw();return}};
+ const gr=$('rvgraph');if(gr)gr.onclick=e=>{const r=gr.getBoundingClientRect();view=Math.max(0,Math.min(N,Math.round((e.clientX-r.left)/r.width*N)));draw()}}
+function evTxtW(e){if(!e)return '';if(e.mate!=null)return e.mate==0?'#':(e.mate>0?'+':'-')+'M'+Math.abs(e.mate);const v=e.cp/100;return (v>=0?'+':'')+v.toFixed(1)}
 async function analyse(){if(S&&S.rule=='evo')return evoAnalyse();if(!IMG.sf)return;if(S&&S.rule){$('review').innerHTML='<div class="small">Stockfish review is off in this mode (it only knows normal chess). Use ◀ ▶ to replay the game.</div>';return}sfStart();const tok=++RV.tok,us=S.ucis.slice(),N=us.length;RV.ev=[];RV.best=[];
  SF.postMessage('setoption name UCI_LimitStrength value false');
  let done;RV.busy=new Promise(r=>done=r);
@@ -2651,7 +2762,7 @@ async function openLib(g){gid++;stopClock();gameOn=false;busy=false;await review
 $('explain').checked=$('explain2').checked=LS('explain','1')=='1';
 $('explain2').onchange=()=>{$('explain').checked=$('explain2').checked;$('explain').onchange()};
 $('explain').onchange=()=>{$('explain2').checked=$('explain').checked;localStorage.setItem('hb_explain',$('explain').checked?'1':'0');if(GAME&&GAME.lib&&reviewOn()){if($('explain').checked&&!RV.ev.length)analyse();draw()}};
-async function reviewStop(){RV.tok++;view=null;RV.ev=[];RV.best=[];$('review').innerHTML='';
+async function reviewStop(){RV.tok++;view=null;RV.ev=[];RV.best=[];RV.evo=null;$('review').innerHTML='';
  if(RV.busy){if(SF)SF.postMessage('stop');if(EVW){for(const k in EVW.q)EVW.q[k](null);EVW.terminate();EVW=null}await RV.busy}}
 function reviewStart(){if(!S||!S.ucis||!S.ucis.length)return;view=nPly();draw();analyse()}
 function go(n){if(!reviewOn())return;view=Math.max(0,Math.min(nPly(),n));draw()}
