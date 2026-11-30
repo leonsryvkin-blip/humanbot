@@ -113,6 +113,7 @@
  #cvoid .vp{width:34px;height:34px;cursor:pointer;border-radius:6px}#cvoid .vp.on{background:#6b3fa0}#cvoid .vp .pc{width:100%;height:100%}
  #cvoid .vl{font-size:12px;color:#b9a6d6;margin-right:6px}
  .cpal{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0}.cpal span{width:34px;height:34px;cursor:pointer;border-radius:6px;background:#3a3836}.cpal span.on{background:#6b3fa0}.cpal .pc{width:100%;height:100%}
+ #offlay{position:absolute;z-index:35;pointer-events:none;display:none}#offlay .offp{position:absolute;pointer-events:auto;cursor:grab;touch-action:none;filter:drop-shadow(0 4px 5px #000a)}#offlay .offp .pc{width:100%;height:100%}
  #ghostlay{position:fixed;pointer-events:none;z-index:40;overflow:hidden;display:none}
  #ghostlay .gh{position:absolute;left:0;top:0;opacity:.55;filter:drop-shadow(0 0 6px #fff8);will-change:transform,opacity}
  .cfx{position:fixed;z-index:60;pointer-events:none;font-weight:900;font-size:30px;color:#fff;text-shadow:0 2px 8px #000,0 0 14px #b07aff;transition:transform 1.6s ease-out,opacity 1.6s ease-out}
@@ -973,7 +974,14 @@ class Chess {
     if (this.rule !== "cursed" || this.cnorm || this.kingSq("w") < 0 || this.kingSq("b") < 0) return null;
     const a = s.slice(1).split(":"), k = a[0], sq = x => /^[a-h][1-8]$/.test(x || "") ? sqFrom(x) : -1;
     if (k === "mv") { const f = sq((a[1] || "").slice(0, 2)), t = sq((a[1] || "").slice(2, 4)); return f >= 0 && t >= 0 && f !== t && this.b[f] && (a[1] || "").length === 4 ? { cur: k, from: f, to: t, tok: s } : null; }
-    if (k === "out" || k === "rm") { const f = sq(a[1]); return f >= 0 && this.b[f] ? { cur: k, from: f, to: f, tok: s } : null; }
+    const num = v => /^-?\d+(\.\d+)?$/.test(v || "") ? +v : NaN, outside = (x, y) => x >= -3 && x <= 11 && y >= -3 && y <= 11 && (x < 0 || x > 8 || y < 0 || y > 8);
+    if (k === "rm") { const f = sq(a[1]); return f >= 0 && this.b[f] ? { cur: k, from: f, to: f, tok: s } : null; }
+    if (k === "out") { // off the board; x, y = where it stands, in squares from a1's corner (White's view)
+      const f = sq(a[1]); if (f < 0 || !this.b[f]) return null;
+      if (a.length === 2) return { cur: k, from: f, to: f, tok: s };
+      const x = num(a[2]), y = num(a[3]); return outside(x, y) ? { cur: k, from: f, to: f, x, y, tok: s } : null;
+    }
+    if (k === "at") { const n = +a[1], x = num(a[2]), y = num(a[3]); return /^\d+$/.test(a[1] || "") && n < this.vd.length && outside(x, y) ? { cur: k, n, from: -1, to: -1, x, y, tok: s } : null; }
     if (k === "in") { const n = +a[1], t = sq(a[2]); return /^\d+$/.test(a[1] || "") && n < this.vd.length && t >= 0 ? { cur: k, n, from: t, to: t, tok: s } : null; }
     if (k === "add") { const p = a[1], t = sq(a[2]); return /^[KQRBNPkqrbnp]$/.test(p || "") && t >= 0 ? { cur: k, p, from: t, to: t, tok: s } : null; }
     if (k === "normal" && a.length === 1) return { cur: k, from: -1, to: -1, tok: s };
@@ -983,8 +991,9 @@ class Chess {
     const b = this.b, k = m.cur, W = this.turn === "w";
     const u = { m, snap: { b: b.slice(), vd: this.vd.slice(), castle: { ...this.castle }, ep: this.ep, half: this.half, full: this.full, turn: this.turn, cnorm: this.cnorm, mc: this.mc.slice() } };
     if (k === "mv") { b[m.to] = b[m.from]; b[m.from] = null; this.mc[m.to] = this.mc[m.from] + 1; this.mc[m.from] = 0; }
-    else if (k === "out") { this.vd.push(b[m.from]); b[m.from] = null; this.mc[m.from] = 0; }
-    else if (k === "in") { b[m.to] = this.vd.splice(m.n, 1)[0]; this.mc[m.to] = 0; }
+    else if (k === "out") { this.vd.push({ p: b[m.from], x: m.x != null ? m.x : 8.6, y: m.y != null ? m.y : 0.5 + this.vd.length % 8 }); b[m.from] = null; this.mc[m.from] = 0; }
+    else if (k === "in") { b[m.to] = this.vd.splice(m.n, 1)[0].p; this.mc[m.to] = 0; }
+    else if (k === "at") this.vd[m.n] = { ...this.vd[m.n], x: m.x, y: m.y }; // a new object: undo snapshots keep the old one
     else if (k === "add") { b[m.to] = m.p; this.mc[m.to] = 0; }
     else if (k === "rm") { b[m.from] = null; this.mc[m.from] = 0; }
     else if (k === "normal") { this.cnorm = true; return u; }
@@ -992,14 +1001,15 @@ class Chess {
     c.K = c.K && b[kf] === "K" && b[r.K] === "R"; c.Q = c.Q && b[kf] === "K" && b[r.Q] === "R";
     c.k = c.k && b[56 + kf] === "k" && b[r.k] === "r"; c.q = c.q && b[56 + kf] === "k" && b[r.q] === "r";
     this.ep = -1;
-    if (k === "mv" || k === "out" || k === "in") { this.half = 0; if (!W) this.full++; this.turn = W ? "b" : "w"; }
+    if (k === "mv" || k === "out" || k === "in" || k === "at") { this.half = 0; if (!W) this.full++; this.turn = W ? "b" : "w"; }
     return u;
   }
   cursedSan(m) {
     const G = p => ({ K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙", k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" })[p] || p || "", b = this.b;
     if (m.cur === "mv") return "⚡" + G(b[m.from]) + sqName(m.from) + "→" + sqName(m.to) + (b[m.to] ? "×" + G(b[m.to]) : "");
-    if (m.cur === "out") return "🌀" + G(b[m.from]) + sqName(m.from) + "→void";
-    if (m.cur === "in") return "🌀" + G(this.vd[m.n]) + "void→" + sqName(m.to) + (b[m.to] ? "×" + G(b[m.to]) : "");
+    if (m.cur === "out") return "🚀" + G(b[m.from]) + sqName(m.from) + "→off the board";
+    if (m.cur === "in") return "🚀" + G(this.vd[m.n].p) + "→" + sqName(m.to) + (b[m.to] ? "×" + G(b[m.to]) : "");
+    if (m.cur === "at") return "🚀" + G(this.vd[m.n].p) + " moved outside";
     if (m.cur === "add") return "➕" + G(m.p) + sqName(m.to) + (b[m.to] ? "×" + G(b[m.to]) : "");
     if (m.cur === "rm") return "🗑" + G(b[m.from]) + sqName(m.from);
     return "🤝normal rules";
@@ -2606,7 +2616,7 @@ function draw(){const B=$('board');B.innerHTML='';const rv=reviewOn(),n=rv?view:
   for(;i<sn.length;i+=2)h+='<div class="mr"><span class="n">'+(f0+Math.floor((i+(bf?1:0))/2))+'.</span>'+ms(i)+ms(i+1)+'</div>'}
  mv.innerHTML=h;mv.classList.toggle('rv',rv);
  if(rv){const c=mv.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest'});else if(view==0)mv.scrollTop=0}else mv.scrollTop=1e9;
- $('nav').style.display=rv?'grid':'none';evalUI(wb);explainUI();abilUI();evoBrUI();curseUI(rv,n);if(rv&&RV.evo)evoRevUI();
+ $('nav').style.display=rv?'grid':'none';evalUI(wb);explainUI();abilUI();evoBrUI();curseUI(rv,n);offUI(wb,rv);if(rv&&RV.evo)evoRevUI();
  drawClocks()}
 // Evolution: a Tree button in the game buttons opens the Evolution tree
 function evoBrUI(){const el=$('evotr');if(!el)return;el.style.display=S&&S.rule=='evo'?'':'none';el.onclick=()=>evoTree()}
@@ -2626,7 +2636,7 @@ function isMine(p){return p&&((p==p.toUpperCase())==(S.you=='white'))}
 function canPre(){return S&&gameOn&&!S.over&&!(GAME&&(GAME.bvb||GAME.lib))&&!reviewOn()&&S.turn!=S.you}
 function sqAt(x,y){const el=document.elementFromPoint(x,y),s=el&&el.closest?el.closest('#board .sq'):null;return s?s.dataset.sq:null}
 function tryMove(f,t,drag){let ms=S.legal.filter(m=>m.startsWith(f+t)&&!/[!^*]/.test(m));
- if(cursedOn()&&!ms.length&&!Object.entries(S.castles||{}).some(([u,d])=>u.startsWith(f)&&d==t)){noAnim=!!drag;play('@mv:'+f+t);return true} // Cursed chess: anything goes
+ if(cursedOn()&&drag&&!ms.length&&!Object.entries(S.castles||{}).some(([u,d])=>u.startsWith(f)&&d==t)){noAnim=!!drag;play('@mv:'+f+t);return true} // Cursed chess: anything goes
  if(!ms.length&&S.legal.some(x=>x.startsWith(f+t+'*')||x.startsWith(f+t+'!'))){noAnim=!!drag;evoMove(f,t,f+t);return true} // only a summon or a ranged capture there
  if(!ms.length)ms=Object.entries(S.castles||{}).filter(([u,d])=>u.startsWith(f)&&d==t).map(([u])=>u); // 960: king to g/c castles
  if(!ms.length)return false;
@@ -2659,7 +2669,8 @@ function startDrag(e,sq,p,was){const B=$('board'),src=B.querySelector('[data-sq=
   const d=DRG;DRG=null;g.remove();if(!d)return;if(src)src.style.opacity='';
   const t=d.moved?sqAt(ev.clientX,ev.clientY):null;
   if(!d.moved){if(d.was){sel=null;draw()}return}
-  if(!t&&cursedOn()&&myTurn()){const el=document.elementFromPoint(ev.clientX,ev.clientY);if(el&&el.closest&&el.closest('#cvoid')){noAnim=true;play('@out:'+d.sq);return}} // dropped into the void
+  if(!t&&cursedOn()&&myTurn()){const [x,y]=offCoord(ev.clientX,ev.clientY),q=offSq(x,y); // Cursed chess: dropped off the board, it stands there
+   if(q){if(q==d.sq)draw();else tryMove(d.sq,q,true);return}noAnim=true;play('@out:'+d.sq+':'+x+':'+y);return}
   if(!t||t==d.sq){draw();return}
   if(myTurn()){if(!tryMove(d.sq,t,true))draw();return}
   if(canPre()){PREM={f:d.sq,t};sel=null;draw();return}
@@ -2851,7 +2862,7 @@ function drawClocks(){const hasC=S&&S.base!=null;const meTop=flip;
 const MVAL={P:1,N:3,B:3,R:5,Q:9};
 function matStart(){if(S&&S.setup){const o={};for(const ch of S.setup.split(' ')[0])if(/[a-zA-Z]/.test(ch))o[ch]=(o[ch]||0)+1;return o}return {P:8,N:2,B:2,R:2,Q:1,p:8,n:2,b:2,r:2,q:1}}
 function matHTML(white){if(!S||!S.fen||S.rule=='evo'||fogOn()||!CUR)return ''; // Evolution pieces change shape; fog would give away hidden captures
- const st=matStart(),cur={};for(const p of Object.values(CUR))cur[p]=(cur[p]||0)+1;let h='',lead=0;
+ const st=matStart(),cur={};for(const p of Object.values(CUR).concat((S.void||[]).map(v=>v.p||v)))cur[p]=(cur[p]||0)+1;let h='',lead=0; // pieces standing off the board still count
  for(const t of 'PNBRQ'){const th=white?t.toLowerCase():t,gone=Math.max(0,(st[th]||0)-(cur[th]||0));
   if(gone)h+='<span class="mg">'+('<span class="mp" data-p="'+th+'" title="'+(PNAME[t]||t)+'">'+piece(th)+'</span>').repeat(gone)+'</span>';
   const own=white?t:t.toLowerCase();lead+=MVAL[t]*((cur[own]||0)-(cur[th]||0))}
@@ -2862,7 +2873,7 @@ function trayDrag(e,p){const B=$('board'),sz=B.getBoundingClientRect().width/8,g
  const mm=ev=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>5)moved=true;at(ev)};
  const up=ev=>{removeEventListener('pointermove',mm);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);g.remove();const sq=sqAt(ev.clientX,ev.clientY);
   if(moved&&sq){curseAct('@add:'+p+':'+sq);return}
-  if(!moved){CTOOL={k:'add',p,once:true};CVOID=null;sel=null;msg('Tap a square to put the '+(PNAME[p.toUpperCase()]||'piece')+' there.');draw()}};
+  if(!moved)msg('Drag it onto the board to put it there.')}; // drag only: no accidental placements
  addEventListener('pointermove',mm);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 ['mtop','mbot'].forEach(id=>$(id).addEventListener('pointerdown',e=>{const t=e.target.closest('.mp');if(!t||!cursedOn()||!myTurn())return;e.preventDefault();trayDrag(e,t.dataset.p)}));
 // a name with a Discord-style blue BOT tag (the Magnus Carlsen bot; BOTTAG is defined next to BOTINFO)
@@ -3421,8 +3432,7 @@ function curseUI(rv,n){const el=$('cursebar');if(!el)return;const on=S&&S.rule==
  const mine=myTurn()&&!S.cnorm,O=GAME&&GAME.online,my=O&&O.color,cn=O&&O.g?O.g['cn_'+my]:false,vd=S.void||[];
  let h='';
  if(!S.cnorm){
-  h+='<div class="small">👻 <b>Cursed chess</b>: no rules. '+(mine?'Drag any piece (theirs too) anywhere. Take a king to win.':'Waiting for their move…')+'</div>';
-  h+='<div id="cvoid" title="The void: drag a piece here; tap a piece here, then a square, to bring it back"><span class="vl">🌀 void</span>'+(vd.length?vd.map((p,i)=>'<span class="vp'+(CVOID===i?' on':'')+'" data-v="'+i+'">'+piece(p)+'</span>').join(''):'<span class="vl">drag a piece here</span>')+'</div>';
+  h+='<div class="small">👻 <b>Cursed chess</b>: no rules. '+(mine?'<b>Drag</b> any piece (theirs too) anywhere, even off the board. Taps only make normal moves. Take a king to win.':'Waiting for their move…')+'</div>';
   h+='<div class="ab"><button data-c="add" class="'+(CTOOL&&CTOOL.k=='add'?'on':'')+'"'+(mine?'':' disabled')+'>➕ Spawn</button><button data-c="rm" class="'+(CTOOL&&CTOOL.k=='rm'?'on':'')+'"'+(mine?'':' disabled')+'>🗑 Delete</button>'+
    '<button data-c="normal"'+(cn?' disabled':'')+'>🤝 '+(cn?'Waiting…':'Normal rules')+'</button><button data-c="ghost">👻 '+(CGHOST?'on':'off')+'</button></div>';
   if(CTOOL&&CTOOL.k=='add')h+='<div class="small">Pick a piece, then tap squares (your turn goes on):</div><div class="cpal">'+'KQRBNPkqrbnp'.split('').map(p=>'<span data-p="'+p+'" class="'+(CTOOL.p==p?'on':'')+'">'+piece(p)+'</span>').join('')+'</div>';
@@ -3469,7 +3479,28 @@ function ghostRise(q){const L=$('ghostlay'),B=$('board');if(!L||!q||!/^[a-h][1-8
  const sz=t.offsetWidth,g=document.createElement('div');g.className='gh';g.textContent='👻';g.style.fontSize=sz*.7+'px';L.appendChild(g);
  const x=t.offsetLeft+sz*.15,y=t.offsetTop;
  const a=g.animate([{transform:'translate('+x+'px,'+y+'px) scale(.4)',opacity:.9},{transform:'translate('+(x+sz*.3)+'px,'+(y-sz*1.6)+'px) scale(1)',opacity:.6},{transform:'translate('+(x-sz*.2)+'px,'+(y-sz*3.2)+'px) scale(1.1)',opacity:0}],{duration:2200,easing:'ease-out'});a.onfinish=()=>g.remove()}
-addEventListener('resize',()=>{if(GHO.on)ghostLayer()});addEventListener('scroll',()=>{if(GHO.on)ghostLayer()},true);
+addEventListener('resize',()=>{if(GHO.on)ghostLayer();const L=$('offlay');if(L&&L.style.display=='block')draw()});addEventListener('scroll',()=>{if(GHO.on)ghostLayer()},true);
+// pieces standing off the board: S.void = [{p, x, y}] in squares from a1's corner (White's view); drawn on a layer around the board
+function offCoord(cx,cy){const r=$('board').getBoundingClientRect(),s=r.width/8,wb=(myColor()=='white')!=flip,fx=(cx-r.left)/s,fy=(cy-r.top)/s,c=v=>Math.max(-2.5,Math.min(10.5,v)).toFixed(2);
+ return [c(wb?fx:8-fx),c(wb?8-fy:fy)]}
+function offSq(x,y){x=+x;y=+y;return x>=0&&x<8&&y>=0&&y<8?'abcdefgh'[Math.floor(x)]+(Math.floor(y)+1):null}
+function offUI(wb,rv){let L=$('offlay');
+ if(!L){L=document.createElement('div');L.id='offlay';document.body.appendChild(L);
+  L.addEventListener('pointerdown',e=>{const t=e.target.closest('.offp');if(!t||!cursedOn()||!myTurn())return;e.preventDefault();offDrag(e,+t.dataset.n)})}
+ const vd=S&&S.rule=='cursed'&&!rv&&$('home').style.display=='none'?(S.void||[]):[];
+ if(!vd.length){L.style.display='none';L.innerHTML='';return}
+ const r=$('board').getBoundingClientRect(),s=r.width/8;L.className=$('board').className;
+ Object.assign(L.style,{display:'block',left:(r.left+scrollX)+'px',top:(r.top+scrollY)+'px',width:r.width+'px',height:r.height+'px'});
+ L.innerHTML=vd.map((v,i)=>{const p=v.p||v,x=v.x!=null?v.x:8.6,y=v.y!=null?v.y:.5+i%8;
+  return '<div class="offp" data-n="'+i+'" style="left:'+((wb?x:8-x)*s-s/2)+'px;top:'+((wb?8-y:y)*s-s/2)+'px;width:'+s+'px;height:'+s+'px;font-size:'+(s*.78)+'px">'+piece(p)+'</div>'}).join('')}
+function offDrag(e,n){const B=$('board'),sz=B.getBoundingClientRect().width/8,src=e.target.closest('.offp'),g=document.createElement('div');g.className=B.className;
+ g.style.cssText='position:fixed;pointer-events:none;z-index:50;left:0;top:0;width:'+sz+'px;height:'+sz+'px;font-size:'+(sz*.78)+'px';g.innerHTML=src.innerHTML;document.body.appendChild(g);
+ const x0=e.clientX,y0=e.clientY;let moved=false;const at=ev=>{g.style.transform='translate('+(ev.clientX-sz/2)+'px,'+(ev.clientY-sz/2)+'px)'};at(e);
+ const mm=ev=>{if(!moved&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>5){moved=true;src.style.opacity='.25'}at(ev)};
+ const up=ev=>{removeEventListener('pointermove',mm);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);g.remove();src.style.opacity='';
+  if(!moved)return;const [x,y]=offCoord(ev.clientX,ev.clientY),q=sqAt(ev.clientX,ev.clientY)||offSq(x,y);
+  play(q?'@in:'+n+':'+q:'@at:'+n+':'+x+':'+y)};
+ addEventListener('pointermove',mm);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
 // the thief: an original little masked bandit who sneaks in from the side, grabs the piece and runs off
 const THIEF='<svg viewBox="0 0 100 100"><ellipse cx="50" cy="93" rx="27" ry="5" fill="#0006"/>'+
  '<path d="M36 86l-4 8M64 86l4 8" stroke="#24183a" stroke-width="8" stroke-linecap="round"/>'+
