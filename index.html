@@ -107,6 +107,15 @@
  .sq.abt{box-shadow:inset 0 0 0 3px #b06cff;cursor:crosshair}
  #abil .ab{display:flex;gap:6px;margin:8px 0}#abil button{flex:1;padding:10px 4px;border-radius:8px;border:0;background:var(--card2);color:#fff;font-weight:800;cursor:pointer;font-size:13.5px}
  #abil button.on{background:#7b3fd1}#abil button:disabled{opacity:.4;cursor:default}
+ #cursebar .ab{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#cursebar button{flex:1;min-width:70px;padding:9px 4px;border-radius:8px;border:0;background:var(--card2);color:#fff;font-weight:800;cursor:pointer;font-size:13px}
+ #cursebar button.on{background:#6b3fa0}#cursebar button:disabled{opacity:.4;cursor:default}
+ #cvoid{display:flex;flex-wrap:wrap;align-items:center;gap:2px;min-height:40px;margin:6px 0;padding:4px 8px;border-radius:10px;border:2px dashed #6b3fa0;background:radial-gradient(circle at 30% 40%,#2a1d3d,#14101c)}
+ #cvoid .vp{width:34px;height:34px;cursor:pointer;border-radius:6px}#cvoid .vp.on{background:#6b3fa0}#cvoid .vp .pc{width:100%;height:100%}
+ #cvoid .vl{font-size:12px;color:#b9a6d6;margin-right:6px}
+ .cpal{display:flex;flex-wrap:wrap;gap:2px;margin:4px 0}.cpal span{width:34px;height:34px;cursor:pointer;border-radius:6px;background:#3a3836}.cpal span.on{background:#6b3fa0}.cpal .pc{width:100%;height:100%}
+ #ghostlay{position:fixed;pointer-events:none;z-index:40;overflow:hidden;display:none}
+ #ghostlay .gh{position:absolute;left:0;top:0;opacity:.55;filter:drop-shadow(0 0 6px #fff8);will-change:transform,opacity}
+ .cfx{position:fixed;z-index:60;pointer-events:none;font-weight:900;font-size:30px;color:#fff;text-shadow:0 2px 8px #000,0 0 14px #b07aff;transition:transform 1.6s ease-out,opacity 1.6s ease-out}
  #moves .flow{display:flex;flex-wrap:wrap;gap:4px 8px;padding:6px 8px}
  .thief{position:absolute;z-index:30;pointer-events:none;transition:transform linear;left:0;top:0}
  .thief svg{width:100%;height:100%;animation:tbob .28s ease-in-out infinite alternate}
@@ -413,7 +422,7 @@
      </div>
     </div>
     <label class="tog"><input type="checkbox" id="show"> Show what the bot was considering</label>
-    <div class="small">Runs on this device · HumanBot 12x192 model, step 400,000 (with human thinking times) · built 28 Nov 2026</div>
+    <div class="small">Runs on this device · HumanBot 12x192 model, step 400,000 (with human thinking times) · built 30 Nov 2026</div>
    </details>
    <button class="play" id="start">Play</button>
   </div>
@@ -421,6 +430,7 @@
    <div id="score"></div>
    <div class="vs"><span class="av" id="vsav">♞</span><div><div style="font-weight:700" id="vsname">HumanBot</div><div class="small" id="vstc"></div></div></div>
    <div id="abil"></div>
+   <div id="cursebar"></div>
    <div id="moves"></div>
    <div class="nav" id="nav"><button id="nfirst" title="Start (Home)">⏮</button><button id="nprev" title="Back (←)">◀</button><button id="nnext" title="Forward (→)">▶</button><button id="nlast" title="End (End)">⏭</button></div>
    <label class="tog" id="explainwrap" style="display:none"><input type="checkbox" id="explain2"> Explain moves</label>
@@ -514,6 +524,7 @@ class Chess {
     this.rule = rule || null;
     this.hk = { w: -1, b: -1 }; this.hkLost = null;
     this.holes = new Set(); this.boss = null; // boss duel: deleted squares, and the boss side's powers
+    this.vd = []; this.cnorm = false; // Cursed chess: pieces in the void (off the board), and "both agreed to normal rules"
     this.mc = new Array(64).fill(0); // Evolution: how many moves the piece on each square has made
     this.lv = new Array(64).fill(0); // Evolution: extra lives of the piece on each square (Life rook)
     this.gu = new Array(64).fill(0); this.gb = new Array(64).fill(-1); // Guilt: 1 guilty, 2 guilty and confessing next to bishop gb
@@ -557,7 +568,7 @@ class Chess {
     this.c960 = false; this.kf = 4; this.rook = { K: 7, Q: 0, k: 63, q: 56 };
     const ep = /^[a-h][36]$/.test(f[3] || "") ? "abcdefgh".indexOf(f[3][0]) + 8 * (+f[3][1] - 1) : -1;
     this.ep = ep; this.half = +f[4] || 0; this.full = Math.max(1, +f[5] || 1);
-    this.mc.fill(0); this.lv.fill(0); this.gu.fill(0); this.gb.fill(-1); this.holes.clear();
+    this.mc.fill(0); this.lv.fill(0); this.gu.fill(0); this.gb.fill(-1); this.holes.clear(); this.vd = []; this.cnorm = false;
     this.stack = []; this.moves = []; this.keys = [this.key()]; this.fen0 = fen;
     return null;
   }
@@ -565,7 +576,7 @@ class Chess {
     const c = Object.create(Chess.prototype);
     c.b = this.b.slice(); c.turn = this.turn; c.castle = { ...this.castle }; c.ep = this.ep;
     c.c960 = this.c960; c.kf = this.kf; c.rook = this.rook; c.rule = this.rule; c.hk = { ...this.hk }; c.hkLost = this.hkLost;
-    c.holes = new Set(this.holes); c.boss = this.boss ? { ...this.boss } : null; c.mc = this.mc.slice(); c.lv = this.lv.slice(); c.gu = this.gu.slice(); c.gb = this.gb.slice();
+    c.holes = new Set(this.holes); c.boss = this.boss ? { ...this.boss } : null; c.vd = (this.vd || []).slice(); c.cnorm = !!this.cnorm; c.mc = this.mc.slice(); c.lv = this.lv.slice(); c.gu = this.gu.slice(); c.gb = this.gb.slice();
     c.half = this.half; c.full = this.full; c.stack = []; c.moves = this.moves.slice(); c.keys = this.keys.slice();
     return c;
   }
@@ -952,7 +963,47 @@ class Chess {
     }
     return out;
   }
+  // Cursed chess (no rules, mods only): free actions written as "@" tokens.
+  //   @mv:e2e7 any piece (either colour) to any square, taking whatever is there · @out:e2 into the void
+  //   @in:<n>:e4 back from the void (n = its place in the void list) · @add:<piece>:e4 spawn · @rm:e4 delete
+  //   @normal: both players agreed, normal chess from here on.  Moves end the turn; spawn, delete and @normal don't.
+  cursedMove(s) {
+    if (this.rule !== "cursed" || this.cnorm || this.kingSq("w") < 0 || this.kingSq("b") < 0) return null;
+    const a = s.slice(1).split(":"), k = a[0], sq = x => /^[a-h][1-8]$/.test(x || "") ? sqFrom(x) : -1;
+    if (k === "mv") { const f = sq((a[1] || "").slice(0, 2)), t = sq((a[1] || "").slice(2, 4)); return f >= 0 && t >= 0 && f !== t && this.b[f] && (a[1] || "").length === 4 ? { cur: k, from: f, to: t, tok: s } : null; }
+    if (k === "out" || k === "rm") { const f = sq(a[1]); return f >= 0 && this.b[f] ? { cur: k, from: f, to: f, tok: s } : null; }
+    if (k === "in") { const n = +a[1], t = sq(a[2]); return /^\d+$/.test(a[1] || "") && n < this.vd.length && t >= 0 ? { cur: k, n, from: t, to: t, tok: s } : null; }
+    if (k === "add") { const p = a[1], t = sq(a[2]); return /^[KQRBNPkqrbnp]$/.test(p || "") && t >= 0 ? { cur: k, p, from: t, to: t, tok: s } : null; }
+    if (k === "normal" && a.length === 1) return { cur: k, from: -1, to: -1, tok: s };
+    return null;
+  }
+  _applyCursed(m) {
+    const b = this.b, k = m.cur, W = this.turn === "w";
+    const u = { m, snap: { b: b.slice(), vd: this.vd.slice(), castle: { ...this.castle }, ep: this.ep, half: this.half, full: this.full, turn: this.turn, cnorm: this.cnorm, mc: this.mc.slice() } };
+    if (k === "mv") { b[m.to] = b[m.from]; b[m.from] = null; this.mc[m.to] = this.mc[m.from] + 1; this.mc[m.from] = 0; }
+    else if (k === "out") { this.vd.push(b[m.from]); b[m.from] = null; this.mc[m.from] = 0; }
+    else if (k === "in") { b[m.to] = this.vd.splice(m.n, 1)[0]; this.mc[m.to] = 0; }
+    else if (k === "add") { b[m.to] = m.p; this.mc[m.to] = 0; }
+    else if (k === "rm") { b[m.from] = null; this.mc[m.from] = 0; }
+    else if (k === "normal") { this.cnorm = true; return u; }
+    const kf = this.kf, r = this.rook, c = this.castle; // castling only while king and rook still stand at home
+    c.K = c.K && b[kf] === "K" && b[r.K] === "R"; c.Q = c.Q && b[kf] === "K" && b[r.Q] === "R";
+    c.k = c.k && b[56 + kf] === "k" && b[r.k] === "r"; c.q = c.q && b[56 + kf] === "k" && b[r.q] === "r";
+    this.ep = -1;
+    if (k === "mv" || k === "out" || k === "in") { this.half = 0; if (!W) this.full++; this.turn = W ? "b" : "w"; }
+    return u;
+  }
+  cursedSan(m) {
+    const G = p => ({ K: "♔", Q: "♕", R: "♖", B: "♗", N: "♘", P: "♙", k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" })[p] || p || "", b = this.b;
+    if (m.cur === "mv") return "⚡" + G(b[m.from]) + sqName(m.from) + "→" + sqName(m.to) + (b[m.to] ? "×" + G(b[m.to]) : "");
+    if (m.cur === "out") return "🌀" + G(b[m.from]) + sqName(m.from) + "→void";
+    if (m.cur === "in") return "🌀" + G(this.vd[m.n]) + "void→" + sqName(m.to) + (b[m.to] ? "×" + G(b[m.to]) : "");
+    if (m.cur === "add") return "➕" + G(m.p) + sqName(m.to) + (b[m.to] ? "×" + G(b[m.to]) : "");
+    if (m.cur === "rm") return "🗑" + G(b[m.from]) + sqName(m.from);
+    return "🤝normal rules";
+  }
   _apply(m) { // no legality check; returns undo record
+    if (m.cur) return this._applyCursed(m);
     const b = this.b, p = b[m.from], t = p ? p.toUpperCase() : "", W = this.turn === "w";
     const u = { m, pc: p, cap: b[m.to], castle: { ...this.castle }, ep: this.ep, half: this.half, full: this.full, epCap: -1,
       hk: { ...this.hk }, hkLost: this.hkLost, mc: this.mc.slice() };
@@ -1102,6 +1153,8 @@ class Chess {
     }
   }
   _undo(u) {
+    if (u.snap) { const s = u.snap; for (let i = 0; i < 64; i++) this.b[i] = s.b[i]; // Cursed chess
+      this.vd = s.vd; this.castle = s.castle; this.ep = s.ep; this.half = s.half; this.full = s.full; this.turn = s.turn; this.cnorm = s.cnorm; this.mc = s.mc; return; }
     const m = u.m, b = this.b;
     if (u.mc) this.mc = u.mc;
     if (u.lv) this.lv = u.lv;
@@ -1139,6 +1192,7 @@ class Chess {
   legal() {
     if (this.rule === "fog") return this.kingSq("w") < 0 || this.kingSq("b") < 0 ? [] : this.pseudo(); // no check rules
     if (this.rule === "hidden") return this.hkLost ? [] : this.pseudo();
+    if (this.rule === "cursed" && (this.kingSq("w") < 0 || this.kingSq("b") < 0)) return []; // a king was taken: game over
     const us = this.turn, out = [];
     for (const m of this.pseudo()) {
       const u = this._apply(m);
@@ -1172,8 +1226,9 @@ class Chess {
     return u.m;
   }
   // uci: e2e4 · e7e8q · Evolution: e4d5! (capture and stay) · e2e4^a (evolve to Pawn+) · boss: @del:e4
-  uci(m) { return m.special ? "@" + m.special + ":" + sqName(m.sq) : sqName(m.from) + sqName(m.to) + (m.promo || "") + (m.stay ? "!" : "") + (m.summon ? (m.summon === "N" ? "*n" : m.summon === "Ь" ? "*e" : "*") : "") + (m.evo ? "^" + m.evo.toLowerCase() : ""); }
+  uci(m) { if (m.cur) return m.tok; return m.special ? "@" + m.special + ":" + sqName(m.sq) : sqName(m.from) + sqName(m.to) + (m.promo || "") + (m.stay ? "!" : "") + (m.summon ? (m.summon === "N" ? "*n" : m.summon === "Ь" ? "*e" : "*") : "") + (m.evo ? "^" + m.evo.toLowerCase() : ""); }
   fromUci(s) {
+    if (s[0] === "@" && this.rule === "cursed") return this.cursedMove(s);
     if (s[0] === "@") { const [k, q] = s.slice(1).split(":"), sq = sqFrom(q); return this.specials().find(m => m.special === k && m.sq === sq) || null; }
     if (s.length > 5 || /[!^*]/.test(s)) {
       const rest = s.slice(4), pr = /^[qrbn]/.test(rest) ? rest[0] : null, stay = rest.includes("!"), summon = rest.includes("*n") ? "N" : rest.includes("*e") ? "Ь" : rest.includes("*") ? "P" : null, ev = (rest.match(/\^([a-zα-ωа-яєґї])/) || [])[1];
@@ -1184,6 +1239,7 @@ class Chess {
     return this.legal().find(m => m.from === from && m.to === to && (m.promo || null) === promo && !m.stay && !m.summon && !m.evo) || null;
   }
   san(m) {
+    if (m.cur) return this.cursedSan(m);
     const p = this.b[m.from], t = p ? p.toUpperCase() : "";
     let s;
     if (m.special) return ({ del: "🕳", steal: "🕵x", pawn: "♟@" })[m.special] + sqName(m.sq);
@@ -1230,6 +1286,11 @@ class Chess {
     return false;
   }
   outcome() { // null, or {winner: 'w'|'b'|null, reason}
+    if (this.rule === "cursed") { // no rules: only taking a king ends it (until both agree to normal rules)
+      if (this.kingSq("w") < 0) return { winner: "b", reason: "king captured" };
+      if (this.kingSq("b") < 0) return { winner: "w", reason: "king captured" };
+      if (!this.cnorm) return null;
+    }
     if (this.rule === "fog") {
       if (this.kingSq("w") < 0) return { winner: "b", reason: "king captured" };
       if (this.kingSq("b") < 0) return { winner: "w", reason: "king captured" };
@@ -1990,11 +2051,12 @@ function expTime(tp){return tp.reduce((s,p,k)=>s+p*(TIME_RANGES[k][0]+TIME_RANGE
 function fenBoard(g){let s='';for(let r=7;r>=0;r--){let e=0;for(let f=0;f<8;f++){const p=g.b[r*8+f];if(!p)e++;else{if(e){s+=e;e=0}s+=p}}if(e)s+=e;if(r)s+='/'}return s}
 function lstate(extra){const g=LG.game,o=g.outcome();let over=null;
  if(o){const why=o.reason;if(!o.winner)over='Draw ('+why+')';else over=((o.winner=='w')==(LG.color=='white')?'You win':'HumanBot wins')+' ('+why+')'}
+ else if(LG.rule=='cursed'&&!LG.online&&!g.cnorm&&g.turn!=LG.color[0]&&!g.legal().length)over=g.inCheck()?'You win (checkmate)':'Draw (stalemate)'; // Cursed chess: the bot plays real chess, so it can be mated
  const last=g.moves[g.moves.length-1];
  return Object.assign({ucis:g.moves.map(m=>g.uci(m)),fen:fenBoard(g)+' '+g.turn,turn:g.turn=='w'?'white':'black',legal:g.legal().map(m=>g.uci(m)),
   last:last?g.uci(last):null,check:g.inCheck(),sans:LG.sans.slice(),over,you:LG.color,base:LG.base,inc:LG.inc,
   start:LG.back?startFen960(LG.back):null,setup:LG.fen||null,rule:LG.rule,
-  holes:[...g.holes].map(sqName),boss:g.boss?{side:g.boss.side=='w'?'white':'black'}:null,
+  holes:[...g.holes].map(sqName),void:LG.rule=='cursed'?g.vd.slice():null,cnorm:!!g.cnorm,boss:g.boss?{side:g.boss.side=='w'?'white':'black'}:null,
   specials:g.boss?g.specials().map(m=>g.uci(m)):[],guilt:LG.rule=='guilt'?Object.fromEntries(g.gu.map((v,s)=>[sqName(s),v]).filter(([s,v])=>v)):null,lives:LG.rule=='evo'?Object.fromEntries(g.b.map((p,s)=>!p?null:p.toUpperCase()=='Я'&&g.lv[s]?[sqName(s),'❤'+g.lv[s]]:p.toUpperCase()=='Э'?[sqName(s),'♟'+(7-g.lv[s]%8)]:p.toUpperCase()=='И'?[sqName(s),'♟'+(7-g.lv[s]%8)+' ♞'+(2-Math.floor(g.lv[s]/8))]:p.toUpperCase()=='З'?[sqName(s),'♟'+(5-g.lv[s])]:p.toUpperCase()=='Ъ'?[sqName(s),'♔'+(2-Math.floor(g.lv[s]/8))]:null).filter(x=>x)):null,
   hk:LG.rule=='hidden'?{mine:g.hk[LG.color[0]]>=0?sqName(g.hk[LG.color[0]]):null,theirs:o&&g.hk[LG.color=='white'?'b':'w']>=0?sqName(g.hk[LG.color=='white'?'b':'w']):null,taken:g.hkLost?g.hkLostP:null}:null,castles:Object.fromEntries(g.legal().filter(m=>m.castle).map(m=>[g.uci(m),sqName(m.kTo)]))},extra||{})}
 function startFen960(back){const rf=[...back].map((p,i)=>p=='R'?'abcdefgh'[i]:'').join('');
@@ -2009,9 +2071,9 @@ async function api(path,d){d=d||{};await new Promise(r=>setTimeout(r,20));
  try{
  if(path=='/api/new'){await loadNet();let lvl=+d.level,you=+(d.you||d.level);if(d.chesscom){lvl=Math.round(0.8*lvl+550);you=Math.round(0.8*you+550)}
   let base=null,inc=null;if(d.tc!='none'){const[m,i]=d.tc.split('+');base=Math.round(parseFloat(m)*60);inc=parseInt(i)}
-  const rule=['shape','fog','hidden','boss','evo','guilt'].includes(d.rule)?d.rule:null,fen=d.setup&&rule!='boss'?String(d.setup):null;
+  const rule=['shape','fog','hidden','boss','evo','guilt','cursed'].includes(d.rule)?d.rule:null,fen=d.setup&&rule!='boss'?String(d.setup):null;
   const back=!fen&&/^[RNBQK]{8}$/.test(d.back||'')&&d.back!='RNBQKBNR'?d.back:null;
-  LG={game:new Chess(back||undefined,rule),back,fen,rule,hk0:{w:-1,b:-1},sans:[],level:lvl,you,color:d.color=='random'?(Math.random()<.5?'white':'black'):d.color,base,inc};
+  LG={game:new Chess(back||undefined,rule),online:!!d.online,back,fen,rule,hk0:{w:-1,b:-1},sans:[],level:lvl,you,color:d.color=='random'?(Math.random()<.5?'white':'black'):d.color,base,inc};
   if(fen){const err=setupError(fen,rule);if(err){LG=null;return{error:'Custom position: '+err}}LG.game.setFen(fen)}
   if(rule=='boss'&&d.boss)LG.game.setupBoss(d.boss.side=='black'?'b':'w');
   if(rule=='hidden')for(const c of ['w','b']){ // bots' secret kings: a random non-pawn piece (online: the other side is unknown)
@@ -2024,6 +2086,8 @@ async function api(path,d){d=d||{};await new Promise(r=>setTimeout(r,20));
  if(path=='/api/move'){const m=g.fromUci(d.uci);if(!m)return lstate({error:'illegal move'});LG.sans.push(g.san(m));g.push(m);return lstate()}
  if(path=='/api/bot'&&d.variant){ // rules the nets never learned (Shapeshift): the small search engine plays
   const lv=+d.level||1500,ms=Math.max(400,Math.min(2500,LG.base!=null?(+d.bot_clock/40)*1000:1500));let m,ranked;
+  if(LG.rule=='cursed'){const kill=g.legal().find(x=>g.b[x.to]&&g.b[x.to].toUpperCase()=='K'&&colorOf(g.b[x.to])!=g.turn); // a king left hanging is taken at once
+   if(kill){const san=g.san(kill);LG.sans.push(san);g.push(kill);return lstate({bot_move:g.uci(kill),bot_san:san,think:0.6,cands:[]})}}
   const me=g.turn,mine={[me]:LG.hk0[me]}; // the bot only knows its own secret king
   if(WK){const id=++WKid;const r=await new Promise(res=>{WKwait[id]=res;WK.postMessage({id,moves:g.moves.map(x=>g.uci(x)),variant:1,level:lv,ms,hk:LG.rule=='hidden'?mine:null})});m=g.fromUci(r.move);ranked=r.ranked}
   else{const gc=g.clone();if(LG.rule=='hidden')gc.hk[me=='w'?'b':'w']=-1;const r=searchVariant(gc,lv,ms);m=g.fromUci(gc.uci(r.move));ranked=r.ranked.map(([x,v])=>[gc.uci(x),v])}
@@ -2259,7 +2323,7 @@ function sfWorst(ucis){sfStart();return new Promise(res=>{const sc={};
 async function botMove(my,s,who){const oth=who=='me'?'bot':'me';
  if(S.rule=='fog'){const pos=parseFen(S.fen),kill=S.legal.find(u=>{const q=pos[u.slice(2,4)];return q&&q.toUpperCase()=='K'});
   if(kill){const st=await api('/api/move',{uci:kill});if(st.error)return st;return Object.assign(st,{bot_move:kill,bot_san:st.sans[st.sans.length-1],think:0.8,cands:[]})}} // fog: an exposed king is taken
- if(S.rule=='shape'||S.rule=='hidden'||S.rule=='evo'||S.rule=='guilt')return api('/api/bot',{variant:1,bot_clock:clk[who],your_clock:clk[oth],level:s.bot=='stockfish'?s.sfelo:s.bot=='worstfish'?600:PB.test(s.bot)?2400:(s.lvl||1500)});
+ if(S.rule=='shape'||S.rule=='hidden'||S.rule=='evo'||S.rule=='guilt'||S.rule=='cursed')return api('/api/bot',{variant:1,bot_clock:clk[who],your_clock:clk[oth],level:s.bot=='stockfish'?s.sfelo:s.bot=='worstfish'?600:PB.test(s.bot)?2400:(s.lvl||1500)});
  if(s.bot=='leela'){const secs=S.base!=null?Math.max(0.5,Math.min(10,clk[who]/30+inc*0.6)):10;
   return api('/api/bot',{bot:'leela',nodes:s.nodes,secs})}
  if(s.bot=='worstfish'){const t0=performance.now(),w=await sfWorst(S.ucis||[]);if(my!=gid)return{stale:true};
@@ -2492,14 +2556,15 @@ function applyUci(b,u){if(u[0]=='@'){const [k,q]=u.slice(1).split(':');if(k=='pa
  b[t]=pr?(p==k?pr.toUpperCase():pr):p}
 function blackFirst(){return !!(S&&S.setup&&S.setup.split(' ')[1]=='b')} // custom position: Black moves first
 function fullFirst(){return S&&S.setup?Math.max(1,+S.setup.split(' ')[5]||1):1}
-function posAt(n){if(S&&S.rule=='evo'&&typeof Chess!='undefined')try{const st=S.start?S.start.split(' ')[0].split('/')[7]:undefined,g=new Chess(st,'evo'),us=S.ucis||[];if(S.setup)g.setFen(S.setup);for(let i=0;i<n&&i<us.length;i++)g.push(g.fromUci(us[i]));const o={};g.b.forEach((p,s)=>{if(p)o['abcdefgh'[s%8]+(Math.floor(s/8)+1)]=p});return o}catch(e){} // Evolution: replay with the engine (Life rooks come back)
+function posAt(n){if(S&&(S.rule=='evo'||S.rule=='cursed')&&typeof Chess!='undefined')try{const st=S.start?S.start.split(' ')[0].split('/')[7]:undefined,g=new Chess(st,S.rule),us=S.ucis||[];if(S.setup)g.setFen(S.setup);for(let i=0;i<n&&i<us.length;i++)g.push(g.fromUci(us[i]));const o={};g.b.forEach((p,s)=>{if(p)o['abcdefgh'[s%8]+(Math.floor(s/8)+1)]=p});return o}catch(e){} // Evolution: replay with the engine (Life rooks come back)
  const b=parseFen(S&&(S.setup||S.start)||START),us=S&&S.ucis||[];for(let i=0;i<n&&i<us.length;i++)applyUci(b,us[i]);return b}
 let view=null; // null = live position; otherwise number of half-moves shown
 const RV={ev:[],best:[],tok:0,busy:null,n:0}; // ev[n]: White's score after n half-moves {cp} or {mate}
 function nPly(){return S&&S.ucis?S.ucis.length:0}
 function reviewOn(){return view!=null}
 function draw(){const B=$('board');B.innerHTML='';const rv=reviewOn(),n=rv?view:nPly();
- const pos=rv?posAt(view):S?parseFen(S.fen):parseFen(START),lastU=rv?(n?S.ucis[n-1]:''):(S&&S.last);
+ let lastU=rv?(n?S.ucis[n-1]:''):(S&&S.last);if(lastU&&lastU.startsWith('@mv:'))lastU=lastU.slice(4); // Cursed chess: a free move
+ const pos=rv?posAt(view):S?parseFen(S.fen):parseFen(START);
  const sanN=S&&n?S.sans[n-1]:'',inChk=rv?/[+#]$/.test(sanN||''):S&&S.check,turnW=rv?(n%2==0)!=blackFirst():S&&S.turn=='white';
  const wb=(myColor()=='white')!=flip;const targets=!rv&&sel&&S?S.legal.filter(m=>m.startsWith(sel)).map(m=>m.slice(2,4)).concat(Object.entries(S.castles||{}).filter(([u])=>u.startsWith(sel)).map(([,d])=>d)):[];
  const V=visLevel(),FOG=fogOn()?fogSquares(pos,S.you=='white'):null;
@@ -2534,12 +2599,12 @@ function draw(){const B=$('board');B.innerHTML='';const rv=reviewOn(),n=rv?view:
  const bf=blackFirst(),f0=fullFirst();
  const theirs=i=>FOG&&((i+(bf?1:0))%2==0)!=(S.you=='white'); // fog of war: their moves stay secret until the game ends
  const ms=i=>i<sn.length?'<span class="m'+(rv&&view==i+1?' cur':'')+'" data-i="'+(i+1)+'">'+(theirs(i)?'?':sn[i]+glyph(i+1))+'</span>':'<span></span>';
- if(S&&S.boss&&(S.ucis||[]).some(u=>u[0]=='@'))h='<div class="flow">'+sn.map((x,i)=>ms(i)).join('')+'</div>'; // boss powers break the 2-column rhythm
+ if(S&&(S.boss||S.rule=='cursed')&&(S.ucis||[]).some(u=>u[0]=='@'))h='<div class="flow">'+sn.map((x,i)=>ms(i)).join('')+'</div>'; // boss powers break the 2-column rhythm
  else{let i=0;if(bf&&sn.length){h+='<div class="mr"><span class="n">'+f0+'.</span><span>…</span>'+ms(0)+'</div>';i=1} // a custom position with Black to move
   for(;i<sn.length;i+=2)h+='<div class="mr"><span class="n">'+(f0+Math.floor((i+(bf?1:0))/2))+'.</span>'+ms(i)+ms(i+1)+'</div>'}
  mv.innerHTML=h;mv.classList.toggle('rv',rv);
  if(rv){const c=mv.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest'});else if(view==0)mv.scrollTop=0}else mv.scrollTop=1e9;
- $('nav').style.display=rv?'grid':'none';evalUI(wb);explainUI();abilUI();evoBrUI();if(rv&&RV.evo)evoRevUI();
+ $('nav').style.display=rv?'grid':'none';evalUI(wb);explainUI();abilUI();evoBrUI();curseUI(rv,n);if(rv&&RV.evo)evoRevUI();
  drawClocks()}
 // Evolution: a Tree button in the game buttons opens the Evolution tree
 function evoBrUI(){const el=$('evotr');if(!el)return;el.style.display=S&&S.rule=='evo'?'':'none';el.onclick=()=>evoTree()}
@@ -2559,6 +2624,7 @@ function isMine(p){return p&&((p==p.toUpperCase())==(S.you=='white'))}
 function canPre(){return S&&gameOn&&!S.over&&!(GAME&&(GAME.bvb||GAME.lib))&&!reviewOn()&&S.turn!=S.you}
 function sqAt(x,y){const el=document.elementFromPoint(x,y),s=el&&el.closest?el.closest('#board .sq'):null;return s?s.dataset.sq:null}
 function tryMove(f,t,drag){let ms=S.legal.filter(m=>m.startsWith(f+t)&&!/[!^*]/.test(m));
+ if(cursedOn()&&!ms.length&&!Object.entries(S.castles||{}).some(([u,d])=>u.startsWith(f)&&d==t)){noAnim=!!drag;play('@mv:'+f+t);return true} // Cursed chess: anything goes
  if(!ms.length&&S.legal.some(x=>x.startsWith(f+t+'*')||x.startsWith(f+t+'!'))){noAnim=!!drag;evoMove(f,t,f+t);return true} // only a summon or a ranged capture there
  if(!ms.length)ms=Object.entries(S.castles||{}).filter(([u,d])=>u.startsWith(f)&&d==t).map(([u])=>u); // 960: king to g/c castles
  if(!ms.length)return false;
@@ -2570,6 +2636,7 @@ $('board').addEventListener('contextmenu',e=>e.preventDefault());
 $('board').addEventListener('pointerdown',e=>{const el=e.target.closest('.sq');if(!el||!el.dataset.sq)return;const sq=el.dataset.sq,p=CUR[sq];
  if(HKP){if(e.button===0)hkTap(sq);return}
  if(ABIL&&bossMe()){if(e.button===0)abilTap(sq);return}
+ if(e.button===0&&cursedOn()&&myTurn()&&curseTap(sq,p))return;
  if(e.button==2){RCL=sq;return}if(e.button!==0)return;
  let redraw=false;if(MK.a.length||MK.h.length){MK.a=[];MK.h=[];redraw=true}
  const live=myTurn(),pre=canPre();
@@ -2577,7 +2644,7 @@ $('board').addEventListener('pointerdown',e=>{const el=e.target.closest('.sq');i
  if(sel&&sel!=sq){
   if(live&&tryMove(sel,sq,false))return;
   if(pre&&!isMine(p)){PREM={f:sel,t:sq};sel=null;draw();return}}
- if(isMine(p)){const was=sel==sq;sel=sq;if(pre)PREM=null;draw();startDrag(e,sq,p,was);return}
+ if(isMine(p)||(p&&live&&cursedOn())){const was=sel==sq;sel=sq;if(pre)PREM=null;draw();startDrag(e,sq,p,was);return}
  sel=null;if(pre)PREM=null;draw()});
 function startDrag(e,sq,p,was){const B=$('board'),src=B.querySelector('[data-sq="'+sq+'"] .pc'),sz=B.getBoundingClientRect().width/8;
  const g=document.createElement('div');g.className=B.className;g.style.cssText='position:fixed;pointer-events:none;z-index:50;width:'+sz+'px;height:'+sz+'px;font-size:'+(sz*.78)+'px;display:none;left:0;top:0';
@@ -2590,6 +2657,7 @@ function startDrag(e,sq,p,was){const B=$('board'),src=B.querySelector('[data-sq=
   const d=DRG;DRG=null;g.remove();if(!d)return;if(src)src.style.opacity='';
   const t=d.moved?sqAt(ev.clientX,ev.clientY):null;
   if(!d.moved){if(d.was){sel=null;draw()}return}
+  if(!t&&cursedOn()&&myTurn()){const el=document.elementFromPoint(ev.clientX,ev.clientY);if(el&&el.closest&&el.closest('#cvoid')){noAnim=true;play('@out:'+d.sq);return}} // dropped into the void
   if(!t||t==d.sq){draw();return}
   if(myTurn()){if(!tryMove(d.sq,t,true))draw();return}
   if(canPre()){PREM={f:d.sq,t};sel=null;draw();return}
@@ -2791,7 +2859,8 @@ function startClock(who){stopClock();running=who;last=performance.now();
     {flag:who})}drawClocks()},100)}
 function stopClock(){if(tick)clearInterval(tick);tick=null;running=null}
 function settle(){if(running){const dt=(performance.now()-last)/1000;if(S.base!=null)clk[running]-=dt;last=performance.now()}}
-async function play(uci){if(uci[0]=='@')return doSpecial(uci);settle();if(!gameOn)return;sel=null;stopClock();if(S.base!=null)clk.me+=inc;
+async function play(uci){if(uci[0]=='@'&&S&&S.rule=='cursed'){if(/^@(add|rm|normal)/.test(uci))return curseAct(uci);curseReact()}
+ else if(uci[0]=='@')return doSpecial(uci);settle();if(!gameOn)return;sel=null;stopClock();if(S.base!=null)clk.me+=inc;
  S=await api('/api/move',{uci});draw();lastSnd();
  if(GAME&&GAME.online){await onSend();if(S.over){end(S.over);return}startClock('bot');msg('Waiting for '+GAME.short.bot+'…');return}
  if(S.over){end(S.over);return}botTurn()}
@@ -3052,7 +3121,7 @@ function onUI(loading){const el=$('online');if(!el)return;let h='';
   const mk=modeKey();h+='<div class="small" style="margin-bottom:8px">Mode: <b>'+esc(modeName(mk))+'</b>'+(ON.seek||ON.chal?'':' · <a href="#" id="onmode" style="color:#bab9b8">change</a>')+'</div>';
   if(ON.seek)h+='<div class="small" style="margin:8px 0">🔎 Looking for an opponent ('+esc(tl)+', '+esc(modeName(mk))+')… it starts as soon as someone with the same time and mode joins.</div><button class="play" id="oncancel" style="background:#4b4847">Cancel</button>';
   else if(ON.chal)h+='<div class="small" style="margin:8px 0">'+(ON.chal.to?'📨 Game request sent to <b>'+esc(ON.chal.to.name)+'</b>. It starts when they accept it on the site. You can also send them this link':'Send this link to your friend. The game starts when they open it')+
-   ' ('+esc(tcInfo(ON.chal.tc)[1])+', '+esc(modeName(ON.chal.mode))+(ON.chal.setup?', custom position, unrated':'')+'):</div>'+
+   ' ('+esc(tcInfo(ON.chal.tc)[1])+', '+esc(modeName(ON.chal.mode))+(ON.chal.setup?', custom position, unrated':/cursed/.test(ON.chal.mode||'')?', unrated':'')+'):</div>'+
    '<input readonly id="onlink" value="'+esc(ON.chal.link)+'" style="width:100%;box-sizing:border-box;padding:8px;border-radius:6px;border:0;margin-bottom:8px">'+
    '<div class="row"><span class="chip" id="oncopy">Copy link</span><span class="chip" id="oncancel">Cancel</span></div>';
   else h+='<div class="small" style="margin-bottom:6px">Time: pick it under <b>Time</b> below (now '+esc(tl)+').</div>'+
@@ -3091,7 +3160,7 @@ function onTc(){const tc=tcValue();if(!tc||tc=='none')throw new Error('Online ga
 // a game's mode travels with it (both players play the same mode); new modes only need a field here + in onStart
 function modeKey(){return (opts.variant=='960'?'960':'std')+'|v'+(+opts.vis||0)+(opts.rule&&opts.rule!='none'?'|'+opts.rule:'')}
 function modeName(k){if(k=='boss')return 'Standard'; // a boss duel looks like a normal game to everyone
- const [v,s,r]=(k||'std|v0').split('|'),p=[];p.push(v=='960'?'Chess960':'Standard');if(r)p.push({shape:'Shapeshift',fog:'Fog of war',hidden:'Hidden king',evo:'Evolution',guilt:'Guilt'}[r]||r);
+ const [v,s,r]=(k||'std|v0').split('|'),p=[];p.push(v=='960'?'Chess960':'Standard');if(r)p.push({shape:'Shapeshift',fog:'Fog of war',hidden:'Hidden king',evo:'Evolution',guilt:'Guilt',cursed:'Cursed chess'}[r]||r);
  if(s&&s!='v0')p.push('Visualization L'+s.slice(1));return p.join(' · ')}
 function onGameData(w,b,tc,status,setup){const [m,i]=tc.split('+'),base=Math.round(parseFloat(m)*60),inc=parseInt(i)||0;
  if(setup){const e=edErr(setup);if(e)throw new Error('Your custom position doesn\'t work in '+modeName(modeKey())+': '+e+'.')}
@@ -3201,7 +3270,7 @@ async function onApply(id,g){if(g.status=='waiting'||g.status=='cancelled')retur
  if(g.rule=='hidden'){if(!wasReady&&hkReady()&&!HKP&&gameOn)msg(S.turn==S.you?'Both secret kings are chosen. Your move.':'Both secret kings are chosen. Waiting for '+O.opp.name+'…');
   if(g['hk_'+op]&&S.hk){S.hk.theirs=g['hk_'+op];draw()}}
  while(S.ucis.length<g.moves.length){const u=g.moves[S.ucis.length];
-  if(u[0]=='@'){ // the boss used a power: show it, the boss's turn (and clock) goes on
+  if(u[0]=='@'&&g.rule!='cursed'){ // the boss used a power: show it, the boss's turn (and clock) goes on
    if(u.startsWith('@steal:'))await thiefAnim(u.split(':')[1]);
    S=await api('/api/move',{uci:u});if(S.error)return;clk.bot=g[op[0]+'t'];draw();snd(true);
    msg({del:'🕳 '+O.opp.name+' deleted ',steal:'🕵 '+O.opp.name+' stole the piece on ',pawn:'♟ '+O.opp.name+' put their pawn on '}[u.slice(1).split(':')[0]]+u.split(':')[1]);
@@ -3209,14 +3278,16 @@ async function onApply(id,g){if(g.status=='waiting'||g.status=='cancelled')retur
   settle();stopClock();
   S=await api('/api/move',{uci:u});if(S.error)return;clk.me=g[my[0]+'t'];clk.bot=g[op[0]+'t'];draw();lastSnd();
   if(S.over){end(S.over);return}
-  if(S.turn==S.you){startClock('me');msg('Your move.');if(PREM)setTimeout(firePre,60)}}
+  if(S.turn==S.you){startClock('me');msg('Your move.');if(PREM)setTimeout(firePre,60)}
+  else if(g.rule=='cursed')startClock('bot')} // Cursed chess: they spawned or deleted something, still their turn
+ if(g.rule=='cursed'&&gameOn)curseOnline(g,my,op);
  if(g.status=='over'&&gameOn){const won=g.result==(my=='white'?'1-0':'0-1'),dr=g.result=='1/2-1/2';
   end(dr?'Draw ('+g.reason+')':won?'You win ('+g.reason+')':O.opp.name+' wins ('+g.reason+')')}}
 async function onStart(id,g){gid++;stopClock();gameOn=false;busy=false;PREM=null;sel=null;await reviewStop();MATCH=null;$('info').innerHTML='';
  const my=g.white&&g.white.uid==ON.user.uid?'white':'black',me=g[my],opp=g[my=='white'?'black':'white'];
  $('home').style.display='none';
  S=await api('/api/new',{level:1500,you:1500,chesscom:false,tc:g.tc,color:my,back:g.back||undefined,setup:g.setup||undefined,rule:g.rule||undefined,boss:g.boss||undefined,online:1,model:(document.getElementById('model')||{}).value});if(S.error)return;
- GAME={online:{id,color:my,opp,me,g},bvb:false,spec:{bot:{bot:'online'}},names:{me:me.name+' ('+me.rating+')',bot:opp.name+' ('+opp.rating+')'},short:{me:'You',bot:opp.name},av:{me:'me',bot:'opp'}};
+ GAME={online:{id,color:my,opp,me,g,seenEmo:g.emo&&g.emo.t},bvb:false,spec:{bot:{bot:'online'}},names:{me:me.name+' ('+me.rating+')',bot:opp.name+' ('+opp.rating+')'},short:{me:'You',bot:opp.name},av:{me:'me',bot:'opp'}};
  $('over').style.display='none';$('comm').innerHTML='';showView('game');flip=false;sel=null;inc=S.inc||0;clk.me=clk.bot=S.base||0;gameOn=true;draw();wake(true);
  const mn=g.mode&&modeName(g.mode)!='Standard'?' ('+modeName(g.mode)+')':'';
  msg(S.turn==S.you?'You play '+my+mn+'. Your move.':'You play '+my+mn+'. Waiting for '+opp.name+'…');startClock(S.turn==S.you?'me':'bot');
@@ -3239,10 +3310,10 @@ async function onEnd(t){const O=GAME.online,{F,db}=ON.fb,my=O.color,r=/you win/i
  try{delta=await F.runTransaction(db,async tx=>{const gs=await tx.get(ON.gref),us=await tx.get(F.doc(db,'users',ON.user.uid));const g=gs.data(),u=us.data();
    const done=g.status=='over',fin=done?g.result:res;
    const sc=fin=='1/2-1/2'?0.5:fin==(my=='white'?'1-0':'0-1')?1:0,mr=O.me.rating,orr=O.opp.rating;
-   const d=g.setup?0:Math.round((u.games<20?40:20)*(sc-1/(1+Math.pow(10,(orr-mr)/400)))); // custom positions are unrated
+   const unr=!!g.setup||g.rule=='cursed',d=unr?0:Math.round((u.games<20?40:20)*(sc-1/(1+Math.pow(10,(orr-mr)/400)))); // custom positions and Cursed chess are unrated
    if(!done)tx.update(ON.gref,{status:'over',result:res,reason:REASON(t)});
    if(g.rated&&g.rated[my]!=null)return g.rated[my];
-   if(g.setup){tx.update(ON.gref,{['rated.'+my]:0});return 0}
+   if(unr){tx.update(ON.gref,{['rated.'+my]:0});return 0}
    tx.update(F.doc(db,'users',ON.user.uid),{rating:u.rating+d,games:(u.games||0)+1,[sc==1?'w':sc==0?'l':'d']:(u[sc==1?'w':sc==0?'l':'d']||0)+1});
    tx.update(ON.gref,{['rated.'+my]:d});return d})}catch(e){msg('Game over, but saving the result failed: '+e.message)}
  if(O.g.rule=='hidden'&&S.hk&&S.hk.mine)F.updateDoc(ON.gref,{['hk_'+my]:S.hk.mine,['hk0_'+my]:ON.hk0||'',['hs_'+my]:ON.hkSalt||''}).catch(()=>{}); // reveal
@@ -3253,7 +3324,7 @@ async function onEnd(t){const O=GAME.online,{F,db}=ON.fb,my=O.color,r=/you win/i
 function onLeave(){if(ON.gunsub){ON.gunsub();ON.gunsub=null}ON.gref=null;ON.top=null;$('ovre').textContent='Rematch';GAME=null}
 if(new URLSearchParams(location.search).get('play')){opts.vs='online';localStorage.setItem('hb_vs','online');vsUI()}
 // ---- Game modes: Chess960 (Fischer Random) and visualization training (pieces turn into checkers, then vanish)
-opts.variant=LS('variant','standard');opts.vis=LS('vis','0');opts.rule=LS('rule','none');
+opts.variant=LS('variant','standard');opts.vis=LS('vis','0');opts.rule=LS('rule','none');if(opts.rule=='cursed'&&!isMod((profCached()||{}).uid))opts.rule='none'; // Cursed chess: mods only
 // fog of war: you see your own pieces and every square they could move to (rays stop at the first piece)
 function fogOn(){return !!(S&&S.rule=='fog'&&gameOn&&!S.over&&!(GAME&&(GAME.bvb||GAME.lib))&&!reviewOn())}
 function fogSquares(pos,white){const v=new Set(),F='abcdefgh',at=(f,r)=>f>=0&&f<8&&r>=0&&r<8?F[f]+(r+1):null;
@@ -3304,6 +3375,79 @@ async function doSpecial(tok){if(!gameOn||S.turn!=S.you)return;const [k,q]=tok.s
 document.addEventListener('keydown',e=>{if(!ABIL||!bossMe()||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
  if(e.key=='Escape'){ABIL=null;draw();return}
  if(/^[a-h]$/.test(e.key))ABK=e.key;else if(/^[1-8]$/.test(e.key)&&ABK){abilTap(ABK+e.key);ABK=''}});
+// ---- Cursed chess (mods only): looks like normal chess, no rules. Free actions are "@" moves (see Chess.cursedMove):
+// drag any piece anywhere (ends your turn), the void (drop a piece on it / tap a void piece then a square), spawn and
+// delete (don't end your turn), and 🤝 normal rules when both agree. Bots play real chess. Ghosts float over the board.
+let CTOOL=null,CVOID=null,CGHOST=LS('ghosts','1')!='0';
+function cursedOn(){return !!(S&&S.rule=='cursed'&&!S.cnorm&&gameOn&&!S.over&&!reviewOn()&&!(GAME&&GAME.bvb))}
+function curseTap(sq,p){
+ if(CVOID!=null){const i=CVOID;CVOID=null;play('@in:'+i+':'+sq);return true}
+ if(CTOOL&&CTOOL.k=='add'){curseAct('@add:'+CTOOL.p+':'+sq);return true}
+ if(CTOOL&&CTOOL.k=='rm'){if(p)curseAct('@rm:'+sq);return true}
+ return false}
+async function curseAct(tok){if(!myTurn())return;settle();sel=null;const r=await api('/api/move',{uci:tok});if(r.error){msg('Can\'t do that: '+r.error);return}
+ S=r;draw();snd(/×/.test(S.sans[S.sans.length-1]||''));if(GAME&&GAME.online)await onSend();
+ if(tok=='@normal')msg('🤝 Normal rules from now on.');if(S.over)end(S.over)}
+const CREACT=['?!?!','that\'s illegal 😭','HOW','💀','bro what','?? ok','I saw that 👀','is that allowed?!','📞 calling FIDE…','holy hell'];
+function curseReact(){if(!(GAME&&!GAME.online))return;setTimeout(()=>curseFx(CREACT[Math.floor(Math.random()*CREACT.length)]),350)} // the bot can't believe it
+function curseFx(t,big){const B=$('board').getBoundingClientRect(),el=document.createElement('div');el.className='cfx';el.textContent=t;if(big)el.style.fontSize='46px';
+ el.style.left=(B.left+B.width*(.15+Math.random()*.5))+'px';el.style.top=(B.top+B.height*(.3+Math.random()*.3))+'px';document.body.appendChild(el);
+ requestAnimationFrame(()=>{el.style.transform='translateY(-70px) scale(1.15)';el.style.opacity='0'});setTimeout(()=>el.remove(),1700)}
+function curseUI(rv,n){const el=$('cursebar');if(!el)return;const on=S&&S.rule=='cursed'&&gameOn&&!rv;
+ ghostRun(S&&S.rule=='cursed'&&!rv&&CGHOST&&$('gameview').style.display!='none',n);
+ if(!on){el.innerHTML='';el.dataset.h='';CTOOL=null;CVOID=null;return}
+ const mine=myTurn()&&!S.cnorm,O=GAME&&GAME.online,my=O&&O.color,cn=O&&O.g?O.g['cn_'+my]:false,vd=S.void||[];
+ let h='';
+ if(!S.cnorm){
+  h+='<div class="small">👻 <b>Cursed chess</b>: no rules. '+(mine?'Drag any piece (theirs too) anywhere. Take a king to win.':'Waiting for their move…')+'</div>';
+  h+='<div id="cvoid" title="The void: drag a piece here; tap a piece here, then a square, to bring it back"><span class="vl">🌀 void</span>'+(vd.length?vd.map((p,i)=>'<span class="vp'+(CVOID===i?' on':'')+'" data-v="'+i+'">'+piece(p)+'</span>').join(''):'<span class="vl">drag a piece here</span>')+'</div>';
+  h+='<div class="ab"><button data-c="add" class="'+(CTOOL&&CTOOL.k=='add'?'on':'')+'"'+(mine?'':' disabled')+'>➕ Spawn</button><button data-c="rm" class="'+(CTOOL&&CTOOL.k=='rm'?'on':'')+'"'+(mine?'':' disabled')+'>🗑 Delete</button>'+
+   '<button data-c="normal"'+(cn?' disabled':'')+'>🤝 '+(cn?'Waiting…':'Normal rules')+'</button><button data-c="ghost">👻 '+(CGHOST?'on':'off')+'</button></div>';
+  if(CTOOL&&CTOOL.k=='add')h+='<div class="small">Pick a piece, then tap squares (your turn goes on):</div><div class="cpal">'+'KQRBNPkqrbnp'.split('').map(p=>'<span data-p="'+p+'" class="'+(CTOOL.p==p?'on':'')+'">'+piece(p)+'</span>').join('')+'</div>';
+  if(CTOOL&&CTOOL.k=='rm')h+='<div class="small">Tap pieces to delete them (your turn goes on).</div>';
+ }else h+='<div class="small">🤝 Normal chess rules now.</div><div class="ab"><button data-c="ghost">👻 '+(CGHOST?'on':'off')+'</button></div>';
+ if(O)h+='<div class="ab">'+['😂','💀','🔥','😭','👻','🤡'].map(e=>'<button data-e="'+e+'" style="font-size:18px;min-width:40px">'+e+'</button>').join('')+'</div>';
+ if(el.dataset.h===h)return;el.dataset.h=h; // unchanged: keep the buttons (a redraw mid-click would swallow it)
+ el.innerHTML=h;
+ el.onclick=e=>{const t=e.target.closest('[data-c],[data-v],[data-p],[data-e]');if(!t)return;
+  if(t.dataset.e){curseEmo(t.dataset.e);return}
+  if(t.dataset.v!=null){if(!myTurn()||S.cnorm)return;const i=+t.dataset.v;CVOID=CVOID===i?null:i;CTOOL=null;sel=null;msg(CVOID!=null?'🌀 Now tap a square to bring it back.':'');draw();return}
+  if(t.dataset.p){CTOOL={k:'add',p:t.dataset.p};draw();return}
+  const c=t.dataset.c;
+  if(c=='ghost'){CGHOST=!CGHOST;localStorage.setItem('hb_ghosts',CGHOST?'1':'0');draw();return}
+  if(c=='normal'){curseNormal();return}
+  if(c=='add'||c=='rm'){CVOID=null;CTOOL=CTOOL&&CTOOL.k==c?null:{k:c,p:CTOOL&&CTOOL.p||(S.you=='white'?'Q':'q')};sel=null;draw()}}}
+async function curseNormal(){const O=GAME&&GAME.online;
+ if(!O){if(myTurn())curseAct('@normal');else msg('Wait for your turn.');return} // the bot agrees at once
+ const {F}=ON.fb,my=O.color;try{await F.updateDoc(ON.gref,{['cn_'+my]:true})}catch(e){msg('Couldn\'t send: '+e.message);return}
+ msg('🤝 You asked for normal rules. It switches when '+O.opp.name+' agrees.')}
+function curseOnline(g,my,op){const O=GAME.online;
+ if(g['cn_'+op]&&!g['cn_'+my]&&!O.seenCn&&!S.cnorm){O.seenCn=1;msg('🤝 '+O.opp.name+' wants normal rules. Press 🤝 Normal rules to agree.')}
+ if(g.cn_white&&g.cn_black&&!S.cnorm&&myTurn())curseAct('@normal');
+ if(g.emo&&g.emo.t!=O.seenEmo){O.seenEmo=g.emo.t;curseFx(g.emo.e,true)}
+ draw()}
+async function curseEmo(e){const O=GAME&&GAME.online;if(!O)return;curseFx(e,true);O.seenEmo=null;
+ try{const t=Date.now();O.seenEmo=t;await ON.fb.F.updateDoc(ON.gref,{emo:{by:O.color,e,t}})}catch(x){}}
+// ghosts: a layer over the board (it survives redraws), a few 👻 drifting on wavy paths; a capture lets a ghost rise
+let GHO={on:false,t:null,n:-1};
+function ghostLayer(){let L=$('ghostlay');if(!L){L=document.createElement('div');L.id='ghostlay';document.body.appendChild(L)}
+ const r=$('board').getBoundingClientRect();Object.assign(L.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});return L}
+function ghostRun(on,n){const L=ghostLayer();
+ if(!on){if(GHO.on){GHO.on=false;clearInterval(GHO.t);L.innerHTML='';L.style.display='none'}return}
+ L.style.display='block';
+ if(!GHO.on){GHO.on=true;GHO.n=n;for(let i=0;i<3;i++)setTimeout(ghostFly,i*900);GHO.t=setInterval(()=>{ghostLayer();if(L.children.length<4)ghostFly()},2600)}
+ if(n>GHO.n){const u=S.ucis[n-1]||'',sn=S.sans[n-1]||'';if(/×|x/.test(sn)){const q=u.startsWith('@mv:')?u.slice(6,8):u.startsWith('@in:')||u.startsWith('@add:')?u.slice(-2):u.slice(2,4);ghostRise(q)}}
+ GHO.n=n}
+function ghostFly(){const L=$('ghostlay');if(!L||!GHO.on)return;const W=L.clientWidth,H=L.clientHeight,sz=W*.09,g=document.createElement('div');
+ g.className='gh';g.textContent='👻';g.style.fontSize=sz+'px';L.appendChild(g);
+ const side=Math.random()<.5,x0=side?-sz:W,x1=side?W:-sz,y0=Math.random()*H*.8,amp=H*(.08+Math.random()*.12),k=[],N=8;
+ for(let i=0;i<=N;i++){const f=i/N;k.push({transform:'translate('+(x0+(x1-x0)*f)+'px,'+(y0+Math.sin(f*Math.PI*3)*amp)+'px) scaleX('+(side?-1:1)+')',opacity:i==0||i==N?0:.55})}
+ const a=g.animate(k,{duration:7000+Math.random()*5000,easing:'linear'});a.onfinish=()=>g.remove()}
+function ghostRise(q){const L=$('ghostlay'),B=$('board');if(!L||!q||!/^[a-h][1-8]$/.test(q))return;const t=B.querySelector('[data-sq="'+q+'"]');if(!t)return;
+ const sz=t.offsetWidth,g=document.createElement('div');g.className='gh';g.textContent='👻';g.style.fontSize=sz*.7+'px';L.appendChild(g);
+ const x=t.offsetLeft+sz*.15,y=t.offsetTop;
+ const a=g.animate([{transform:'translate('+x+'px,'+y+'px) scale(.4)',opacity:.9},{transform:'translate('+(x+sz*.3)+'px,'+(y-sz*1.6)+'px) scale(1)',opacity:.6},{transform:'translate('+(x-sz*.2)+'px,'+(y-sz*3.2)+'px) scale(1.1)',opacity:0}],{duration:2200,easing:'ease-out'});a.onfinish=()=>g.remove()}
+addEventListener('resize',()=>{if(GHO.on)ghostLayer()});addEventListener('scroll',()=>{if(GHO.on)ghostLayer()},true);
 // the thief: an original little masked bandit who sneaks in from the side, grabs the piece and runs off
 const THIEF='<svg viewBox="0 0 100 100"><ellipse cx="50" cy="93" rx="27" ry="5" fill="#0006"/>'+
  '<path d="M36 86l-4 8M64 86l4 8" stroke="#24183a" stroke-width="8" stroke-linecap="round"/>'+
@@ -3390,6 +3534,7 @@ function evoGraph(){let el=$('evotree');if(!el){el=document.createElement('div')
   i.querySelectorAll('a[data-k]').forEach(a=>a.onclick=ev=>{ev.preventDefault();const t2=el.querySelector('.eg-n[data-k="'+a.dataset.k+'"]');t2.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});t2.click()})})}
 
 const RULEHELP={none:'Normal rules.',
+ cursed:'👻 Cursed chess (mods only): it looks like normal chess, but there are no rules. On your turn, drag ANY piece (yours or theirs) to ANY square, take anything, throw pieces into the void and bring them back, spawn or delete pieces. Taking a king wins. Bots still play real chess. Online games are unrated, and both players have the same powers. 🤝 Both press "Normal rules" to switch to real chess.',
  shape:'Shapeshift: when a piece captures, it turns into the piece it took. A pawn that takes a queen becomes a queen; a queen that takes a pawn becomes a pawn! Kings stay kings. A piece that becomes a pawn on the far rank turns into a queen. Bots play this with a small search engine (our human-like bots only know normal chess).',
  fog:'Fog of war: you only see your own pieces and the squares they can move to. There is no check: you may move into check, and you win by capturing the king. Their moves stay hidden in the move list until the game ends.',
  evo:'🧬 Evolution: your pieces evolve into stronger pieces as they move. After a piece has made enough moves, you can choose to evolve it right after your move. Each piece has its own branches, ending in a powerful final form. Open the tree to see every evolution and how each one moves.',
@@ -3413,9 +3558,9 @@ function visPiece(p,V){if(!V)return piece(p);if(V>=5)return '';return VISSET[V].
 function modesUI(){const ms=$('mvar');if(!ms.children.length){
   chips(ms,[['standard','Standard'],['960','Chess960 (Fischer Random)']],'variant',modesUI);
   chips($('mvis'),VISL,'vis',()=>{modesUI();draw()});
-  // Evolution is still being designed: only mods see it (signed in as a mod on this device, or ?dev=1)
-  const devOK=isMod((profCached()||{}).uid)||/[?&]dev=1/.test(location.search);
-  chips($('mrule'),RULES,'rule',modesUI);
+  // Cursed chess: only mods see it (signed in as a mod on this device)
+  const modOK=isMod((profCached()||{}).uid);if(!modOK&&opts.rule=='cursed')opts.rule='none';
+  chips($('mrule'),modOK?RULES.concat([['cursed','👻 Cursed (mods)']]):RULES,'rule',modesUI); // Cursed chess: mods only
   $('mgo').onclick=()=>{opts.vs='human';localStorage.setItem('hb_vs','human');vsUI()};
   $('mgon').onclick=()=>{opts.vs='online';localStorage.setItem('hb_vs','online');vsUI()}}
  $('mvarhelp').textContent=opts.variant=='960'?'Bobby Fischer\'s chess: the back pieces start in a random order (960 possible), so opening theory is useless. Bishops on opposite colours, king between the rooks. Castle by moving your king onto your rook (or to g/c). New position every game.':'Normal chess.';
@@ -3424,7 +3569,7 @@ function modesUI(){const ms=$('mvar');if(!ms.children.length){
  const demo=$('mvisdemo'),row=(opts.variant=='960'?rand960():'RNBQKBNR');demo.className='set-'+opts.set;
  const fen=[...row.toLowerCase(),...'pppppppp',...Array(32).fill(''),...'PPPPPPPP',...row];
  let h='';for(let i=0;i<64;i++){const r=Math.floor(i/8),f=i%8;h+='<div class="sq '+((r+f)%2?'d':'l')+'">'+(fen[i]?visPiece(fen[i],+opts.vis||0):'')+'</div>'}demo.innerHTML=h;
- const parts=[];if(opts.variant=='960')parts.push('♜ Chess960');if(opts.rule=='shape')parts.push('🔄 Shapeshift');if(opts.rule=='fog')parts.push('🌫 Fog of war');if(opts.rule=='hidden')parts.push('👑 Hidden king');if(opts.rule=='evo')parts.push('🧬 Evolution');if(opts.rule=='guilt')parts.push('🔴 Guilt');if(+opts.vis)parts.push('👁 Visualization level '+opts.vis);
+ const parts=[];if(opts.variant=='960')parts.push('♜ Chess960');if(opts.rule=='shape')parts.push('🔄 Shapeshift');if(opts.rule=='fog')parts.push('🌫 Fog of war');if(opts.rule=='hidden')parts.push('👑 Hidden king');if(opts.rule=='evo')parts.push('🧬 Evolution');if(opts.rule=='guilt')parts.push('🔴 Guilt');if(opts.rule=='cursed')parts.push('👻 Cursed chess');if(+opts.vis)parts.push('👁 Visualization level '+opts.vis);
  const ml=$('modeline');ml.style.display=parts.length&&(opts.vs=='human'||opts.vs=='bots')?'block':'none';
  ml.innerHTML='Mode: <b>'+parts.join(' · ')+'</b> · <a href="#" style="color:#bab9b8" id="mlchg">change</a>';const c=$('mlchg');if(c)c.onclick=e=>{e.preventDefault();opts.vs='modes';localStorage.setItem('hb_vs','modes');vsUI()}}
 // ---- Home page: shown when the app opens (not when opening a friend's game link); ⌂ in the panel brings it back
