@@ -201,6 +201,8 @@
  .act:hover{background:var(--card2);color:#fff}
  .clock{display:flex;justify-content:space-between;align-items:center;padding:4px 2px;font-size:15px;font-weight:600}
  .clock .who{display:flex;align-items:center;gap:8px}
+ .matl{display:inline-flex;align-items:center;flex-wrap:wrap}.matl .mg{display:inline-flex;margin-right:5px}.matl .mp{width:19px;height:19px;display:inline-block;margin-right:-8px}
+ .matl .mp .pc{width:100%;height:100%}.matl .ml{font-size:12px;color:#bab9b8;margin-left:8px;font-weight:600}.matl.cdrag .mp{cursor:grab}.matl.cdrag .mp:hover{transform:scale(1.25)}
  .clock .av{width:30px;height:30px;border-radius:5px;display:grid;place-items:center;font-size:17px;font-weight:800;background:#555}
  .clock .t{font:700 26px Consolas,monospace;padding:4px 12px;border-radius:6px;background:#262522;color:#9a9894;min-width:110px;text-align:right}
  .clock.active .t{background:#fff;color:#111}
@@ -330,9 +332,9 @@
 </div></div>
 <div class="wrap">
  <div class="boardcol">
-  <div class="clock" id="ctop"><span class="who"><span class="av" id="atop">♞</span><span id="ntop">HumanBot</span></span><span class="t" id="ttop">–</span></div>
+  <div class="clock" id="ctop"><span class="who"><span class="av" id="atop">♞</span><span id="ntop">HumanBot</span><span class="matl" id="mtop"></span></span><span class="t" id="ttop">–</span></div>
   <div class="bwrap"><div id="evalbar"><div id="evalfill"></div><span id="evaltxt"></span></div><div id="board"></div></div>
-  <div class="clock" id="cbot"><span class="who"><span class="av" id="abot">🙂</span><span id="nbot">You</span></span><span class="t" id="tbot">–</span></div>
+  <div class="clock" id="cbot"><span class="who"><span class="av" id="abot">🙂</span><span id="nbot">You</span><span class="matl" id="mbot"></span></span><span class="t" id="tbot">–</span></div>
   <div id="msg"></div>
  </div>
  <div class="side">
@@ -2842,7 +2844,27 @@ function drawClocks(){const hasC=S&&S.base!=null;const meTop=flip;
  const nm=w=>GAME?GAME.names[w]:(w=='me'?'You':BN()),avv=w=>GAME?GAME.av[w]:(w=='me'?'me':opts.bot);
  [['top',meTop?'me':'bot'],['bot',meTop?'bot':'me']].forEach(([k,who])=>{const t=clk[who];nameEl($('n'+k),nm(who),GAME&&GAME.online?(isMod(GAME.online[who=='me'?'me':'opp'].uid)&&'mod'):PB.test(avv(who))&&avv(who),GAME&&GAME.online&&GAME.online[who=='me'?'me':'opp'].cc);$('t'+k).textContent=hasC?fmt(Math.max(0,t)):'–';
   const av=$('a'+k),v=avv(who);if(av.dataset.v!=v){setAv(av,v);av.dataset.v=v}
-  const el=$('c'+k);el.classList.toggle('active',running==who);el.classList.toggle('low',hasC&&t<10)})}
+  const el=$('c'+k);el.classList.toggle('active',running==who);el.classList.toggle('low',hasC&&t<10);
+  const col=GAME&&GAME.bvb?(who=='me'?'white':'black'):who=='me'?(S&&S.you||'white'):((S&&S.you||'white')=='white'?'black':'white'),m=$('m'+k),mh=matHTML(col=='white');
+  if(m.dataset.h!==mh){m.dataset.h=mh;m.innerHTML=mh}m.classList.toggle('cdrag',cursedOn())})}
+// captured pieces and the material lead beside each name (like chess.com). In Cursed chess you can grab one and put it on the board.
+const MVAL={P:1,N:3,B:3,R:5,Q:9};
+function matStart(){if(S&&S.setup){const o={};for(const ch of S.setup.split(' ')[0])if(/[a-zA-Z]/.test(ch))o[ch]=(o[ch]||0)+1;return o}return {P:8,N:2,B:2,R:2,Q:1,p:8,n:2,b:2,r:2,q:1}}
+function matHTML(white){if(!S||!S.fen||S.rule=='evo'||fogOn()||!CUR)return ''; // Evolution pieces change shape; fog would give away hidden captures
+ const st=matStart(),cur={};for(const p of Object.values(CUR))cur[p]=(cur[p]||0)+1;let h='',lead=0;
+ for(const t of 'PNBRQ'){const th=white?t.toLowerCase():t,gone=Math.max(0,(st[th]||0)-(cur[th]||0));
+  if(gone)h+='<span class="mg">'+('<span class="mp" data-p="'+th+'" title="'+(PNAME[t]||t)+'">'+piece(th)+'</span>').repeat(gone)+'</span>';
+  const own=white?t:t.toLowerCase();lead+=MVAL[t]*((cur[own]||0)-(cur[th]||0))}
+ return h+(lead>0?'<span class="ml">+'+lead+'</span>':'')}
+function trayDrag(e,p){const B=$('board'),sz=B.getBoundingClientRect().width/8,g=document.createElement('div');g.className=B.className;
+ g.style.cssText='position:fixed;pointer-events:none;z-index:50;left:0;top:0;width:'+sz+'px;height:'+sz+'px;font-size:'+(sz*.78)+'px';g.innerHTML=piece(p);document.body.appendChild(g);
+ const x0=e.clientX,y0=e.clientY;let moved=false;const at=ev=>{g.style.transform='translate('+(ev.clientX-sz/2)+'px,'+(ev.clientY-sz/2)+'px)'};at(e);
+ const mm=ev=>{if(Math.hypot(ev.clientX-x0,ev.clientY-y0)>5)moved=true;at(ev)};
+ const up=ev=>{removeEventListener('pointermove',mm);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);g.remove();const sq=sqAt(ev.clientX,ev.clientY);
+  if(moved&&sq){curseAct('@add:'+p+':'+sq);return}
+  if(!moved){CTOOL={k:'add',p,once:true};CVOID=null;sel=null;msg('Tap a square to put the '+(PNAME[p.toUpperCase()]||'piece')+' there.');draw()}};
+ addEventListener('pointermove',mm);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+['mtop','mbot'].forEach(id=>$(id).addEventListener('pointerdown',e=>{const t=e.target.closest('.mp');if(!t||!cursedOn()||!myTurn())return;e.preventDefault();trayDrag(e,t.dataset.p)}));
 // a name with a Discord-style blue BOT tag (the Magnus Carlsen bot; BOTTAG is defined next to BOTINFO)
 function nameEl(el,txt,tag,cc){el.textContent=txt;if(cc&&cc.user)el.insertAdjacentHTML('beforeend',ccTag(cc));if(tag=='mod'){el.insertAdjacentHTML('afterbegin',MODTAG);return}if(tag){el.insertAdjacentHTML('afterbegin',ttl(tag));el.insertAdjacentHTML('beforeend',BOTTAG)}}
 function myTurn(){return S&&!S.over&&S.turn==S.you&&gameOn&&!busy&&!HKP&&!(GAME&&GAME.bvb)&&hkReady()}
@@ -3382,7 +3404,7 @@ let CTOOL=null,CVOID=null,CGHOST=LS('ghosts','1')!='0';
 function cursedOn(){return !!(S&&S.rule=='cursed'&&!S.cnorm&&gameOn&&!S.over&&!reviewOn()&&!(GAME&&GAME.bvb))}
 function curseTap(sq,p){
  if(CVOID!=null){const i=CVOID;CVOID=null;play('@in:'+i+':'+sq);return true}
- if(CTOOL&&CTOOL.k=='add'){curseAct('@add:'+CTOOL.p+':'+sq);return true}
+ if(CTOOL&&CTOOL.k=='add'){const pp=CTOOL.p;if(CTOOL.once)CTOOL=null;curseAct('@add:'+pp+':'+sq);return true}
  if(CTOOL&&CTOOL.k=='rm'){if(p)curseAct('@rm:'+sq);return true}
  return false}
 async function curseAct(tok){if(!myTurn())return;settle();sel=null;const r=await api('/api/move',{uci:tok});if(r.error){msg('Can\'t do that: '+r.error);return}
@@ -3394,7 +3416,7 @@ function curseFx(t,big){const B=$('board').getBoundingClientRect(),el=document.c
  el.style.left=(B.left+B.width*(.15+Math.random()*.5))+'px';el.style.top=(B.top+B.height*(.3+Math.random()*.3))+'px';document.body.appendChild(el);
  requestAnimationFrame(()=>{el.style.transform='translateY(-70px) scale(1.15)';el.style.opacity='0'});setTimeout(()=>el.remove(),1700)}
 function curseUI(rv,n){const el=$('cursebar');if(!el)return;const on=S&&S.rule=='cursed'&&gameOn&&!rv;
- ghostRun(S&&S.rule=='cursed'&&!rv&&CGHOST&&$('gameview').style.display!='none',n);
+ ghostRun(S&&S.rule=='cursed'&&!rv&&CGHOST&&$('home').style.display=='none',n);
  if(!on){el.innerHTML='';el.dataset.h='';CTOOL=null;CVOID=null;return}
  const mine=myTurn()&&!S.cnorm,O=GAME&&GAME.online,my=O&&O.color,cn=O&&O.g?O.g['cn_'+my]:false,vd=S.void||[];
  let h='';
@@ -3435,7 +3457,7 @@ function ghostLayer(){let L=$('ghostlay');if(!L){L=document.createElement('div')
 function ghostRun(on,n){const L=ghostLayer();
  if(!on){if(GHO.on){GHO.on=false;clearInterval(GHO.t);L.innerHTML='';L.style.display='none'}return}
  L.style.display='block';
- if(!GHO.on){GHO.on=true;GHO.n=n;for(let i=0;i<3;i++)setTimeout(ghostFly,i*900);GHO.t=setInterval(()=>{ghostLayer();if(L.children.length<4)ghostFly()},2600)}
+ if(!GHO.on){GHO.on=true;GHO.n=n;for(let i=0;i<3;i++)setTimeout(ghostFly,i*900);GHO.t=setInterval(()=>{if($('home').style.display!='none'){L.style.display='none';return}L.style.display='block';ghostLayer();if(L.children.length<4)ghostFly()},2600)}
  if(n>GHO.n){const u=S.ucis[n-1]||'',sn=S.sans[n-1]||'';if(/×|x/.test(sn)){const q=u.startsWith('@mv:')?u.slice(6,8):u.startsWith('@in:')||u.startsWith('@add:')?u.slice(-2):u.slice(2,4);ghostRise(q)}}
  GHO.n=n}
 function ghostFly(){const L=$('ghostlay');if(!L||!GHO.on)return;const W=L.clientWidth,H=L.clientHeight,sz=W*.09,g=document.createElement('div');
