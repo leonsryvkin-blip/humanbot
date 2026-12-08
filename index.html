@@ -309,10 +309,46 @@
   .htext h1{font-size:30px}.htext p{font-size:15px}.hbtn{max-width:none}
   .hcards{grid-template-columns:repeat(2,1fr)}
  }
+ /* ---- Puzzles page ---- */
+ #puz{position:fixed;inset:0;z-index:42;overflow:auto;background:radial-gradient(1200px 600px at 80% -10%,#4a3a2455,transparent),var(--bg);display:none}
+ #puz .in{max-width:1040px;margin:0 auto;padding:18px 22px 40px}
+ .pzh{font-size:34px;margin:6px 0 4px}.pzsub{color:var(--mut);font-size:15px;margin-bottom:18px;line-height:1.45}
+ #pzstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+ #pzcats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+ .pzc{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:10px;padding:14px;cursor:pointer;transition:transform .12s,background .12s}
+ .pzc:hover{background:var(--card2);transform:translateY(-2px)}
+ .pzi{width:58px;height:58px;flex:none;border-radius:12px;background:#b5762a;display:flex;align-items:center;justify-content:center;font:900 26px/1 Segoe UI,system-ui,sans-serif;color:#fff;text-shadow:0 2px 2px #0005}
+ .pzi.mt{background:#b8102e;font-size:22px}.pzi.tc{background:#2f7d8c}.pzi.gm{background:#8a6d3b}
+ .pzt{flex:1;min-width:0}.pzt .nm{font-weight:800;font-size:17px}.pzt .tg{color:var(--mut);font-size:13px;margin-top:2px}
+ .pzbar{height:6px;border-radius:3px;background:#2a2826;margin-top:9px;overflow:hidden}.pzbar i{display:block;height:100%;background:var(--grn)}
+ .pzn{color:#8d8b87;font-size:12px;margin-top:4px}
+ #pzplay{display:none}
+ .pzwrap{display:flex;gap:22px;align-items:flex-start;justify-content:center}
+ #pzb{--sq:min(68px,calc((100vw - 28px)/8));display:grid;grid-template-columns:repeat(8,var(--sq));grid-template-rows:repeat(8,var(--sq));border-radius:4px;overflow:hidden;user-select:none;touch-action:none;box-shadow:0 4px 14px #0007;position:relative}
+ .pzbcol{position:relative}
+ .sq.pzhint{box-shadow:inset 0 0 0 4px #4aa3ff}.sq.pzbad::before{content:"";position:absolute;inset:0;background:#e0413a99;pointer-events:none}
+ .sq.pzok::before{content:"";position:absolute;inset:0;background:#81b64c99;pointer-events:none}
+ .pzghost{position:fixed;z-index:60;pointer-events:none;display:none;font-size:calc(var(--sq,64px)*.78)}.pzghost .pc{width:100%;height:100%}
+ #pzpro{position:absolute;inset:0;background:#000a;display:none;align-items:center;justify-content:center;gap:8px;z-index:5}
+ #pzpro .sq{width:64px;height:64px;font-size:50px;border-radius:8px;background:#e8e2d4}
+ .pzside{width:320px;background:var(--pn);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
+ .pzcatn{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:17px}
+ .pzcatn a{color:var(--mut);font-weight:600;font-size:14px;cursor:pointer}.pzcatn a:hover{color:#fff}
+ #pzturn{background:var(--card);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:center;font-size:16px;font-weight:700;line-height:1.3}
+ #pzturn .sw{width:30px;height:30px;border-radius:6px;flex:none;border:2px solid #0006}
+ #pzturn.ok{background:#3f5a26}#pzturn.bad{background:#6a2a26}#pzturn small{display:block;font-weight:500;color:#ddd;font-size:13px;margin-top:2px}
+ #pzinfo{color:var(--mut);font-size:13.5px;line-height:1.6}#pzinfo b{color:#fff}#pzinfo a{color:#9fcbff}
+ .pztags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}.pztags span{background:#3a3836;border-radius:12px;padding:2px 9px;font-size:12px;color:#ddd}
+ .pzbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+ .pzbtns button{background:var(--card);border:0;border-radius:8px;color:#fff;padding:10px 4px;font-size:20px;cursor:pointer;font-family:inherit}
+ .pzbtns button small{display:block;font-size:12px;color:var(--mut);margin-top:2px}.pzbtns button:hover{background:var(--card2)}
+ .pzme{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--mut)}
+ .pzme b{color:#fff;font-size:20px}.pzme .up{color:#81b64c;font-weight:800}.pzme .dn{color:#e05a4f;font-weight:800}
+ @media (max-width:900px){#puz .in{padding:12px 10px 30px}.pzwrap{flex-direction:column;align-items:center;gap:12px}.pzside{width:100%;max-width:calc(var(--sq,46px)*8 + 40px);box-sizing:border-box}#pzstats{grid-template-columns:repeat(2,1fr)}#pzcats{grid-template-columns:1fr}.pzh{font-size:28px}}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#302e2b"><link rel="apple-touch-icon" href="icon-192.png">
 </head><body class="setupv">
 <div id="home"><div class="in">
- <div class="hnav"><span class="logo">♞ Human<b>Bot</b></span><span class="hnr"><a data-go="human">Play</a><a data-go="online">Online</a><a data-go="lib">Masters</a><a id="hlook" class="hlook" title="Board &amp; pieces">⚙</a><a id="hprof" class="hprof"><span class="pav" id="hpav">👤</span><span id="hpname">Sign in</span></a></span></div>
+ <div class="hnav"><span class="logo">♞ Human<b>Bot</b></span><span class="hnr"><a data-go="human">Play</a><a data-go="online">Online</a><a data-go="lib">Masters</a><a data-go="puz">Puzzles</a><a id="hlook" class="hlook" title="Board &amp; pieces">⚙</a><a id="hprof" class="hprof"><span class="pav" id="hpav">👤</span><span id="hpname">Sign in</span></a></span></div>
  <div class="hero">
   <div id="hboard"></div>
   <div class="htext">
@@ -330,6 +366,28 @@
 <div id="profile"><div class="in">
  <div class="hnav"><span class="logo">♞ Human<b>Bot</b></span><span class="hnr"><a id="pback">← Home</a></span></div>
  <div id="pbody"></div>
+</div></div>
+<div id="puz"><div class="in">
+ <div class="hnav"><span class="logo" id="pzlogo">♞ Human<b>Bot</b></span><span class="hnr"><a id="pzback">← Home</a></span></div>
+ <div id="pzhome">
+  <h1 class="pzh">🧩 Puzzles</h1>
+  <div class="pzsub">Real positions from real games. Pick a theme, find the best move, and your puzzle rating moves up or down like on a puzzle site. Your progress stays on this device.</div>
+  <div id="pzstats"></div>
+  <div id="pzcats"></div>
+  <div class="hfoot">Puzzles come from the Lichess puzzle database (database.lichess.org, public domain, CC0), picked across every rating from beginner to master. In mate puzzles any move that checkmates counts.</div>
+ </div>
+ <div id="pzplay">
+  <div class="pzwrap">
+   <div class="pzbcol"><div id="pzb"></div><div id="pzpro"></div></div>
+   <div class="pzside">
+    <div class="pzcatn"><span id="pzcatname"></span><a id="pzall">All themes</a></div>
+    <div id="pzturn"></div>
+    <div id="pzinfo"></div>
+    <div class="pzbtns" id="pzbtns"></div>
+    <div class="pzme" id="pzme"></div>
+   </div>
+  </div>
+ </div>
 </div></div>
 <div class="wrap">
  <div class="boardcol">
@@ -3627,13 +3685,108 @@ function modesUI(){const ms=$('mvar');if(!ms.children.length){
  ml.innerHTML='Mode: <b>'+parts.join(' · ')+'</b> · <a href="#" style="color:#bab9b8" id="mlchg">change</a>';const c=$('mlchg');if(c)c.onclick=e=>{e.preventDefault();opts.vs='modes';localStorage.setItem('hb_vs','modes');vsUI()}}
 // ---- Home page: shown when the app opens (not when opening a friend's game link); ⌂ in the panel brings it back
 const HOMEPOS='r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP1B1PPP/R2QKB1R'; // a calm Queen's Gambit middlegame
+// ---- Puzzles: themed puzzles from the Lichess puzzle database (CC0), solved on a board of their own
+BOTINFO.puz=['🧩','#b5762a',''];
+const PZC=[['backrank','Back-rank mate','♜','mt','The king is trapped behind its own pawns'],
+ ['m1','Mate in 1','#1','mt','One move to checkmate'],
+ ['m2','Mate in 2','#2','mt','Two moves to checkmate'],
+ ['m3','Mate in 3','#3','mt','Three moves to checkmate'],
+ ['m4','Mate in 3+','#4+','mt','Longer mates: four moves or more'],
+ ['fork','Forks','♞','tc','One piece attacks two at once'],
+ ['pin','Pins','📌','tc','Pin a piece to something worth more'],
+ ['under','Underpromotion','♘','tc','Promote to a knight, rook or bishop'],
+ ['game','Game tactics','♔','gm','Mixed tactics from titled players\' games']];
+const PZ={data:null,cat:null,p:null,g:null,sol:[],step:0,you:'w',sel:null,flip:false,state:'',note:'',failed:false,hint:0,tok:0,last:null,bad:null,ok:null,delta:null};
+function pzSt(){const d={r:1500,n:0,f:0,done:{},streak:0,best:0};try{return Object.assign(d,JSON.parse(localStorage.getItem('hb_pz')||'{}'))}catch(e){return d}}
+function pzSave(s){try{localStorage.setItem('hb_pz',JSON.stringify(s))}catch(e){}}
+async function pzLoad(){if(!PZ.data)PZ.data=await (await fetchSide('puzzles.json')).json();return PZ.data}
+async function puzShow(){$('home').style.display='none';$('puz').style.display='block';pzHome();
+ if(!PZ.data){$('pzcats').innerHTML='<div class="small">Loading puzzles…</div>';try{await pzLoad()}catch(e){$('pzcats').innerHTML='<div class="small">Could not load the puzzles ('+esc(e.message)+'). Check your connection and try again.</div>';return}pzHome()}}
+function pzClose(){PZ.tok++;$('puz').style.display='none';homeShow()}
+function pzHome(){PZ.tok++;PZ.p=null;$('pzhome').style.display='block';$('pzplay').style.display='none';$('puz').scrollTop=0;const s=pzSt();
+ $('pzstats').innerHTML=[[s.r,'Puzzle rating'],[s.n,'Solved'],[s.streak,'Streak'],[s.best,'Best streak']].map(([v,t])=>'<div class="pstat"><b>'+v+'</b><span>'+t+'</span></div>').join('');
+ const el=$('pzcats');if(!PZ.data)return;el.innerHTML='';
+ PZC.forEach(([k,n,ic,cl,t])=>{const L=PZ.data[k]||[],d=L.filter(p=>s.done[p[0]]!=null).length,c=document.createElement('div');c.className='pzc';
+  c.innerHTML='<div class="pzi '+cl+'">'+ic+'</div><div class="pzt"><div class="nm">'+n+'</div><div class="tg">'+t+'</div><div class="pzbar"><i style="width:'+(L.length?d/L.length*100:0).toFixed(1)+'%"></i></div><div class="pzn">'+d+' of '+L.length+' tried · '+(L.length?L[0][3]+'–'+L[L.length-1][3]:'')+'</div></div>';
+  c.onclick=()=>pzStart(k);el.appendChild(c)})}
+function pzPick(k){const s=pzSt(),L=PZ.data[k]||[],cur=PZ.p&&PZ.p[0];let c=L.filter(p=>s.done[p[0]]==null&&p[0]!=cur);if(!c.length)c=L.filter(p=>p[0]!=cur);
+ c=c.slice().sort((a,b)=>Math.abs(a[3]-s.r)-Math.abs(b[3]-s.r)).slice(0,12);return c[Math.floor(Math.random()*c.length)]}
+function pzKey(m){return sqName(m.from)+sqName(m.castle?m.kTo:m.to)+(m.promo||'')}
+function pzMv(u){const g=PZ.g;return g.legal().find(m=>pzKey(m)==u)||g.fromUci(u)}
+function pzPush(u){const m=pzMv(u);if(!m)return false;const cap=!!PZ.g.b[m.to]&&!m.castle;PZ.g.push(m);PZ.last=[m.from,m.castle?m.kTo:m.to];snd(cap);return true}
+function pzStart(k,p){PZ.cat=k;p=p||pzPick(k);if(!p)return;const tok=++PZ.tok,g=new Chess(),e=g.setFen(p[1]);if(e){alert('This puzzle could not be loaded: '+e);return}
+ Object.assign(PZ,{p,g,sol:p[2].split(' '),step:0,you:g.turn=='w'?'b':'w',sel:null,flip:false,state:'wait',note:'',failed:false,shown:false,hint:0,last:null,bad:null,ok:null,delta:null});
+ $('pzhome').style.display='none';$('pzplay').style.display='block';$('pzpro').style.display='none';$('puz').scrollTop=0;pzSide();pzDraw();
+ setTimeout(()=>{if(tok!=PZ.tok)return;pzPush(PZ.sol[0]);PZ.step=1;PZ.state='you';pzSide();pzDraw()},700)}
+function pzRate(score){const s=pzSt(),id=PZ.p[0];if(s.done[id]!=null){PZ.delta=null;s.done[id]=Math.max(s.done[id],score);pzSave(s);return} // a repeat changes nothing
+ const E=1/(1+Math.pow(10,(PZ.p[3]-s.r)/400)),K=s.n+s.f<20?40:20,d=Math.round(K*(score-E));
+ s.r=Math.max(100,s.r+d);s.done[id]=score;if(score){s.n++;s.streak++;s.best=Math.max(s.best,s.streak)}else{s.f++;s.streak=0}pzSave(s);PZ.delta=d}
+function pzFail(){if(!PZ.failed){PZ.failed=true;pzRate(0)}}
+function pzDone(){PZ.state='done';PZ.sel=null;if(!PZ.failed)pzRate(1);pzSide();pzDraw()}
+function pzUser(m){if(PZ.state!='you')return;const tok=PZ.tok,exp=PZ.sol[PZ.step],cap=!!PZ.g.b[m.to]&&!m.castle;PZ.sel=null;
+ PZ.g.push(m);PZ.last=[m.from,m.castle?m.kTo:m.to];snd(cap);const mate=PZ.g.inCheck()&&!PZ.g.legal().length;
+ if(pzKey(m)==exp||mate){PZ.step++;PZ.hint=0;PZ.ok=PZ.last[1];PZ.note='good';
+  if(mate||PZ.step>=PZ.sol.length){pzDone();return}
+  PZ.state='reply';pzSide();pzDraw();
+  setTimeout(()=>{if(tok!=PZ.tok)return;PZ.ok=null;pzPush(PZ.sol[PZ.step]);PZ.step++;PZ.state='you';pzSide();pzDraw()},500);return}
+ PZ.state='wrong';PZ.bad=PZ.last[1];PZ.note='bad';pzFail();pzSide();pzDraw();
+ setTimeout(()=>{if(tok!=PZ.tok)return;PZ.g.pop();PZ.bad=null;const l=PZ.g.moves[PZ.g.moves.length-1];PZ.last=l?[l.from,l.castle?l.kTo:l.to]:null;PZ.state='you';pzSide();pzDraw()},800)}
+function pzTry(from,to){const ms=PZ.g.legal().filter(m=>m.from==from&&(m.castle?m.kTo==to||m.to==to:m.to==to));if(!ms.length)return false;
+ if(ms.length>1&&ms.some(m=>m.promo)){const el=$('pzpro'),w=PZ.you=='w';el.innerHTML='';el.className='set-'+opts.set;
+  ['q','n','r','b'].forEach(k=>{const m=ms.find(x=>x.promo==k);if(!m)return;const b=document.createElement('div');b.className='sq';b.innerHTML=piece(w?k.toUpperCase():k);b.onclick=()=>{el.style.display='none';pzUser(m)};el.appendChild(b)});
+  el.onclick=e=>{if(e.target==el){el.style.display='none';PZ.sel=null;pzDraw()}};el.style.display='flex';return true}
+ pzUser(ms[0]);return true}
+function pzExp(){const u=PZ.sol[PZ.step];return u?pzMv(u):null}
+function pzHint(){if(PZ.state!='you')return;PZ.hint=Math.min(2,PZ.hint+1);pzFail();pzSide();pzDraw()}
+async function pzShow(){if(PZ.state!='you'&&PZ.state!='wrong')return;const tok=++PZ.tok;pzFail();PZ.shown=true;PZ.state='show';PZ.sel=null;PZ.hint=0;PZ.note='';pzSide();
+ if(PZ.g.moves.length&&PZ.bad!=null){PZ.g.pop();PZ.bad=null}
+ while(PZ.step<PZ.sol.length){pzPush(PZ.sol[PZ.step]);PZ.step++;pzDraw();await sleep(700);if(tok!=PZ.tok)return}pzDone()}
+function pzDraw(){const B=$('pzb');if(!B||!PZ.g)return;const g=PZ.g,wb=(PZ.you=='w')!=PZ.flip;B.className='set-'+opts.set;B.style.background=boardBg(opts.theme);
+ const tg=new Set(PZ.sel!=null&&PZ.state=='you'?g.legal().filter(m=>m.from==PZ.sel).map(m=>m.castle?m.kTo:m.to):[]);
+ const ck=g.inCheck()?g.kingSq(g.turn):-1,ex=PZ.hint&&PZ.state=='you'?pzExp():null;let h='';
+ for(let i=0;i<64;i++){const row=i>>3,col=i&7,r=wb?7-row:row,f=wb?col:7-col,s=r*8+f,p=g.b[s];
+  let c='sq '+((r+f)%2?'l':'d');if(PZ.last&&(PZ.last[0]==s||PZ.last[1]==s))c+=' last';if(PZ.sel==s)c+=' sel';if(s==ck)c+=' chk';
+  if(PZ.bad==s)c+=' pzbad';if(PZ.ok==s)c+=' pzok';if(ex&&(ex.from==s||PZ.hint>1&&(ex.castle?ex.kTo:ex.to)==s))c+=' pzhint';if(tg.has(s))c+=p?' cap':' dot';
+  h+='<div class="'+c+'" data-s="'+s+'">'+(col==0?'<span class="coord cr">'+(r+1)+'</span>':'')+(row==7?'<span class="coord cf">'+'abcdefgh'[f]+'</span>':'')+(p?piece(p):'')+'</div>'}
+ B.innerHTML=h}
+function pzSide(){const P=PZ.p;if(!P)return;const s=pzSt(),C=PZ_CAT(PZ.cat),col=PZ.you=='w'?'White':'Black',T=$('pzturn');$('pzcatname').textContent=C[1];
+ const sw='<span class="sw" style="background:'+(PZ.you=='w'?'#f4f2ec':'#2b2a28')+'"></span>';T.className='';
+ if(PZ.state=='done'){T.className=PZ.failed?'':'ok';T.innerHTML=(PZ.shown?'<span>👁 Solution shown<small>Study it, then try the next one.</small></span>':PZ.failed?'<span>✔ Solved<small>Not on the first try, so no rating points this time.</small></span>':'<span>🎉 Solved!<small>'+(s.streak>1?s.streak+' in a row':'Nice find.')+'</small></span>')}
+ else if(PZ.state=='wait')T.innerHTML=sw+'<span>Get ready…<small>Your opponent is about to move.</small></span>';
+ else if(PZ.state=='show')T.innerHTML=sw+'<span>Showing the solution…</span>';
+ else if(PZ.note=='bad'){T.className='bad';T.innerHTML=sw+'<span>✗ That\'s not the move<small>Try again: find the best move for '+col+'.</small></span>'}
+ else if(PZ.note=='good'){T.className='ok';T.innerHTML=sw+'<span>✓ Best move!<small>'+(PZ.state=='reply'?'…':'Keep going: what\'s next for '+col+'?')+'</small></span>'}
+ else T.innerHTML=sw+'<span>Your turn<small>Find the best move for '+col+'.</small></span>';
+ const th=P[4].split(' ').filter(x=>!/^(short|long|veryLong|oneMove|crushing|advantage|master|masterVsMaster|superGM|opening|middlegame|endgame)$/.test(x)).map(x=>x.replace(/([A-Z0-9])/g,' $1').toLowerCase().replace(/^./,c=>c.toUpperCase()).replace(/In (\d)/,'in $1'));
+ $('pzinfo').innerHTML='Puzzle <b>#'+esc(P[0])+'</b> · rating <b>'+(PZ.state=='done'?P[3]:'?')+'</b>'+(PZ.state=='done'?'<div class="pztags">'+th.map(t=>'<span>'+esc(t)+'</span>').join('')+'</div><div style="margin-top:6px"><a href="https://lichess.org/training/'+esc(P[0])+'" target="_blank" rel="noopener">Open on Lichess</a>'+(P[5]?' · <a href="https://lichess.org/'+esc(P[5])+'" target="_blank" rel="noopener">See the game</a>':'')+'</div>':'');
+ const B=$('pzbtns'),btn=(ic,t,f)=>{const b=document.createElement('button');b.innerHTML=ic+'<small>'+t+'</small>';b.onclick=f;B.appendChild(b)};B.innerHTML='';
+ if(PZ.state=='done'){btn('▶','Next puzzle',()=>pzStart(PZ.cat));btn('↻','Try again',()=>pzStart(PZ.cat,PZ.p));btn('⇅','Flip',()=>{PZ.flip=!PZ.flip;pzDraw()});B.firstChild.style.background='var(--grn2)'}
+ else{btn('💡','Hint',pzHint);btn('👁','Solution',pzShow);btn('⇅','Flip',()=>{PZ.flip=!PZ.flip;pzDraw()})}
+ const d=PZ.delta;$('pzme').innerHTML='<span>Your puzzle rating</span><span><b>'+s.r+'</b> '+(d==null?'':d>=0?'<span class="up">+'+d+'</span>':'<span class="dn">'+d+'</span>')+'</span>'}
+function PZ_CAT(k){return PZC.find(c=>c[0]==k)||PZC[0]}
+function pzSqAt(x,y){const el=document.elementFromPoint(x,y),q=el&&el.closest?el.closest('#pzb .sq'):null;return q?+q.dataset.s:null}
+$('pzb').addEventListener('pointerdown',e=>{if(PZ.state!='you'||e.button>0)return;const s=pzSqAt(e.clientX,e.clientY);if(s==null)return;
+ const p=PZ.g.b[s],mine=!!p&&(p==p.toUpperCase())==(PZ.you=='w');
+ if(PZ.sel!=null&&s!=PZ.sel&&!mine){const from=PZ.sel;PZ.sel=null;if(!pzTry(from,s))pzDraw();return}
+ if(!mine){PZ.sel=null;pzDraw();return}
+ const was=PZ.sel==s;PZ.sel=s;pzDraw();e.preventDefault();
+ const B=$('pzb'),src=B.querySelector('[data-s="'+s+'"] .pc'),sz=B.getBoundingClientRect().width/8;if(!src)return;
+ const gh=document.createElement('div');gh.className='pzghost set-'+opts.set;gh.style.cssText='width:'+sz+'px;height:'+sz+'px;--sq:'+sz+'px';gh.innerHTML=piece(p);document.body.appendChild(gh);
+ let moved=false;const sx=e.clientX,sy=e.clientY;
+ const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<5)return;moved=true;gh.style.display='block';gh.style.left=(ev.clientX-sz/2)+'px';gh.style.top=(ev.clientY-sz/2)+'px';src.style.opacity='.3'};
+ const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);gh.remove();src.style.opacity='';
+  const t=pzSqAt(ev.clientX,ev.clientY);if(moved&&t!=null&&t!=s){PZ.sel=null;if(!pzTry(s,t))pzDraw()}else if(moved||was){if(was&&!moved)PZ.sel=null;pzDraw()}};
+ addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+$('pzback').onclick=()=>pzClose();$('pzlogo').addEventListener('click',()=>{PZ.tok++;$('puz').style.display='none'});
+$('pzall').onclick=()=>pzHome();
 function homeUI(){const fen=[];for(const row of HOMEPOS.split('/'))for(const ch of row)if(/\d/.test(ch))for(let i=0;i<+ch;i++)fen.push('');else fen.push(ch);
  const hb=$('hboard');hb.className='set-'+opts.set;hb.style.background=boardBg(opts.theme);hb.innerHTML=sqs(64,8,fen);
  const pros=BOTS.filter(([v])=>PB.test(v)),card=(v,name,tag,go)=>{const d=document.createElement('div');d.className='hcard';
   d.innerHTML='<div class="av" style="background:'+avBg(v)+'">'+avHTML(v)+'</div><div class="nm">'+name+'</div><div class="tg">'+tag+'</div>';d.onclick=go;return d};
  $('hpros').innerHTML='';pros.forEach(([v,t])=>$('hpros').appendChild(card(v,ttl(v)+esc(t)+BOTTAG,v=='magnus'?'World Champion · Prime 2014 or now':v=='hikaru'?'Speed chess legend · 79,000 games':(p=>p?'~'+p.rating+' · '+p.games.toLocaleString('en')+' games':'')(PLAYERS.find(p=>'p_'+p.id==v)),()=>homeGo('human',v))));
  $('hmore').innerHTML='';
- [['humanbot','HumanBot','Plays like a real person at any rating',()=>homeGo('human','humanbot')],
+ [['puz','Puzzles','Mates, forks, pins and more',()=>puzShow()],
+  ['humanbot','HumanBot','Plays like a real person at any rating',()=>homeGo('human','humanbot')],
   ['opp','Play online','Real opponents, ratings and a leaderboard',()=>homeGo('online')],
   ['gm','Masters','Famous games, explained move by move',()=>homeGo('lib')],
   ['modes','Game modes','Chess960 and visualization training',()=>homeGo('modes')],
@@ -3641,7 +3794,7 @@ function homeUI(){const fen=[];for(const row of HOMEPOS.split('/'))for(const ch 
   ['setup','Set up a position','Any position, vs a bot or a friend',()=>{homeGo('human');posEdit()}]].forEach(([v,n,t,f])=>$('hmore').appendChild(card(v,n,t,f)));
  const R=REC(),s=Object.values(R).reduce((a,c)=>({w:a.w+c.w,d:a.d+c.d,l:a.l+c.l}),{w:0,d:0,l:0}),n=s.w+s.d+s.l;
  $('hstats').innerHTML=n?'Your games vs bots on this device: <b style="color:#81b64c">'+s.w+'</b> wins · <b>'+s.d+'</b> draws · <b style="color:#e05a4f">'+s.l+'</b> losses':''}
-function homeGo(vs,bot){$('home').style.display='none';if(!gameOn)showView('setup');
+function homeGo(vs,bot){if(vs=='puz'){puzShow();return}$('home').style.display='none';if(!gameOn)showView('setup');
  if(bot){const c=document.querySelector('#bots .card[data-v="'+bot+'"]');if(c)c.click()}
  opts.vs=vs;localStorage.setItem('hb_vs',vs);vsUI();window.scrollTo(0,0)}
 function homeShow(){homeUI();$('home').style.display='block';$('home').scrollTop=0}
