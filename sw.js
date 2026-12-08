@@ -1,4 +1,4 @@
-const V='hb-4f37afa5d3',NETS='hb-nets-1';
+const V='hb-6b185575',NETS='hb-nets-1';
 const SHELL=['./','./index.html','./manifest.json','./icon-192.png','./icon-512.png','./puzzles.json'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!=V&&k!=NETS).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
