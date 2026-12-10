@@ -355,10 +355,142 @@
  .pzme{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--mut)}
  .pzme b{color:#fff;font-size:20px}.pzme .up{color:#81b64c;font-weight:800}.pzme .dn{color:#e05a4f;font-weight:800}
  @media (max-width:900px){#puz .in{padding:12px 10px 30px}.pzwrap{flex-direction:column;align-items:center;gap:12px}.pzside{width:100%;max-width:calc(var(--sq,46px)*8 + 40px);box-sizing:border-box}#pzstats{grid-template-columns:repeat(2,1fr)}#pzcats{grid-template-columns:repeat(2,1fr);gap:8px}.pzc{padding:10px 8px;gap:8px}.pzc .tg,.pzc .pzbar{display:none}.pzi{width:38px;height:38px;font-size:17px;border-radius:9px}.pzi.mt{font-size:15px}.pzt .nm{font-size:14px;padding-right:18px}.pzn{font-size:11px}.pzc .ck{width:18px;height:18px;font-size:11px;top:6px;right:6px}#pzlad{grid-template-columns:repeat(3,1fr)}.pzh{font-size:28px}}
+ /* ---- Endgame drills + Analysis board */
+ .xpage{position:fixed;inset:0;z-index:42;overflow:auto;background:radial-gradient(1200px 600px at 80% -10%,#24384a55,transparent),var(--bg);display:none}
+ .xpage .in{max-width:1080px;margin:0 auto;padding:18px 22px 40px}
+ .xb{--sq:min(68px,calc((100vw - 28px)/8));display:grid;grid-template-columns:repeat(8,var(--sq));grid-template-rows:repeat(8,var(--sq));border-radius:4px;overflow:hidden;user-select:none;touch-action:none;box-shadow:0 4px 14px #0007;position:relative}
+ .xbw{position:relative;display:flex;gap:6px;align-items:stretch}
+ .xarrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+ .xpro{position:absolute;inset:0;background:#000a;display:flex;align-items:center;justify-content:center;gap:8px;z-index:6}
+ .xpro .sq{width:64px;height:64px;font-size:50px;border-radius:8px;background:#e8e2d4}
+ .xturn{background:var(--card);border-radius:10px;padding:14px;display:flex;gap:12px;align-items:center;font-size:16px;font-weight:700;line-height:1.3}
+ .xturn .sw{width:30px;height:30px;border-radius:6px;flex:none;border:2px solid #0006}
+ .xturn.ok{background:#3f5a26}.xturn.bad{background:#6a2a26}.xturn small{display:block;font-weight:500;color:#ddd;font-size:13px;margin-top:2px}
+ .xinfo{color:var(--mut);font-size:13.5px;line-height:1.6}.xinfo b{color:#fff}.xinfo a{color:#9fcbff}
+ .egg{font-size:19px;font-weight:800;margin:22px 0 10px}
+ .eglist{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+ .egc{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:10px;padding:14px;cursor:pointer;transition:transform .12s,background .12s;border:2px solid transparent}
+ .egc:hover{background:var(--card2);transform:translateY(-2px)}.egc.done{border-color:#4e6a33}
+ .egc .pzi{background:#2f7d8c;font-size:24px}.egc .pzi.dr{background:#7a4fa0}.egc .pzi.wn{background:#b5762a}
+ .egc .gl{display:inline-block;font-size:11px;font-weight:800;border-radius:9px;padding:1px 7px;margin-left:6px;vertical-align:2px;background:#3a3836;color:#ddd}
+ .egtip{background:var(--card);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;color:#d8d5cf}.egtip b{color:#fff}
+ .egmv{display:flex;justify-content:space-between;background:var(--card);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--mut)}.egmv b{color:#fff;font-size:18px}
+ /* analysis */
+ #anbar{width:22px;border-radius:4px;overflow:hidden;background:#403d39;position:relative;flex:none}
+ #anbar i{position:absolute;left:0;right:0;bottom:0;background:#f0eee9;transition:height .3s}
+ #anbar.fl i{bottom:auto;top:0}
+ #anbar span{position:absolute;left:0;right:0;text-align:center;font-size:10px;font-weight:800;z-index:1;bottom:3px;color:#403d39}
+ #anbar.bl span{bottom:auto;top:3px;color:#eee}#anbar.fl span{bottom:auto;top:3px}#anbar.fl.bl span{top:auto;bottom:3px}
+ .anwrap{display:flex;gap:22px;align-items:flex-start;justify-content:center}
+ .anside{width:380px;background:var(--pn);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+ .anhd{display:flex;justify-content:space-between;align-items:center;gap:8px}.anhd b{font-size:16px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .anhd label{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mut);cursor:pointer;white-space:nowrap}
+ #anlines{background:var(--card);border-radius:8px;font-size:13.5px;min-height:20px}
+ #anlines .al{display:flex;gap:8px;padding:6px 10px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #2a2826}#anlines .al:last-child{border-bottom:0}
+ #anlines .al:hover{background:var(--card2)}#anlines .al b{min-width:46px;flex:none;text-align:center;border-radius:4px;background:#f0eee9;color:#222;font-size:12.5px;padding:1px 0}
+ #anlines .al b.bk{background:#403d39;color:#eee}#anlines .al span{overflow:hidden;text-overflow:ellipsis;color:#ddd}
+ #anlines .dp{padding:5px 10px;font-size:12px;color:var(--mut)}
+ #anmoves{background:var(--card);border-radius:8px;max-height:300px;overflow:auto;font-size:14px}
+ #anmoves .mr{display:grid;grid-template-columns:40px 1fr 1fr;padding:3px 8px}#anmoves .mr:nth-child(odd){background:#262522}
+ #anmoves .n{color:#8b8987}#anmoves .m{font-weight:600;cursor:pointer;border-radius:4px;padding:0 4px;justify-self:start}#anmoves .m:hover{background:#3a3835}#anmoves .m.cur{background:#5a5753;color:#fff}
+ #anmoves .em{padding:10px;color:var(--mut);font-size:13px}
+ .annav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+ .annav button,.anact button{background:var(--card);border:0;border-radius:8px;color:#fff;padding:8px 4px;font-size:18px;cursor:pointer;font-family:inherit}
+ .annav button:hover,.anact button:hover{background:var(--card2)}
+ .anact{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.anact button{font-size:13px;font-weight:700;padding:9px 4px}
+ #anside2{font-size:13px;color:var(--mut);line-height:1.5}#anside2 b{color:#fff}
+ #anvar{display:none;background:#4a3d22;border-radius:8px;padding:7px 10px;font-size:13px;justify-content:space-between;align-items:center;gap:8px}#anvar a{color:#ffd57a;cursor:pointer;font-weight:700;white-space:nowrap}
+ #anrev{font-size:13.5px;color:#ddd;line-height:1.6}#anrev .acc{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0}
+ #anrev .acc div{background:var(--card);border-radius:8px;padding:8px;text-align:center}#anrev .acc b{display:block;font-size:22px}
+ #anrev svg{width:100%;height:64px;display:block;border-radius:6px;cursor:pointer;margin-top:4px}
+ #anmoves .g{font-weight:800;margin-left:2px}
+ #animp{position:fixed;inset:0;background:#000b;z-index:70;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}
+ #animp .box{background:var(--pn);border-radius:12px;padding:18px;width:min(560px,100%);box-sizing:border-box;display:flex;flex-direction:column;gap:10px}
+ #animp h3{margin:0;font-size:19px}#animp textarea{width:100%;box-sizing:border-box;height:130px;background:#1e1d1b;color:#eee;border:1px solid #444;border-radius:8px;padding:8px;font:13px/1.4 ui-monospace,Consolas,monospace;resize:vertical}
+ #animp .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}#animp input,#animp select{background:#1e1d1b;color:#eee;border:1px solid #444;border-radius:8px;padding:8px;font-size:14px;font-family:inherit}
+ #animp input{flex:1;min-width:120px}#animp button{background:var(--card2);border:0;border-radius:8px;color:#fff;padding:9px 14px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+ #animp button.go{background:var(--grn)}#animp .err{color:#ff8a80;font-size:13px}#animp .sub{font-size:13px;color:var(--mut)}
+ #angames{display:flex;flex-direction:column;gap:5px;max-height:360px;overflow:auto}
+ #angames div{background:var(--card);border-radius:8px;padding:8px 10px;cursor:pointer;font-size:13.5px;display:flex;justify-content:space-between;gap:8px}#angames div:hover{background:var(--card2)}
+ #angames .r{font-weight:800;flex:none}#angames .rw{color:#81b64c}#angames .rl{color:#e05a4f}#angames .rd{color:#bab9b8}#angames small{color:var(--mut);display:block}
+ .hmini{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px;max-width:560px}
+ .hmini button{background:var(--card2);border:0;border-bottom:4px solid #3a3836;border-radius:10px;color:#fff;padding:10px 4px 8px;cursor:pointer;font:800 14px/1.2 inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;margin:0}
+ .hmini button span{font-size:22px}.hmini button:hover{background:#4d4a46}
+ @media (max-width:900px){.xpage .in{padding:12px 10px 30px}.anwrap{flex-direction:column;align-items:center;gap:12px}.anside{width:100%;max-width:calc(var(--sq,46px)*8 + 40px)}
+  .xb{--sq:min(68px,calc((100vw - 48px)/8))}#egplay .xb{--sq:min(68px,calc((100vw - 24px)/8))}.eglist{grid-template-columns:1fr 1fr;gap:8px}.egc{padding:10px 8px;gap:8px}.egc .pzi{width:38px;height:38px;font-size:17px}.egc .tg{display:none}.egc .nm{font-size:14px}.hmini{max-width:none}}
+ /* ---- Opening trainer */
+ .opi.w{background:#e9e4d8;color:#2b2a28;text-shadow:none}.opi.b{background:#2b2a28;color:#f4f2ec;border:2px solid #4a4743}
+ .opbar{height:4px;background:#3a3836;border-radius:2px;margin-top:6px;overflow:hidden}.opbar i{display:block;height:100%;background:#81b64c}
+ .opside{width:360px}
+ .optabs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+ .opsum{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font-size:13px}.opm.bk{color:#c9a26b}.opm.bk.cur{color:#fff}
+ .optabs button{background:var(--card);border:0;border-radius:8px;color:var(--mut);padding:9px;font:700 14px inherit;font-family:inherit;cursor:pointer}
+ .optabs button.on{background:#4a6fa5;color:#fff}
+ .oplines{display:flex;flex-direction:column;gap:4px}
+ .opl{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:7px;padding:7px 10px;font-size:13.5px;cursor:pointer;color:#ddd;border:2px solid transparent}
+ .opl:hover{background:var(--card2)}.opl.on{border-color:#4a6fa5;color:#fff;font-weight:700}.opl b{color:#81b64c}
+ .opidea{max-height:260px;overflow:auto}.opidea ul{margin:8px 0 0;padding-left:18px}.opidea li{margin:3px 0}
+ .opplan{margin-top:10px;padding-top:10px;border-top:1px solid #3a3836}
+ .opmoves{position:relative;background:var(--card);border-radius:8px;padding:8px 10px;font-size:14px;line-height:1.9;max-height:120px;overflow:auto}
+ .opn{color:var(--mut);margin-right:3px}.opm{padding:1px 4px;border-radius:4px;margin-right:4px;cursor:pointer;font-weight:600}
+ .opm:hover{background:var(--card2)}.opm.cur{background:#4a6fa5;color:#fff}.opm.fut{color:#8d8b87;font-weight:500}.opm.q{color:var(--mut);cursor:default}
+ .opfoot{display:flex;justify-content:space-between;gap:8px;font-size:13px}.opfoot a{color:var(--mut);cursor:pointer}.opfoot a:hover{color:#fff}
+ @media (max-width:900px){#opplay .xb{--sq:min(68px,calc((100vw - 24px)/8))}.opside{width:100%}.opidea{max-height:none}#opturn{order:1;padding:10px 12px}#opidea{order:2}#opbtns{order:3}#opmoves{order:4}#oplines{order:6}.opfoot{order:7}}
+ /* ---- Insights */
+ .inform{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+ .inform select,.inform input{background:var(--card);border:1px solid #4a4743;border-radius:8px;color:#fff;padding:10px 12px;font:inherit;font-size:15px}
+ .inform select{width:auto;flex:none}.inform input{flex:1;min-width:160px;width:auto}
+ .inform button{background:var(--grn2,#5d8a35);border:0;border-radius:8px;color:#fff;font:800 15px inherit;font-family:inherit;padding:10px 18px;cursor:pointer}.inform button:disabled{opacity:.5;cursor:default}
+ #inprog{color:var(--mut);font-size:14px;margin:6px 0 14px}#inprog .pb{height:6px;background:#3a3836;border-radius:3px;overflow:hidden;margin-top:6px;max-width:520px}#inprog .pb i{display:block;height:100%;background:#81b64c;transition:width .3s}
+ #inprog a{color:#9fcbff;cursor:pointer;margin-left:8px}
+ .inhead{display:flex;gap:20px;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+ .inhead .who{font-size:20px;font-weight:800}.inhead .sub{color:var(--mut);font-size:13.5px;margin-top:3px}
+ .inhead .big{display:flex;gap:18px;margin-left:auto}.inhead .big div{text-align:center}.inhead .big b{display:block;font-size:24px}.inhead .big span{color:var(--mut);font-size:12px}
+ .intop{display:grid;grid-template-columns:280px 1fr;gap:14px;align-items:start}
+ .inradar{background:var(--card);border-radius:12px;padding:10px}
+ .inskills{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+ .insk{background:var(--card);border-radius:12px;padding:12px 14px;border:2px solid transparent}.insk.weak{border-color:#a8433b}.insk.strong{border-color:#4e6a33}
+ .insk .t{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}.insk .t b{font-size:22px}
+ .insk .bar{height:6px;background:#3a3836;border-radius:3px;margin:7px 0;overflow:hidden}.insk .bar i{display:block;height:100%}
+ .insk .r{color:#d8d5cf;font-size:13px;line-height:1.45}.insk .tag{font-size:11px;font-weight:800;border-radius:9px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+ .insk.weak .tag{background:#a8433b}.insk.strong .tag{background:#4e6a33}
+ .intrain{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+ .intrain .egc .pzi{font-size:24px}
+ .intab{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:10px;overflow:hidden}
+ .intab th{text-align:left;color:var(--mut);font-weight:600;font-size:12.5px;padding:8px 10px;border-bottom:1px solid #3a3836}
+ .intab td{padding:8px 10px;border-bottom:1px solid #2f2d2b}.intab tr:last-child td{border-bottom:0}
+ .intab tr.ck{cursor:pointer}.intab tr.ck:hover td{background:var(--card2)}
+ .intab .W{color:#81b64c;font-weight:800}.intab .L{color:#e05a4f;font-weight:800}.intab .D{color:#bbb;font-weight:800}
+ .incols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+ .inmut{color:var(--mut);font-size:13px}
+ @media (max-width:900px){#intr .xb{--sq:min(68px,calc((100vw - 24px)/8))}.intop,.incols{grid-template-columns:1fr}.inradar{max-width:320px;margin:0 auto}.inhead .big{margin-left:0;gap:10px 14px;flex-wrap:wrap}.inhead .big b{font-size:20px}.intab .hm{display:none}}
+ .intips{display:flex;flex-direction:column;gap:8px}
+ .intip{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.5;color:#d8d5cf}
+ .intip .ic{font-size:22px;line-height:1.1;flex:none;width:28px;text-align:center}.intip b{color:#fff;font-size:15px}
+ .plbox{background:var(--card);border-radius:12px;padding:14px 16px;margin-bottom:14px;border:2px solid #3d5a80}
+ .plh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px;font-weight:800}.plh a{font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}.plh a:hover{color:#fff}
+ .plform{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.plform label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mut)}
+ .plform input,.plform select{background:var(--card2);border:1px solid #4a4743;border-radius:8px;color:#fff;padding:9px 10px;font:inherit;font-size:15px;width:auto}.plform input{width:110px}
+ .plform button{background:#4a6fa5;border:0;border-radius:8px;color:#fff;font:800 15px inherit;font-family:inherit;padding:10px 18px;cursor:pointer}
+ .plchip{display:inline-block;background:var(--card2);border-radius:12px;padding:2px 9px;font-size:12.5px;color:#ddd;margin:2px 0}
+ .plstats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 8px}.plstats div{background:var(--card2);border-radius:8px;padding:8px;text-align:center}.plstats b{display:block;font-size:17px}.plstats span{font-size:11.5px;color:var(--mut)}
+ .plbar{height:6px;background:#3a3836;border-radius:3px;overflow:hidden}.plbar i{display:block;height:100%;background:#81b64c}
+ .plwk{margin:12px 0 8px;font-size:14px;color:#ddd}
+ .pltasks{display:flex;flex-direction:column;gap:6px}
+ .pltask{display:flex;align-items:center;gap:10px;background:var(--card2);border-radius:9px;padding:9px 10px}
+ .pltask .ck{width:22px;height:22px;flex:none;border-radius:6px;border:2px solid #6a6865;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:900;font-size:14px}
+ .pltask.ok .ck{background:#5d8a35;border-color:#5d8a35}.pltask.ok .tx b{text-decoration:line-through;color:#aaa}
+ .pltask .ic{font-size:20px;flex:none}.pltask .tx{flex:1;min-width:0;display:flex;flex-direction:column}.pltask .tx b{font-size:14.5px}.pltask .tx span{font-size:12.5px;color:var(--mut)}
+ .pltask .pn{font-weight:800;font-size:13px;color:#ddd}
+ .pltask button{background:#4a6fa5;border:0;border-radius:7px;color:#fff;font:700 13px inherit;font-family:inherit;padding:7px 14px;cursor:pointer}
+ .plcal{display:flex;flex-direction:column;gap:4px;margin:14px 0 4px}.plrow{display:flex;gap:4px;align-items:center}.plrow .wl{width:58px;font-size:12px;color:var(--mut)}
+ .plrow i{width:22px;height:22px;border-radius:5px;background:#2f2d2b}.plrow i.d0{background:#4a2b28}.plrow i.d1{background:#8a7a2c}.plrow i.d2{background:#5d8a35}.plrow i.td{outline:2px solid #9fcbff;outline-offset:1px}
+ .plprog{margin-top:12px}.plch{width:100%;max-width:480px;display:block;background:#2b2927;border-radius:8px}.plsk{margin-top:8px;display:flex;flex-wrap:wrap;gap:4px}
+ @media (max-width:900px){.plstats{grid-template-columns:repeat(2,1fr)}.plform label{flex:1}.plform input,.plform select{width:100%;box-sizing:border-box}.plform button{width:100%}}
 </style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#302e2b"><link rel="apple-touch-icon" href="icon-192.png">
 </head><body class="setupv">
 <div id="home"><div class="in">
- <div class="hnav"><span class="logo">♞ Human<b>Bot</b></span><span class="hnr"><a data-go="human">Play</a><a data-go="online">Online</a><a data-go="lib">Masters</a><a data-go="puz">Puzzles</a><a id="hlook" class="hlook" title="Board &amp; pieces">⚙</a><a id="hprof" class="hprof"><span class="pav" id="hpav">👤</span><span id="hpname">Sign in</span></a></span></div>
+ <div class="hnav"><span class="logo">♞ Human<b>Bot</b></span><span class="hnr"><a data-go="human">Play</a><a data-go="online">Online</a><a data-go="lib">Masters</a><a data-go="puz">Puzzles</a><a data-go="op">Openings</a><a data-go="an">Analysis</a><a data-go="ins">Insights</a><a id="hlook" class="hlook" title="Board &amp; pieces">⚙</a><a id="hprof" class="hprof"><span class="pav" id="hpav">👤</span><span id="hpname">Sign in</span></a></span></div>
  <div class="hero">
   <div id="hboard"></div>
   <div class="htext">
@@ -366,7 +498,7 @@
    <p>Trained on millions of real games, so they think, hesitate and make mistakes like players at your level, from beginner to grandmaster. Or take on bots of Magnus, Hikaru and GothamChess.</p>
    <button class="play hbtn" data-go="human"><span class="ic">🤖</span><span>Play a bot<small>Any level from 600 to 2600</small></span></button>
    <button class="play hbtn alt" data-go="online"><span class="ic">🌐</span><span>Play online<small>Real people, ratings, a link for friends</small></span></button>
-   <button class="play hbtn alt" data-go="puz"><span class="ic">🧩</span><span>Solve puzzles<small>Mates, forks, pins and more, pick your range</small></span></button>
+   <div class="hmini"><button data-go="puz"><span>🧩</span>Puzzles</button><button data-go="eg"><span>♔</span>Endgames</button><button data-go="an"><span>🔍</span>Analysis</button><button data-go="op"><span>📖</span>Openings</button><button data-go="ins"><span>📊</span>Insights</button></div>
    <div id="hstats"></div>
   </div>
  </div>
@@ -405,6 +537,98 @@
    </div>
   </div>
  </div>
+</div></div>
+<div id="egp" class="xpage"><div class="in">
+ <div class="hnav"><span class="logo" id="eglogo">♞ Human<b>Bot</b></span><span class="hnr"><a id="egback">← Home</a></span></div>
+ <div id="eghome">
+  <h1 class="pzh">♔ Endgame drills</h1>
+  <div class="pzsub">Play the classic endings against Stockfish at full strength. It defends (or attacks) perfectly, so your technique has to be right. Each try starts from a fresh position.</div>
+  <div id="egstats"></div>
+  <div id="eglist"></div>
+ </div>
+ <div id="egplay" style="display:none">
+  <div class="pzwrap">
+   <div class="xbw"><div id="egb" class="xb"></div></div>
+   <div class="pzside">
+    <div class="pzcatn"><span id="egname"></span><a id="egall">All drills</a></div>
+    <div id="egturn" class="xturn"></div>
+    <div class="egmv" id="egmv"></div>
+    <div class="pzbtns" id="egbtns"></div>
+    <div class="egtip" id="egtip"></div>
+   </div>
+  </div>
+ </div>
+</div></div>
+<div id="opp" class="xpage"><div class="in">
+ <div class="hnav"><span class="logo" id="oplogo">♞ Human<b>Bot</b></span><span class="hnr"><a id="opback">← Home</a></span></div>
+ <div id="ophome">
+  <h1 class="pzh">📖 Opening trainer</h1>
+  <div class="pzsub">Learn the main lines of popular openings move by move, with the idea behind each move. Then practise them from memory, or play them against a bot that varies its replies and tells you when, and why, a move goes wrong.</div>
+  <div id="opstats"></div>
+  <div id="oplist"></div>
+ </div>
+ <div id="opplay" style="display:none">
+  <div class="pzwrap">
+   <div class="xbw"><div id="opb" class="xb"></div></div>
+   <div class="pzside opside">
+    <div class="pzcatn"><span id="opname"></span><a id="opall">All openings</a></div>
+    <div class="optabs" id="optabs"><button data-m="learn">📖 Learn</button><button data-m="drill">🎯 Practise</button><button data-m="play">🤖 Play</button></div>
+    <div class="oplines" id="oplines"></div>
+    <div id="opturn" class="xturn"></div>
+    <div class="egtip opidea" id="opidea"></div>
+    <div class="opmoves" id="opmoves"></div>
+    <div class="pzbtns" id="opbtns"></div>
+    <div class="opfoot"><a id="opflip">⇅ Flip</a><a id="opyou">Play as Black</a><a id="opan">🔍 Analyse</a></div>
+   </div>
+  </div>
+ </div>
+</div></div>
+<div id="inp" class="xpage"><div class="in">
+ <div class="hnav"><span class="logo" id="inlogo">♞ Human<b>Bot</b></span><span class="hnr"><a id="inback">← Home</a></span></div>
+ <div id="inmain">
+  <h1 class="pzh">📊 Insights</h1>
+  <div class="pzsub">Stockfish goes through your recent games on Lichess or Chess.com and scores six skills: opening, tactics, endgame, converting wins, saving bad positions, and time. Then you train on positions from your own games.</div>
+  <div class="inform"><select id="insrc"><option value="li">Lichess</option><option value="cc">Chess.com</option></select><input id="inuser" placeholder="Your username" autocomplete="off" spellcheck="false"><select id="inn"><option value="10">10 games</option><option value="20" selected>20 games</option><option value="30">30 games</option></select><button id="ingo">Analyse my games</button></div>
+  <div id="inprog"></div>
+  <div id="inres"></div>
+ </div>
+ <div id="intr" style="display:none">
+  <div class="pzwrap">
+   <div class="xbw"><div id="inb" class="xb"></div></div>
+   <div class="pzside">
+    <div class="pzcatn"><span id="inname"></span><a id="inall">Back to insights</a></div>
+    <div id="inturn" class="xturn"></div>
+    <div class="egtip" id="intip"></div>
+    <div class="pzbtns" id="inbtns"></div>
+   </div>
+  </div>
+ </div>
+</div></div>
+<div id="anp" class="xpage"><div class="in">
+ <div class="hnav"><span class="logo" id="anlogo">♞ Human<b>Bot</b></span><span class="hnr"><a id="anback">← Home</a></span></div>
+ <div class="anwrap">
+  <div class="xbw"><div id="anbar"><i></i><span></span></div><div id="anb" class="xb"></div></div>
+  <div class="anside">
+   <div class="anhd"><b id="antitle">🔍 Analysis board</b><label><input type="checkbox" id="aneng"> Stockfish</label></div>
+   <div id="anlines"></div>
+   <div id="anvar"><span>You're exploring your own line.</span><a id="anback2">↩ Back to the game</a></div>
+   <div id="anmoves"></div>
+   <div class="annav"><button id="an0" title="Start (Home)">⏮</button><button id="anp1" title="Back (←)">◀</button><button id="ann1" title="Forward (→)">▶</button><button id="anN" title="End (End)">⏭</button><button id="anfl" title="Flip the board">⇅</button></div>
+   <div class="anact"><button id="animpb">📥 Import game</button><button id="anrevb">📊 Review game</button><button id="annew">♟ New board</button><button id="anpgn">📋 Copy PGN</button><button id="anfen">📋 Copy FEN</button><button id="anund">↶ Undo move</button></div>
+   <div id="anrev"></div>
+   <div id="anside2"></div>
+  </div>
+ </div>
+</div></div>
+<div id="animp"><div class="box">
+ <h3>📥 Import a game</h3>
+ <div class="sub">Your recent games from Lichess or Chess.com:</div>
+ <div class="row"><select id="ansrc"><option value="li">Lichess</option><option value="cc">Chess.com</option></select><input id="anuser" placeholder="Username" spellcheck="false" autocomplete="off"><button id="anfetch" class="go">Find games</button></div>
+ <div id="angames"></div>
+ <div class="sub">Or paste a PGN (a whole game) or a FEN (one position):</div>
+ <textarea id="antxt" spellcheck="false" placeholder="[Event &quot;...&quot;]&#10;1. e4 e5 2. Nf3 Nc6 ...&#10;&#10;or: rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1"></textarea>
+ <div class="err" id="anerr"></div>
+ <div class="row" style="justify-content:flex-end"><button id="animpx">Cancel</button><button id="anload" class="go">Load</button></div>
 </div></div>
 <div class="wrap">
  <div class="boardcol">
@@ -522,6 +746,7 @@
     <button class="act" id="flip">⇅<small>Flip</small></button>
     <button class="act" id="resign">⚑<small>Resign / draw</small></button>
     <button class="act" id="pgnbtn">📋<small>PGN</small></button>
+    <button class="act" id="anbtn">🔍<small>Analyse</small></button>
     <button class="act" id="evotr" style="display:none">🌳<small>Tree</small></button>
    </div>
    <button class="play" id="newgame" style="font-size:19px;padding:11px">New game</button>
@@ -2995,7 +3220,7 @@ function end(t,o){gameOn=false;stopClock();PREM=null;sel=null;drawClocks();
  if(GAME&&GAME.bvb){t=t.replace('You win','White wins').replace('HumanBot wins','Black wins');matchResult(t,o);if(!MATCH||MATCH.g>=MATCH.n)reviewStart();return}
  msg('Game over: '+t.replace('HumanBot',BNshort())+hkReveal());reviewStart();wake(false);
  if(GAME&&!GAME.lib){const r=/you win/i.test(t)?'win':/draw/i.test(t)?'draw':'loss';GAME.res=r;const k=GAME.names.bot,R=REC();R[k]=R[k]||{w:0,l:0,d:0};R[k][r[0]]++;
-  localStorage.setItem('hb_rec',JSON.stringify(R));mgEnd(r);const my=gid;setTimeout(()=>{if(my==gid)overUI(t,r,R[k])},700)}}
+  localStorage.setItem('hb_rec',JSON.stringify(R));if(typeof inPlanTick=='function')inPlanTick('game');mgEnd(r);const my=gid;setTimeout(()=>{if(my==gid)overUI(t,r,R[k])},700)}}
 function REC(){try{return JSON.parse(localStorage.getItem('hb_rec')||'{}')}catch(e){return {}}}
 function overUI(t,r,c){const h=$('ovhd');h.className='hd '+r;
  const why=t.replace(/^(You win|HumanBot wins|Draw)\s*/,'').replace(/[()]/g,'').replace('HumanBot',BNshort());
@@ -3723,9 +3948,9 @@ function pzClose(){PZ.tok++;$('puz').style.display='none';homeShow()}
 const PZLAD=[[400,800,'Beginner'],[800,1200,'Casual'],[1200,1600,'Club'],[1600,2000,'Strong'],[2000,2400,'Expert'],[2400,3400,'Master']];
 function pzSelGet(){const d={cats:['m1','m2','fork','pin'],lo:800,hi:1600,order:'rand'};try{return Object.assign(d,JSON.parse(localStorage.getItem('hb_pzsel')||'{}'))}catch(e){return d}}
 function pzSelSet(x){localStorage.setItem('hb_pzsel',JSON.stringify(x))}
-function pzPool(){const S=pzSelGet(),seen=new Set,out=[];if(!PZ.data)return out;
+function pzPool(){if(PZ.custom)return PZ.custom.list;const S=pzSelGet(),seen=new Set,out=[];if(!PZ.data)return out;
  PZC.forEach(([k])=>{if(!S.cats.includes(k))return;for(const p of PZ.data[k]||[])if(p[3]>=S.lo&&p[3]<=S.hi&&!seen.has(p[0])){seen.add(p[0]);out.push([p,k])}});return out}
-function pzHome(){PZ.tok++;PZ.p=null;$('pzhome').style.display='block';$('pzplay').style.display='none';const s=pzSt(),S=pzSelGet();
+function pzHome(){PZ.tok++;PZ.p=null;PZ.custom=null;$('pzhome').style.display='block';$('pzplay').style.display='none';const s=pzSt(),S=pzSelGet();
  $('pzstats').innerHTML=[[s.r,'Puzzle rating'],[s.n,'Solved'],[s.streak,'Streak'],[s.best,'Best streak']].map(([v,t])=>'<div class="pstat"><b>'+v+'</b><span>'+t+'</span></div>').join('');
  const el=$('pzcats');if(!PZ.data)return;el.innerHTML='';
  PZC.forEach(([k,n,ic,cl,t])=>{const L=(PZ.data[k]||[]).filter(p=>p[3]>=S.lo&&p[3]<=S.hi),d=L.filter(p=>s.done[p[0]]!=null).length,on=S.cats.includes(k),c=document.createElement('div');c.className='pzc'+(on?' on':'');
@@ -3752,7 +3977,7 @@ function pzStart(p,k){if(!p){const x=pzPick();if(!x){pzHome();return}[p,k]=x}PZ.
  Object.assign(PZ,{p,g,sol:p[2].split(' '),step:0,you:g.turn=='w'?'b':'w',sel:null,flip:false,state:'wait',note:'',failed:false,shown:false,hint:0,last:null,bad:null,ok:null,delta:null});
  $('pzhome').style.display='none';$('pzplay').style.display='block';$('pzpro').style.display='none';$('puz').scrollTop=0;pzSide();pzDraw();
  setTimeout(()=>{if(tok!=PZ.tok)return;pzPush(PZ.sol[0]);PZ.step=1;PZ.state='you';pzSide();pzDraw()},700)}
-function pzRate(score){const s=pzSt(),id=PZ.p[0];if(s.done[id]!=null){PZ.delta=null;s.done[id]=Math.max(s.done[id],score);pzSave(s);return} // a repeat changes nothing
+function pzRate(score){if(typeof inPlanTick=='function')inPlanTick('pz');const s=pzSt(),id=PZ.p[0];if(s.done[id]!=null){PZ.delta=null;s.done[id]=Math.max(s.done[id],score);pzSave(s);return} // a repeat changes nothing
  const E=1/(1+Math.pow(10,(PZ.p[3]-s.r)/400)),K=s.n+s.f<20?40:20,d=Math.round(K*(score-E));
  s.r=Math.max(100,s.r+d);s.done[id]=score;if(score){s.n++;s.streak++;s.best=Math.max(s.best,s.streak)}else{s.f++;s.streak=0}pzSave(s);PZ.delta=d}
 function pzFail(){if(!PZ.failed){PZ.failed=true;pzRate(0)}}
@@ -3783,7 +4008,7 @@ function pzDraw(){const B=$('pzb');if(!B||!PZ.g)return;const g=PZ.g,wb=(PZ.you==
   if(PZ.bad==s)c+=' pzbad';if(PZ.ok==s)c+=' pzok';if(ex&&(ex.from==s||PZ.hint>1&&(ex.castle?ex.kTo:ex.to)==s))c+=' pzhint';if(tg.has(s))c+=p?' cap':' dot';
   h+='<div class="'+c+'" data-s="'+s+'">'+(col==0?'<span class="coord cr">'+(r+1)+'</span>':'')+(row==7?'<span class="coord cf">'+'abcdefgh'[f]+'</span>':'')+(p?piece(p):'')+'</div>'}
  B.innerHTML=h}
-function pzSide(){const P=PZ.p;if(!P)return;const s=pzSt(),C=PZ_CAT(PZ.cat),col=PZ.you=='w'?'White':'Black',T=$('pzturn');{const S=pzSelGet();$('pzcatname').textContent=C[1]+' · '+S.lo+'–'+(S.hi>=3000?'3000+':S.hi)}
+function pzSide(){const P=PZ.p;if(!P)return;const s=pzSt(),C=PZ_CAT(PZ.cat),col=PZ.you=='w'?'White':'Black',T=$('pzturn');{const S=pzSelGet();$('pzcatname').textContent=PZ.custom?PZ.custom.name:C[1]+' · '+S.lo+'–'+(S.hi>=3000?'3000+':S.hi)}
  const sw='<span class="sw" style="background:'+(PZ.you=='w'?'#f4f2ec':'#2b2a28')+'"></span>';T.className='';
  if(PZ.state=='done'){T.className=PZ.failed?'':'ok';T.innerHTML=(PZ.shown?'<span>👁 Solution shown<small>Study it, then try the next one.</small></span>':PZ.failed?'<span>✔ Solved<small>Not on the first try, so no rating points this time.</small></span>':'<span>🎉 Solved!<small>'+(s.streak>1?s.streak+' in a row':'Nice find.')+'</small></span>')}
  else if(PZ.state=='wait')T.innerHTML=sw+'<span>Get ready…<small>Your opponent is about to move.</small></span>';
@@ -3814,6 +4039,807 @@ $('pzb').addEventListener('pointerdown',e=>{if(PZ.state!='you'||e.button>0)retur
 $('pzback').onclick=()=>pzClose();$('pzlogo').addEventListener('click',()=>{PZ.tok++;$('puz').style.display='none'});
 $('pzall').onclick=()=>pzHome();$('pzgo').onclick=()=>pzStart();$('pzlo').oninput=()=>pzRng('lo');$('pzhi').oninput=()=>pzRng('hi');
 $('pzallt').onclick=()=>{const x=pzSelGet();x.cats=x.cats.length==PZC.length?[]:PZC.map(c=>c[0]);pzSelSet(x);pzHome()};
+// ==== Endgame drills + Analysis board ====
+// Their own Stockfish worker, so a game's review on the game page keeps the main one. One search at a time: a newer request stops the older.
+const XE={w:null,cur:null,n:0};
+function xeStart(){if(XE.w)return;const bin=atob(IMG.sf.wasm),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+ const wu=URL.createObjectURL(new Blob([u8],{type:'application/wasm'}));
+ XE.w=new Worker(URL.createObjectURL(new Blob([IMG.sf.js],{type:'text/javascript'}))+'#'+encodeURIComponent(wu));
+ XE.w.onmessage=e=>{const l=String(e.data);if(XE.cur)XE.cur.on(l)};XE.w.postMessage('uci');XE.w.postMessage('setoption name UCI_Chess960 value false')}
+async function xeGo(pos,go,onInfo,mpv){xeStart();const my=++XE.n;while(XE.cur){XE.w.postMessage('stop');await XE.cur.p}if(my!=XE.n)return null;
+ let done;const c={p:new Promise(r=>done=r)};c.on=l=>{if(l.startsWith('bestmove')){XE.cur=null;done(l.split(' ')[1])}else if(onInfo&&l.startsWith('info')&&/ score /.test(l))onInfo(l)};
+ XE.cur=c;XE.w.postMessage('setoption name MultiPV value '+(mpv||1));XE.w.postMessage(pos);XE.w.postMessage(go);return c.p}
+function xeStop(){XE.n++;if(XE.cur)XE.w.postMessage('stop')}
+function xeInfo(l){const g=k=>{const m=new RegExp(' '+k+' (\\S+)').exec(l);return m?m[1]:null},sc=/ score (cp|mate) (-?\d+)/.exec(l),pv=/ pv (.+)$/.exec(l);
+ return {d:+g('depth')||0,k:+(g('multipv')||1),sc:sc?(sc[1]=='cp'?{cp:+sc[2]}:{mate:+sc[2]}):null,pv:pv?pv[1].trim().split(/\s+/):[]}}
+function xePos(start,ucis){return 'position fen '+start+(ucis.length?' moves '+ucis.join(' '):'')}
+// moves as standard UCI (castling e1g1), the position as FEN, a FEN board from a 64-square array (a1 = 0)
+function xKey(m){return sqName(m.from)+sqName(m.castle?m.kTo:m.to)+(m.promo||'')}
+function xMv(g,u){return g.legal().find(m=>xKey(m)==u)||(u&&u.length>=4?g.fromUci(u):null)}
+function xBoardFen(b){let s='';for(let r=7;r>=0;r--){let e=0;for(let f=0;f<8;f++){const p=b[r*8+f];if(!p)e++;else{if(e){s+=e;e=0}s+=p}}if(e)s+=e;if(r)s+='/'}return s}
+function xFen(g){const c=['K','Q','k','q'].filter(k=>g.castle[k]).join('')||'-';return xBoardFen(g.b)+' '+g.turn+' '+c+' '+(g.ep>=0?sqName(g.ep):'-')+' '+g.half+' '+g.full}
+function xGame(start,ucis){const g=new Chess(),e=g.setFen(start);if(e)throw new Error(e);for(const u of ucis||[]){const m=xMv(g,u);if(!m)break;g.push(m)}return g}
+function xEvW(sc,turn){if(!sc)return null;return sc.mate!=null?{mate:turn=='w'?sc.mate:-sc.mate}:{cp:turn=='w'?sc.cp:-sc.cp}} // the score from White's side
+function xEvTxt(e){if(!e)return '…';if(e.mate!=null)return e.mate==0?'#':(e.mate>0?'+':'-')+'M'+Math.abs(e.mate);const v=e.cp/100;return (v>0?'+':'')+v.toFixed(Math.abs(v)<10?1:0)}
+// a board: click or drag, promotion picker, last move, arrows. o: g() · pov() 'w'|'b' · can() · move(m) · deco() {last:[a,b],hl:{sq:cls},arrows:[[uci,colour]]}
+function xBoard(el,o){const B={el,sel:null,flip:false};
+ B.white=()=>(o.pov()=='w')!=B.flip;
+ B.draw=()=>{const g=o.g();if(!g)return;const wb=B.white(),D=(o.deco&&o.deco())||{},can=o.can();el.className='xb set-'+opts.set;el.style.background=boardBg(opts.theme);
+  if(B.sel!=null&&!can)B.sel=null;
+  const tg=new Set(B.sel!=null?g.legal().filter(m=>m.from==B.sel).map(m=>m.castle?m.kTo:m.to):[]),ck=g.inCheck()?g.kingSq(g.turn):-1;let h='';
+  for(let i=0;i<64;i++){const row=i>>3,col=i&7,r=wb?7-row:row,f=wb?col:7-col,s=r*8+f,p=g.b[s];
+   let c='sq '+((r+f)%2?'l':'d');if(D.last&&(D.last[0]==s||D.last[1]==s))c+=' last';if(B.sel==s)c+=' sel';if(s==ck)c+=' chk';if(D.hl&&D.hl[s])c+=' '+D.hl[s];if(tg.has(s))c+=p?' cap':' dot';
+   h+='<div class="'+c+'" data-s="'+s+'">'+(col==0?'<span class="coord cr">'+(r+1)+'</span>':'')+(row==7?'<span class="coord cf">'+'abcdefgh'[f]+'</span>':'')+(p?piece(p):'')+'</div>'}
+  if(D.arrows&&D.arrows.length)h+=arrowSvg(D.arrows,wb).replace('id="arrow"','class="xarrow"');
+  el.innerHTML=h};
+ B.try=(from,to)=>{const g=o.g(),ms=g.legal().filter(m=>m.from==from&&(m.castle?m.kTo==to||m.to==to:m.to==to));if(!ms.length)return false;
+  if(ms.some(m=>m.promo)){const w=g.turn=='w',pr=document.createElement('div');pr.className='xpro set-'+opts.set;
+   ['q','n','r','b'].forEach(k=>{const m=ms.find(x=>x.promo==k);if(!m)return;const b=document.createElement('div');b.className='sq';b.innerHTML=piece(w?k.toUpperCase():k);
+    b.onclick=ev=>{ev.stopPropagation();pr.remove();B.sel=null;o.move(m)};pr.appendChild(b)});
+   pr.onclick=()=>{pr.remove();B.sel=null;B.draw()};el.parentNode.appendChild(pr);return true}
+  B.sel=null;o.move(ms[0]);return true};
+ const at=(x,y)=>{const t=document.elementFromPoint(x,y),q=t&&t.closest?t.closest('.sq'):null;return q&&el.contains(q)?+q.dataset.s:null};
+ el.addEventListener('pointerdown',e=>{if(!o.can()||e.button>0)return;const s=at(e.clientX,e.clientY);if(s==null)return;const g=o.g(),p=g.b[s],mine=!!p&&(p==p.toUpperCase())==(g.turn=='w');
+  if(B.sel!=null&&s!=B.sel&&!mine){const from=B.sel;B.sel=null;if(!B.try(from,s))B.draw();return}
+  if(!mine){B.sel=null;B.draw();return}
+  const was=B.sel==s;B.sel=s;B.draw();e.preventDefault();
+  const src=el.querySelector('[data-s="'+s+'"] .pc'),sz=el.getBoundingClientRect().width/8;if(!src)return;
+  const gh=document.createElement('div');gh.className='pzghost set-'+opts.set;gh.style.cssText='width:'+sz+'px;height:'+sz+'px;--sq:'+sz+'px';gh.innerHTML=piece(p);document.body.appendChild(gh);
+  let moved=false;const sx=e.clientX,sy=e.clientY;
+  const mv=ev=>{if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<5)return;moved=true;gh.style.display='block';gh.style.left=(ev.clientX-sz/2)+'px';gh.style.top=(ev.clientY-sz/2)+'px';src.style.opacity='.3'};
+  const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);gh.remove();src.style.opacity='';
+   const t=at(ev.clientX,ev.clientY);if(moved&&t!=null&&t!=s){B.sel=null;if(!B.try(s,t))B.draw()}else if(moved||was){if(was&&!moved)B.sel=null;B.draw()}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up);addEventListener('pointercancel',up)});
+ return B}
+function xPage(id,on){$(id).style.display=on?'block':'none';if(on){$('home').style.display='none';$(id).scrollTop=0}}
+
+// ---- Endgame drills: [id, group, name, icon, goal, tip, positions ('rand:<white pieces>' or FENs), you]
+// goal: mate = checkmate the bare king · win = mate, or promote / reach an easy won ending · hold = reach a draw, or survive HOLD moves without losing
+const EGD=[
+ ['kq','Basic checkmates','Queen mate','♛','mate','Use the queen to shrink the box around the king (a knight\'s jump away from it), push it to the edge, then bring your own king and mate. <b>Watch out for stalemate!</b>','rand:Q'],
+ ['krr','Basic checkmates','Two-rook ladder','♜','mate','The rooks take turns checking, one rank or file at a time, and walk the king to the edge. If the king comes close to a rook, move that rook far away along its line.','rand:RR'],
+ ['kr','Basic checkmates','Rook mate','♖','mate','The rook makes a wall the king can\'t cross. Bring your king up, face the other king, then check along the edge. Use waiting moves with the rook to make the king step where you want.','rand:R'],
+ ['kbb','Basic checkmates','Two bishops','♝','mate','Side by side the bishops make a diagonal wall. Push the king into a corner together with your king; mate comes in the corner.','rand:BB'],
+ ['kbn','Basic checkmates','Bishop and knight','♞','mate','The hardest basic mate: it only works in a corner of your bishop\'s colour. Drive the king to the edge, then march it along to the right corner (the knight does a "W" walk). You have 50 moves.','rand:BN'],
+ ['kpw','Pawn endings','King and pawn: win','♙','win','Lead with your king, not the pawn. Get your king in front of the pawn and <b>take the opposition</b> (kings face to face with them to move). A spare pawn move can win the opposition back.',
+  ['8/8/3k4/8/3K4/8/3P4/8 w - - 0 1','4k3/8/4K3/4P3/8/8/8/8 w - - 0 1','8/3k4/8/2K5/3P4/8/8/8 w - - 0 1','8/8/8/8/7k/5K2/6P1/8 w - - 0 1','4k3/8/8/8/8/8/5P2/4K3 w - - 0 1','8/8/8/8/3k4/5P2/6K1/8 w - - 0 1','8/1k6/8/8/4K3/2P5/8/8 w - - 0 1','8/3k4/8/2K5/4P3/8/8/8 w - - 0 1','8/8/4k3/8/8/5KP1/8/8 w - - 0 1','8/8/3k4/8/8/8/4KP2/8 w - - 0 1','1k6/8/8/2PK4/8/8/8/8 w - - 0 1']],
+ ['kpd','Pawn endings','King and pawn: hold the draw','♚','hold','Stay in front of the pawn. Keep the opposition; when your king has to step back, step <b>straight</b> back so you can face the king again. On the last rank the stalemate trick saves you.',
+  ['8/8/1k6/4P3/8/4K3/8/8 b - - 0 1','8/8/2k5/K7/2P5/8/8/8 b - - 0 1','8/8/2k5/8/8/2K5/1P6/8 b - - 0 1','8/6k1/8/5K2/3P4/8/8/8 b - - 0 1','7k/8/8/8/6PK/8/8/8 b - - 0 1','8/6k1/8/8/6K1/6P1/8/8 b - - 0 1','8/8/2k5/5P2/4K3/8/8/8 b - - 0 1','8/1k6/3K4/1P6/8/8/8/8 b - - 0 1'],'b'],
+ ['sq','Pawn endings','Catch the pawn','🏃','hold','<b>The rule of the square</b>: draw a square from the pawn to its promotion rank. If your king can step into it, you catch the pawn. Head for the pawn\'s path, not the pawn.',
+  ['8/8/8/8/7K/2P5/6k1/8 b - - 0 1','8/8/8/2P3k1/8/6K1/8/8 b - - 0 1','8/2K5/8/1k6/8/4P3/8/8 b - - 0 1','8/8/8/5P2/K1k5/8/8/8 b - - 0 1','1K6/8/8/6k1/8/2P5/8/8 b - - 0 1','8/8/8/8/6P1/1K1k4/8/8 b - - 0 1','2K5/5k2/8/8/8/3P4/8/8 b - - 0 1','8/8/K7/8/8/4P3/1k6/8 b - - 0 1'],'b'],
+ ['luc','Rook endings','Lucena: build a bridge','🌉','win','Your king is stuck in front of the pawn. Cut off the other king with your rook, bring the rook to the 4th rank, then walk your king out: when the checks come, the rook blocks them. That\'s the bridge.',
+  ['1K1k4/1P6/8/8/8/8/r7/2R5 w - - 0 1','2K1k3/2P5/8/8/8/8/1r6/3R4 w - - 0 1','3K1k2/3P4/8/8/8/8/2r5/4R3 w - - 0 1']],
+ ['phi','Rook endings','Philidor: hold the draw','🛡','hold','Keep your rook on your third rank (the 6th for White) so their king can\'t come forward. <b>Only when the pawn steps up</b>, swing the rook to the back and check from behind forever.',
+  ['4k3/7R/8/3KP3/8/8/r7/8 b - - 0 1','3k4/7R/8/2KP4/8/8/r7/8 b - - 0 1','5k2/R7/8/4KP2/8/8/7r/8 b - - 0 1'],'b'],
+ ['qp','Queen endings','Queen against a pawn','♕','win','Check, or pin, until the king has to stand in front of its own pawn. That gives you one free move: bring your king one step closer. Repeat, then win the pawn.',
+  ['8/8/8/8/7K/2Q5/3p4/4k3 w - - 0 1','1Q6/8/8/8/7K/8/3p4/4k3 w - - 0 1','6K1/1Q6/8/8/8/2k5/3p4/8 w - - 0 1','8/8/4K3/4Q3/8/8/4p3/3k4 w - - 0 1','8/7K/4Q3/8/8/3k4/4p3/8 w - - 0 1','8/2K5/8/8/1Q6/8/4pk2/8 w - - 0 1','5K2/3Q4/8/8/8/8/4p3/5k2 w - - 0 1','8/4K3/6Q1/8/8/8/3pk3/8 w - - 0 1']]];
+const EGHOLD=20,EGG={mate:'Checkmate',win:'Win',hold:'Draw'};
+const EG={d:null,g:null,start:'',you:'w',state:'',moves:0,par:null,tok:0,last:null,res:'',why:'',help:false,hint:null,q0:0,fen0:'',B:null};
+function egSt(){try{return JSON.parse(localStorage.getItem('hb_eg')||'{}')}catch(e){return {}}}
+function egSave(s){try{localStorage.setItem('hb_eg',JSON.stringify(s))}catch(e){}}
+function egRand(set){for(let t=0;t<2000;t++){const b=Array(64).fill(null),put=p=>{let s;do s=Math.random()*64|0;while(b[s]);b[s]=p;return s},nb=(a,c)=>Math.abs((a>>3)-(c>>3))<=1&&Math.abs((a&7)-(c&7))<=1;
+  const wk=put('K'),bk=put('k');if(nb(wk,bk))continue;const ps=[...set].map(p=>put(p));
+  if(set=='BB'&&((ps[0]>>3)+(ps[0]&7))%2==((ps[1]>>3)+(ps[1]&7))%2)continue;
+  const bf=bk&7,br=bk>>3;if(Math.min(bf,7-bf,br,7-br)<(set.length>1&&set!='RR'?2:1))continue; // the king starts away from the edge
+  if(ps.some(s=>nb(s,bk)))continue;
+  const g=new Chess();if(g.setFen(xBoardFen(b)+' w - - 0 1')||g.inCheck('b')||!g.legal().length)continue;return xFen(g)}
+ return '8/8/8/4k3/8/8/8/Q3K3 w - - 0 1'}
+function egMirror(f){const p=f.split(' ');p[0]=p[0].split('/').map(r=>{let x='';for(const ch of r)x+=/\d/.test(ch)?'.'.repeat(+ch):ch;return x.split('').reverse().join('').replace(/\.+/g,m=>m.length)}).join('/');return p.join(' ')}
+function egShow(){xPage('egp',true);egHome()}
+function egClose(){EG.tok++;xeStop();xPage('egp',false);homeShow()}
+function egHome(){EG.tok++;xeStop();$('eghome').style.display='block';$('egplay').style.display='none';const s=egSt();
+ const n=EGD.filter(d=>s[d[0]]&&s[d[0]].w).length,tot=EGD.reduce((a,d)=>a+((s[d[0]]&&s[d[0]].w)||0),0);
+ $('egstats').innerHTML='<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:420px"><div class="pstat"><b>'+n+' / '+EGD.length+'</b><span>Drills solved</span></div><div class="pstat"><b>'+tot+'</b><span>Wins and saves</span></div></div>';
+ let h='',grp='';EGD.forEach((d,i)=>{if(d[1]!=grp){if(grp)h+='</div>';grp=d[1];h+='<div class="egg">'+grp+'</div><div class="eglist">'}const r=s[d[0]]||{};
+  h+='<div class="egc'+(r.w?' done':'')+'" data-i="'+i+'"><div class="pzi'+(d[4]=='hold'?' dr':d[4]=='win'?' wn':'')+'">'+d[3]+'</div><div class="pzt"><div class="nm">'+d[2]+'<span class="gl">'+EGG[d[4]]+'</span></div><div class="tg">'+(d[4]=='hold'?'You defend with Black':d[4]=='mate'?'Mate the lone king':'Turn it into a win')+'</div><div class="pzn">'+(r.w?'✓ Done '+r.w+'×'+(r.best?' · best '+r.best+' moves':''):'Not done yet')+'</div></div></div>'});
+ $('eglist').innerHTML=h+'</div>';$('eglist').querySelectorAll('.egc').forEach(c=>c.onclick=()=>egStart(EGD[+c.dataset.i]))}
+function egQ(g,w){return g.b.filter(p=>p==(w?'Q':'q')).length}
+async function egStart(d,same){const tok=++EG.tok;xeStop();let f;
+ if(same&&EG.d==d)f=EG.fen0;else if(typeof d[6]=='string')f=egRand(d[6].slice(5));else{const L=d[6].filter(x=>x!=EG.fen0&&egMirror(x)!=EG.fen0);f=L[Math.random()*L.length|0]||d[6][0];if(Math.random()<.5&&!/[Kk]/.test(f.split(' ')[2]))f=egMirror(f)}
+ const g=new Chess();g.setFen(f);
+ Object.assign(EG,{d,g,start:f,fen0:f,you:d[7]||'w',state:'wait',moves:0,par:null,last:null,res:'',why:'',help:false,hint:null,q0:egQ(g,(d[7]||'w')=='w')});
+ if(!EG.B)EG.B=xBoard($('egb'),{g:()=>EG.g,pov:()=>EG.you,can:()=>EG.state=='you'&&EG.g.turn==EG.you,move:m=>egUser(m),
+  deco:()=>({last:EG.last,arrows:EG.hint?[[EG.hint,'#4aa3ffcc']]:[]})});
+ EG.B.flip=false;EG.B.sel=null;$('eghome').style.display='none';$('egplay').style.display='block';$('egp').scrollTop=0;egSide();EG.B.draw();
+ if(EG.g.turn!=EG.you){await egReply(tok);return} // the opponent starts
+ EG.state='you';egSide();EG.B.draw();
+ // par: how fast Stockfish mates from here (when it sees it)
+ if(d[4]!='hold'){let sc=null;await xeGo(xePos(f,[]),'go movetime 1500',l=>{const i=xeInfo(l);if(i.sc)sc=i.sc});if(tok!=EG.tok)return;if(sc&&sc.mate>0){EG.par=sc.mate;egSide()}}}
+function egUcis(){return EG.g.moves.map(xKey)}
+function egEnd(ok,why){if(typeof inPlanTick=='function')inPlanTick('eg');EG.state='done';EG.res=ok?'ok':'bad';EG.why=why;EG.hint=null;
+ if(ok){const s=egSt(),r=s[EG.d[0]]||{w:0};r.w=(r.w||0)+1;if(!EG.help&&EG.d[4]!='hold')r.best=r.best?Math.min(r.best,EG.moves):EG.moves;s[EG.d[0]]=r;egSave(s)}
+ egSide();EG.B.draw()}
+function egOut(){const o=EG.g.outcome();if(!o)return false;const d=EG.d[4];
+ if(o.winner==EG.you)egEnd(true,'Checkmate!');else if(o.winner)egEnd(false,'You were checkmated.');
+ else if(d=='hold')egEnd(true,'Draw: '+o.reason+'. You saved it!');else egEnd(false,'Draw by '+o.reason+'. The win slipped away.');return true}
+function egUser(m){if(EG.state!='you')return;const cap=!!EG.g.b[m.to]&&!m.castle;EG.g.push(m);EG.last=[m.from,m.castle?m.kTo:m.to];EG.moves++;EG.hint=null;snd(cap);
+ EG.B.draw();if(egOut())return;egReply(EG.tok)}
+async function egReply(tok){EG.state='think';egSide();let sc=null;
+ const best=await xeGo(xePos(EG.start,egUcis()),'go movetime 700',l=>{const i=xeInfo(l);if(i.sc&&i.k==1)sc=i.sc});if(tok!=EG.tok||best==null)return;
+ const d=EG.d[4],ev=sc?(sc.mate!=null?{mate:-sc.mate}:{cp:-sc.cp}):{cp:0}; // from your side
+ const good=ev.mate!=null?ev.mate>0:ev.cp>=500,lost=ev.mate!=null?ev.mate<0:ev.cp<=-450;
+ if(EG.moves&&d=='win'){const w=EG.you=='w',opp=EG.g.b.filter(p=>p&&(p==p.toUpperCase())!=w&&p.toUpperCase()!='K').length;
+  if(good&&(egQ(EG.g,w)>EG.q0||(!opp&&EG.g.b.some(p=>p==(w?'Q':'q')||p==(w?'R':'r'))))){egEnd(true,'Won! '+(egQ(EG.g,w)>EG.q0?'You promoted and the rest is a basic mate.':'The rest is a basic mate.'));return}
+  if(ev.mate==null&&ev.cp<120||ev.mate<0){egEnd(false,'That move lets the win slip: Stockfish now holds this.');return}}
+ if(EG.moves&&d=='hold'&&lost){egEnd(false,'That loses: Stockfish now wins by force'+(ev.mate!=null?' (mate in '+Math.abs(ev.mate)+')':'')+'.');return}
+ if(!best||best=='(none)'){egOut();return}
+ const m=xMv(EG.g,best);if(!m)return;const cap=!!EG.g.b[m.to]&&!m.castle;EG.g.push(m);EG.last=[m.from,m.castle?m.kTo:m.to];snd(cap);
+ if(egOut())return;
+ if(d=='hold'&&EG.moves>=EGHOLD){egEnd(true,'You held for '+EGHOLD+' moves. That\'s a draw!');return}
+ EG.state='you';egSide();EG.B.draw()}
+async function egHint(){if(EG.state!='you')return;EG.help=true;const tok=EG.tok;EG.state='think';egSide();
+ const b=await xeGo(xePos(EG.start,egUcis()),'go movetime 1200');if(tok!=EG.tok)return;EG.hint=b&&b!='(none)'?b:null;EG.state='you';egSide();EG.B.draw()}
+function egBack(){if(EG.state!='you'&&EG.state!='done'||EG.moves<1)return;EG.tok++;xeStop();EG.help=true;
+ while(EG.g.moves.length){const m=EG.g.pop(),mine=EG.g.turn==EG.you;if(mine){EG.moves--;break}}
+ const l=EG.g.moves[EG.g.moves.length-1];EG.last=l?[l.from,l.castle?l.kTo:l.to]:null;EG.state='you';EG.res='';EG.hint=null;egSide();EG.B.draw()}
+function egSide(){const d=EG.d;if(!d)return;$('egname').textContent=d[2];const T=$('egturn'),col=EG.you=='w'?'White':'Black';
+ const sw='<span class="sw" style="background:'+(EG.you=='w'?'#f4f2ec':'#2b2a28')+'"></span>',goal=d[4]=='mate'?'Checkmate the king.':d[4]=='win'?'Win: promote, or reach an easy won ending.':'Hold the draw for '+EGHOLD+' moves.';T.className='xturn';
+ if(EG.state=='done'){T.className='xturn '+EG.res;T.innerHTML='<span>'+(EG.res=='ok'?'🎉 ':'✗ ')+esc(EG.why)+'<small>'+(EG.res=='ok'?(EG.help?'You used hints or take-backs, so no best score this time.':'Try a new position, or try this one again.'):'Take the move back, or try again.')+'</small></span>'}
+ else if(EG.state=='think')T.innerHTML=sw+'<span>Stockfish is thinking…<small>'+goal+'</small></span>';
+ else if(EG.state=='wait')T.innerHTML=sw+'<span>Setting up…<small>'+goal+'</small></span>';
+ else T.innerHTML=sw+'<span>Your move ('+col+')<small>'+goal+'</small></span>';
+ $('egmv').innerHTML='<span>Your moves</span><span><b>'+EG.moves+'</b>'+(d[4]=='hold'?' / '+EGHOLD:EG.par?' · Stockfish mates in '+EG.par:'')+'</span>';
+ const B=$('egbtns'),btn=(ic,t,f)=>{const b=document.createElement('button');b.innerHTML=ic+'<small>'+t+'</small>';b.onclick=f;B.appendChild(b)};B.innerHTML='';
+ if(EG.state=='done'){btn('▶','New position',()=>egStart(d));btn('↻','Same again',()=>egStart(d,true));btn('↶','Take back',egBack);if(EG.res=='ok')B.firstChild.style.background='var(--grn2)'}
+ else{btn('💡','Hint',egHint);btn('↶','Take back',egBack);btn('↻','Restart',()=>egStart(d,true))}
+ $('egtip').innerHTML='💡 '+d[5]+'<div style="margin-top:8px"><a style="color:var(--mut);cursor:pointer;font-size:13px" id="egflip">⇅ Flip board</a></div>';$('egflip').onclick=()=>{EG.B.flip=!EG.B.flip;EG.B.draw()}}
+$('egback').onclick=()=>egClose();$('eglogo').addEventListener('click',()=>{EG.tok++;xeStop();$('egp').style.display='none'});$('egall').onclick=()=>egHome();
+
+// ---- Analysis board: import a game (PGN, FEN, Lichess or Chess.com), step through it with Stockfish, review it
+const AN={start:STARTFEN,main:[],line:[],sans:[],ply:0,g:null,eng:LS('aneng','1')=='1',lines:[],depth:0,rev:null,hdr:{},B:null,et:0,vt:0,busy:false,imp:false};
+function anBoard(){if(!AN.B)AN.B=xBoard($('anb'),{g:()=>AN.g,pov:()=>'w',can:()=>!AN.busy,move:m=>anMove(xKey(m)),deco:anDeco})}
+function anStop(){AN.et++;if(AN.busy){AN.vt++;AN.busy=false;AN.rev=null}xeStop()}
+function anOpen(){xPage('anp',true);anBoard();anGo(AN.ply)}
+function anClose(){anStop();xPage('anp',false);homeShow()}
+function anSans(){const g=xGame(AN.start,[]),s=[];for(const u of AN.line){const m=xMv(g,u);if(!m)break;s.push(g.san(m));g.push(m)}AN.sans=s;AN.line=AN.line.slice(0,s.length)}
+function anSet(start,ucis,hdr){anStop();AN.start=start;AN.hdr=hdr||{};AN.line=ucis.slice();anSans();AN.main=AN.line.slice();AN.imp=AN.main.length>0;AN.rev=null;anGo(0)}
+function anGo(n){AN.ply=Math.max(0,Math.min(AN.line.length,n));AN.g=xGame(AN.start,AN.line.slice(0,AN.ply));AN.lines=[];AN.depth=0;anUI();anEval()}
+function anMove(u){if(AN.line[AN.ply]==u){anGo(AN.ply+1);return}
+ AN.line=AN.line.slice(0,AN.ply).concat(u);anSans();if(!AN.imp)AN.main=AN.line.slice();snd(false);anGo(AN.ply+1)} // free play: the line is the game; an imported game keeps its moves
+function anSame(){let i=0;while(i<AN.line.length&&i<AN.main.length&&AN.line[i]==AN.main[i])i++;return i}
+async function anEval(){const rt=++AN.et;anBar();if(!AN.eng||AN.busy){anLines();return}const g=AN.g;if(g.outcome()){AN.lines=[];anLines();return}
+ const turn=g.turn,ucis=AN.line.slice(0,AN.ply);let t=0;
+ await xeGo(xePos(AN.start,ucis),'go depth 22',l=>{if(rt!=AN.et)return;const i=xeInfo(l);if(!i.sc||!i.pv.length)return;if(i.k==1)AN.depth=i.d;AN.lines[i.k-1]={ev:xEvW(i.sc,turn),pv:i.pv,d:i.d};
+  const now=Date.now();if(now-t>200){t=now;anLines();anBar();AN.B.draw()}},3);
+ if(rt==AN.et){anLines();anBar();AN.B.draw()}}
+function anCurEv(){const o=AN.g&&AN.g.outcome();if(o)return o.winner?{mate:0,win:o.winner=='w'?1:-1}:{cp:0};const l=AN.lines[0];if(l&&AN.eng)return l.ev;
+ if(AN.rev&&AN.ply<AN.rev.ev.length&&anSame()>=AN.ply)return AN.rev.ev[AN.ply];return null}
+function anBar(){const e=anCurEv(),bar=$('anbar'),W=!e?50:e.mate!=null?((e.mate||e.win)>0?100:0):Math.max(4,Math.min(96,wp(e)));
+ bar.classList.toggle('fl',!AN.B.white());bar.classList.toggle('bl',W<50);bar.firstChild.style.height=W+'%';bar.lastChild.textContent=e?xEvTxt(e).replace(/^\+/,''):''}
+function anPvSan(pv,n){const h=xGame(AN.start,AN.line.slice(0,AN.ply));let s='',mv=h.full,w=h.turn=='w';
+ for(let i=0;i<pv.length&&i<n;i++){const m=xMv(h,pv[i]);if(!m)break;s+=(w?mv+'. ':i==0?mv+'… ':'')+h.san(m)+' ';h.push(m);if(!w)mv++;w=!w}return s}
+function anLines(){const el=$('anlines');if(!AN.eng){el.innerHTML='<div class="dp">Stockfish is off. Turn it on to see the best moves.</div>';return}
+ const o=AN.g.outcome();if(o){el.innerHTML='<div class="dp">'+(o.winner?'Checkmate. '+(o.winner=='w'?'White':'Black')+' wins.':'Draw: '+o.reason+'.')+'</div>';return}
+ if(AN.busy){el.innerHTML='<div class="dp">Stockfish is busy with the review…</div>';return}
+ if(!AN.lines.length){el.innerHTML='<div class="dp">Stockfish is thinking…</div>';return}
+ el.innerHTML=AN.lines.map((l,i)=>l?'<div class="al" data-i="'+i+'"><b class="'+(l.ev&&(l.ev.mate!=null?l.ev.mate<0:l.ev.cp<0)?'bk':'')+'">'+xEvTxt(l.ev)+'</b><span>'+esc(anPvSan(l.pv,10))+'</span></div>':'').join('')+'<div class="dp">Depth '+AN.depth+' · Stockfish</div>';
+ el.querySelectorAll('.al').forEach(d=>d.onclick=()=>{const l=AN.lines[+d.dataset.i];if(l&&l.pv[0])anMove(l.pv[0])})}
+function anCls(n){const R=AN.rev;if(!R||n<1||n>=R.ev.length)return 0;const a=R.ev[n-1],b=R.ev[n];if(!a||!b)return 0;const w=(n%2==1)!=(R.bf),d=w?wp(a)-wp(b):wp(b)-wp(a);return d>=30?3:d>=20?2:d>=10?1:0}
+function anDeco(){const g=AN.g,l=g.moves[g.moves.length-1],D={last:l?[l.from,l.castle?l.kTo:l.to]:null,arrows:[]};
+ if(AN.eng&&!AN.busy&&AN.lines[0]&&AN.lines[0].pv[0])D.arrows.push([AN.lines[0].pv[0],'#15781bcc']);
+ const R=AN.rev;if(R&&AN.ply>0&&anSame()>=AN.ply&&anCls(AN.ply)&&R.best[AN.ply-1]&&R.best[AN.ply-1]!=AN.line[AN.ply-1]){const b=R.best[AN.ply-1];if(!D.arrows.some(a=>a[0]==b))D.arrows.push([b,'#4aa3ffcc'])}
+ return D}
+function anUI(){const same=anSame(),bf=AN.start.split(' ')[1]=='b',f0=+AN.start.split(' ')[5]||1;let h='';
+ const GLY=['','<span class="g b1">?!</span>','<span class="g b2">?</span>','<span class="g b3">??</span>'];
+ for(let i=0;i<AN.sans.length;i++){const j=i+(bf?1:0),w=j%2==0;if(w||i==0)h+='<div class="mr"><span class="n">'+(f0+Math.floor(j/2))+'.</span>'+(w?'':'<span>…</span>');
+  h+='<span class="m'+(i+1==AN.ply?' cur':'')+'" data-i="'+(i+1)+'">'+esc(AN.sans[i])+(i<same&&AN.rev?GLY[anCls(i+1)]:'')+'</span>';if(!w||i==AN.sans.length-1)h+='</div>'}
+ const mv=$('anmoves');mv.innerHTML=h||'<div class="em">No moves yet. Play on the board, or import a game.</div>';const c=mv.querySelector('.cur');if(c)c.scrollIntoView({block:'nearest'});
+ mv.querySelectorAll('.m').forEach(m=>m.onclick=()=>anGo(+m.dataset.i));
+ const dev=AN.main.length&&same<AN.line.length&&AN.main.length>same;$('anvar').style.display=dev?'flex':'none';
+ const H=AN.hdr;$('antitle').textContent=H.White?(H.White+' – '+H.Black):'🔍 Analysis board';
+ $('anside2').innerHTML=(H.White?'<b>'+esc(H.White)+'</b>'+(H.WhiteElo?' ('+esc(H.WhiteElo)+')':'')+' vs <b>'+esc(H.Black)+'</b>'+(H.BlackElo?' ('+esc(H.BlackElo)+')':'')+(H.Result&&H.Result!='*'?' · '+esc(H.Result):'')+(H.Event?'<br>'+esc(H.Event)+(H.Date?' · '+esc(H.Date.replace(/\.\?\?/g,'')):''):'')+(H.Opening?'<br>'+esc(H.Opening):''):'')+
+  '<div style="margin-top:4px">Drag pieces to try your own moves. ← → step through the game.</div>';
+ $('aneng').checked=AN.eng;anRevUI();anLines();AN.B.draw();anBar()}
+function anRevUI(){const R=AN.rev,el=$('anrev');if(!R){el.innerHTML='';return}if(R.prog!=null){el.innerHTML='Stockfish is reviewing the game… '+R.prog+'%';return}
+ const N=R.ev.length-1,acc={w:[],b:[]},c={w:[0,0,0,0],b:[0,0,0,0]};
+ for(let n=1;n<=N;n++){const w=(n%2==1)!=R.bf,a=R.ev[n-1],b=R.ev[n];if(!a||!b)continue;const d=Math.max(0,w?wp(a)-wp(b):wp(b)-wp(a));acc[w?'w':'b'].push(Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*d)-3.1669)));c[w?'w':'b'][anCls(n)]++}
+ const av=a=>a.length?Math.round(a.reduce((x,y)=>x+y,0)/a.length):'–',H=AN.hdr;
+ const W=300,Hh=64,x=i=>(i/Math.max(1,N)*W).toFixed(1),y=e=>(Hh-(e?(e.mate!=null?((e.mate||e.win)>0?100:0):wp(e)):50)/100*Hh).toFixed(1);let d='M0,'+Hh;for(let i=0;i<=N;i++)d+=' L'+x(i)+','+y(R.ev[i]);d+=' L'+W+','+Hh+' Z';
+ const dots=R.ev.map((e,i)=>{const k=anCls(i);return k>1?'<circle cx="'+x(i)+'" cy="'+y(e)+'" r="2.6" fill="'+(k==3?'#e0413a':'#ec8a3a')+'"/>':''}).join('');
+ const line=(k,w)=>'<div>'+(w?'♔ ':'♚ ')+esc(w?H.White||'White':H.Black||'Black')+': <b class="b3" style="color:#e0413a">'+c[k][3]+'</b> blunders · <b style="color:#ec8a3a">'+c[k][2]+'</b> mistakes · <b style="color:#e8c44a">'+c[k][1]+'</b> inaccuracies</div>';
+ el.innerHTML='<div class="acc"><div><b>'+av(acc.w)+'%</b>White accuracy</div><div><b>'+av(acc.b)+'%</b>Black accuracy</div></div>'+line('w',true)+line('b',false)+
+  '<svg viewBox="0 0 '+W+' '+Hh+'" preserveAspectRatio="none" id="angraph"><rect width="'+W+'" height="'+Hh+'" fill="#403d39"/><path d="'+d+'" fill="#e8e6e1"/><line x1="0" x2="'+W+'" y1="'+Hh/2+'" y2="'+Hh/2+'" stroke="#888" stroke-width=".5"/>'+(AN.ply<=N?'<line x1="'+x(AN.ply)+'" x2="'+x(AN.ply)+'" y1="0" y2="'+Hh+'" stroke="#81b64c" stroke-width="1.5"/>':'')+dots+'</svg>'+
+  '<div class="small" style="color:var(--mut)">Blue arrow = what Stockfish would have played instead of a marked move.</div>';
+ $('angraph').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();AN.line=AN.main.slice();anSans();anGo(Math.round((e.clientX-r.left)/r.width*N))}}
+async function anReview(){if(AN.busy)return;const L=AN.main.slice();if(!L.length){alert('There are no moves to review yet.');return}
+ AN.et++;AN.busy=true;const vt=++AN.vt,R={ev:[],best:[],prog:0,bf:AN.start.split(' ')[1]=='b'};AN.rev=R;anUI();const g=xGame(AN.start,[]);
+ for(let n=0;n<=L.length;n++){R.prog=Math.round(100*n/(L.length+1));anRevUI();
+  const o=g.outcome();if(o){R.ev[n]=o.winner?{mate:0,win:o.winner=='w'?1:-1}:{cp:0};R.best[n]=null}
+  else{let sc=null;const b=await xeGo(xePos(AN.start,L.slice(0,n)),'go depth 13 movetime 500',l=>{const i=xeInfo(l);if(i.sc&&i.k==1)sc=i.sc});if(vt!=AN.vt)return;
+   R.ev[n]=xEvW(sc||{cp:0},g.turn);R.best[n]=b&&b!='(none)'?b:null}
+  if(n<L.length){const m=xMv(g,L[n]);if(!m)break;g.push(m)}}
+ if(vt!=AN.vt)return;AN.busy=false;R.prog=null;anUI();anEval()}
+function anPgn(){const H=AN.hdr,bf=AN.start.split(' ')[1]=='b',f0=+AN.start.split(' ')[5]||1;let m='';AN.sans.forEach((s,i)=>{const j=i+(bf?1:0);m+=(j%2==0?(f0+j/2)+'. ':i==0?f0+'... ':'')+s+' '});
+ const res=AN.line.join()==AN.main.join()&&H.Result?H.Result:'*';
+ return '[Event "'+(H.Event||'Analysis')+'"]\n[Site "'+(H.Site||'HumanBot')+'"]\n[Date "'+(H.Date||'????.??.??')+'"]\n[White "'+(H.White||'?')+'"]\n[Black "'+(H.Black||'?')+'"]\n[Result "'+res+'"]\n'+(AN.start!=STARTFEN?'[SetUp "1"]\n[FEN "'+AN.start+'"]\n':'')+'\n'+m+res+'\n'}
+async function anCopy(btn,t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch(e2){}ta.remove()}
+ const o=btn.innerHTML;btn.innerHTML=ok?'✓ Copied':'Copy failed';setTimeout(()=>btn.innerHTML=o,1400)}
+// PGN (one game; comments, side lines and NAGs are skipped) or FEN
+function anParse(txt){txt=String(txt||'').trim();if(!txt)throw new Error('Paste a PGN or a FEN first.');
+ if(/^([1-8pnbrqkPNBRQK]+\/){7}[1-8pnbrqkPNBRQK]+(\s|$)/.test(txt)){const p=txt.split(/\s+/),f=[p[0],p[1]||'w',p[2]||'-',p[3]||'-',p[4]||'0',p[5]||'1'].join(' '),g=new Chess(),e=g.setFen(f);if(e)throw new Error('That FEN is not a legal position: '+e);return {start:xFen(g),ucis:[],hdr:{}}}
+ const hdr={};txt.replace(/\[(\w+)\s+"((?:[^"\\]|\\.)*)"\]/g,(m,k,v)=>{hdr[k]=v;return ''});
+ if(hdr.Variant&&!/^(standard|from position)$/i.test(hdr.Variant))throw new Error('Only normal chess can be analysed here (this game is '+hdr.Variant+').');
+ let body=txt.replace(/\[[^\]]*\]/g,' ').replace(/\{[^}]*\}/g,' ').replace(/;[^\n]*/g,' '),prev;do{prev=body;body=body.replace(/\([^()]*\)/g,' ')}while(body!=prev);
+ body=body.replace(/\$\d+/g,' ').replace(/\d+\.+/g,' ');
+ const g=new Chess();let start=STARTFEN;if(hdr.FEN){const e=g.setFen(hdr.FEN);if(e)throw new Error('The PGN\'s starting position is not legal: '+e);start=xFen(g)}
+ const norm=s=>s.replace(/[+#!?=]/g,'').replace(/^0-0-0$/,'O-O-O').replace(/^0-0$/,'O-O').replace(/^([NBRQK])x?/,'$1');
+ const ucis=[];for(const tk of body.split(/\s+/).filter(Boolean)){if(/^(1-0|0-1|1\/2-1\/2|½-½|\*)$/.test(tk))break;if(/^(e\.p\.|ep)$/i.test(tk))continue;
+  const t=norm(tk).replace('x',''),sq=(t.match(/[a-h][1-8]/g)||[]).pop(),L=g.legal().filter(m=>m.castle?/^O-O/.test(t):!sq||sqName(m.to)==sq);
+  const m=L.find(x=>norm(g.san(x)).replace('x','')==t);if(!m)throw new Error('Move '+g.full+(g.turn=='w'?'. ':'... ')+tk+' is not legal in this position.');
+  ucis.push(xKey(m));g.push(m)}
+ if(!ucis.length&&!hdr.FEN)throw new Error('No moves found. Paste the whole PGN, or a FEN.');
+ return {start,ucis,hdr}}
+async function anFetch(src,u){u=u.trim();if(!/^[\w-]{2,30}$/.test(u))throw new Error('That is not a valid username.');const out=[];
+ if(src=='li'){const r=await fetch('https://lichess.org/api/games/user/'+encodeURIComponent(u)+'?max=30&pgnInJson=true&opening=true&clocks=true&evals=false',{headers:{Accept:'application/x-ndjson'}});
+  if(r.status==404)throw new Error('There is no Lichess player called "'+u+'".');if(!r.ok)throw new Error('Lichess did not answer ('+r.status+'). Try again in a minute.');
+  for(const l of (await r.text()).split('\n')){if(!l.trim())continue;const x=JSON.parse(l);if(x.variant!='standard'&&x.variant!='fromPosition')continue;const P=x.players,nm=p=>p.user?p.user.name:p.aiLevel?'Stockfish level '+p.aiLevel:'Anonymous';
+   out.push({id:'li'+x.id,url:'https://lichess.org/'+x.id,to:x.status=='outoftime'&&x.winner?(x.winner=='white'?'b':'w'):null,w:nm(P.white),b:nm(P.black),wr:P.white.rating,br:P.black.rating,res:x.winner?(x.winner=='white'?'1-0':'0-1'):x.status=='started'?'*':'½-½',t:x.createdAt,tc:x.speed,op:x.opening&&x.opening.name,pgn:x.pgn})}}
+ else{const r=await fetch('https://api.chess.com/pub/player/'+encodeURIComponent(u.toLowerCase())+'/games/archives');if(r.status==404)throw new Error('There is no Chess.com player called "'+u+'".');if(!r.ok)throw new Error('Chess.com did not answer ('+r.status+'). Try again in a minute.');
+  const A=((await r.json()).archives||[]).slice(-2).reverse();let G=[];for(const a of A){const q=await fetch(a);if(q.ok)G=G.concat((await q.json()).games||[]);if(G.length>=30)break}
+  G.filter(g=>g.rules=='chess'&&g.pgn).sort((a,b)=>b.end_time-a.end_time).slice(0,30).forEach(g=>out.push({id:'cc'+(g.uuid||g.url||g.end_time),url:g.url,to:g.white.result=='timeout'?'w':g.black.result=='timeout'?'b':null,w:g.white.username,b:g.black.username,wr:g.white.rating,br:g.black.rating,
+   res:g.white.result=='win'?'1-0':g.black.result=='win'?'0-1':'½-½',t:g.end_time*1000,tc:g.time_class,op:((g.eco||'').split('/').pop()||'').replace(/-/g,' ').replace(/\.\.\..*/,''),pgn:g.pgn}))}
+ if(!out.length)throw new Error('No standard games found for "'+u+'".');return out}
+function anImp(on){$('animp').style.display=on?'flex':'none';if(on){$('anerr').textContent='';const s=LS('anuser','');if(s&&!$('anuser').value){const [a,b]=s.split('|');$('ansrc').value=a;$('anuser').value=b||''}}}
+function anLoadPgn(txt,extra){const r=anParse(txt);if(extra)Object.assign(r.hdr,extra);anSet(r.start,r.ucis,r.hdr);anImp(false)}
+function anFromGame(){if(!S||!S.sans||!S.sans.length){anOpen();return}if(gameOn&&!(GAME&&(GAME.bvb||GAME.lib))){alert('Finish the game first, then you can analyse it.');return}
+ if(S.rule||S.start){alert('The analysis board only knows normal chess, so it can\'t open this game.');return}
+ try{const r=anParse(pgnText());xPage('anp',true);anBoard();anSet(r.start,r.ucis,r.hdr);AN.B.flip=S.you=='black'&&!(GAME&&(GAME.bvb||GAME.lib));anGo(r.ucis.length)}catch(e){alert('Could not open the game: '+e.message)}}
+$('anbtn').onclick=()=>anFromGame();
+$('anback').onclick=()=>anClose();$('anlogo').addEventListener('click',()=>{anStop();$('anp').style.display='none'});
+$('an0').onclick=()=>anGo(0);$('anp1').onclick=()=>anGo(AN.ply-1);$('ann1').onclick=()=>anGo(AN.ply+1);$('anN').onclick=()=>anGo(AN.line.length);
+$('anfl').onclick=()=>{AN.B.flip=!AN.B.flip;AN.B.draw();anBar()};
+$('aneng').onchange=()=>{AN.eng=$('aneng').checked;localStorage.setItem('hb_aneng',AN.eng?'1':'0');if(!AN.eng&&!AN.busy){AN.et++;xeStop();AN.lines=[]}anUI();anEval()};
+$('anback2').onclick=()=>{const s=anSame();AN.line=AN.main.slice();anSans();anGo(s)};
+$('animpb').onclick=()=>anImp(true);$('animpx').onclick=()=>anImp(false);$('animp').onclick=e=>{if(e.target.id=='animp')anImp(false)};
+$('anload').onclick=()=>{try{anLoadPgn($('antxt').value)}catch(e){$('anerr').textContent=e.message}};
+$('anrevb').onclick=()=>anReview();
+$('annew').onclick=()=>anSet(STARTFEN,[],{});
+$('anund').onclick=()=>{if(AN.busy||!AN.ply)return;if(AN.ply==AN.line.length&&(!AN.imp||anSame()<AN.line.length)){AN.line.pop();anSans();if(!AN.imp)AN.main=AN.line.slice()}anGo(AN.ply-1)}; // takes back your own move; in an imported game it just steps back
+$('anpgn').onclick=e=>anCopy(e.currentTarget,anPgn());$('anfen').onclick=e=>anCopy(e.currentTarget,xFen(AN.g));
+$('anfetch').onclick=async()=>{const src=$('ansrc').value,u=$('anuser').value,el=$('angames');$('anerr').textContent='';el.innerHTML='<div class="sub" style="cursor:default">Loading games…</div>';
+ try{const L=await anFetch(src,u);localStorage.setItem('hb_anuser',src+'|'+u.trim());const me=u.trim().toLowerCase();
+  el.innerHTML='';L.forEach(g=>{const d=document.createElement('div'),mw=g.w.toLowerCase()==me,mb=g.b.toLowerCase()==me,r=g.res=='½-½'?'rd':(g.res=='1-0')==mw?'rw':mb||mw?'rl':'rd';
+   d.innerHTML='<span>'+esc(g.w)+(g.wr?' ('+g.wr+')':'')+' – '+esc(g.b)+(g.br?' ('+g.br+')':'')+'<small>'+new Date(g.t).toLocaleDateString()+' · '+esc(g.tc||'')+(g.op?' · '+esc(g.op):'')+'</small></span><span class="r '+r+'">'+g.res+'</span>';
+   d.onclick=()=>{try{anLoadPgn(g.pgn,{White:g.w,Black:g.b,Result:g.res=='½-½'?'1/2-1/2':g.res,WhiteElo:g.wr||'',BlackElo:g.br||'',Opening:g.op||''})}catch(e){$('anerr').textContent=e.message}};el.appendChild(d)})}
+ catch(e){el.innerHTML='';$('anerr').textContent=e.message||'Could not load the games.'}};
+$('anuser').addEventListener('keydown',e=>{if(e.key=='Enter')$('anfetch').click()});
+document.addEventListener('keydown',e=>{if($('anp').style.display!='block'||$('animp').style.display=='flex'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ const k={ArrowLeft:AN.ply-1,ArrowRight:AN.ply+1,Home:0,End:AN.line.length,ArrowUp:0,ArrowDown:AN.line.length}[e.key];if(k!=null){e.preventDefault();anGo(k)}});
+BOTINFO.eg=['♔','#2f7d8c',''];BOTINFO.an=['🔍','#4a6fa5',''];
+// ---- Opening trainer data: [id, group, name, icon, side, first moves, about, [big ideas], lines: [name, moves with {notes}, plan]]
+const OPD=[
+['ita','For White','Italian Game','♗','w','1.e4 e5 2.Nf3 Nc6 3.Bc4','Quick development, a bishop aimed at f7, and a slow, solid centre built with c3 and d3 or d4.',
+ ['The c4-bishop eyes f7, the weakest square next to Black’s king.','c3 prepares d4 and gives the bishop a retreat on b3 and c2.','Castle early, then Re1, h3 and the knight trip Nbd2–f1–g3.'],[
+ ['Giuoco Pianissimo','1.e4 {Takes the centre and frees the queen and the light-squared bishop.} e5 {Black claims an equal share of the centre.} 2.Nf3 {Develops with a threat: the e5 pawn is attacked.} Nc6 {Defends e5 and develops a piece.} 3.Bc4 {The bishop aims at f7, the weak square next to Black’s king.} Bc5 {Black mirrors it: this bishop now eyes f2.} 4.c3 {Prepares d4 later and gives the bishop a retreat square on b3.} Nf6 {Develops and hits e4.} 5.d3 {The slow plan: guard e4 solidly and keep d4 for later.} d6 {Black does the same and opens the c8-bishop.} 6.O-O {King to safety before anything sharp happens.} O-O 7.Re1 {The rook backs up e4 and the e-file.} a6 {Makes a safe home on a7 for the bishop, away from d4 or b4 hits.} 8.a4 {Gains queenside space and stops ...b5.} Ba7 {The bishop steps back before d4 can hit it.} 9.h3 {Stops ...Bg4 pinning the f3-knight. Now Nbd2–f1–g3 and d4 can follow.}',
+  'Bring the b1-knight round with Nbd2–f1–g3, then push d4 when it is fully prepared. Black wants ...Be6 to trade the c4-bishop and ...Ne7–g6.'],
+ ['Main line with d4','1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.c3 {Prepares d4.} Nf6 5.d4 {The sharp way: strike the centre at once.} exd4 {Black must take, or the e5 pawn gets pushed around.} 6.cxd4 {Now White has the ideal pawn centre on d4 and e4.} Bb4+ {The bishop is attacked, so it moves with check to gain time.} 7.Bd2 {Blocks the check and offers to trade bishops.} Bxd2+ 8.Nbxd2 {Take back with the knight: it develops and the queen stays central.} d5 {The key freeing move: hit the centre before e5 cramps Black.} 9.exd5 Nxd5 {The knight lands on a strong central square.} 10.Qb3 {Pressure on d5 and b7 at the same time.} Nce7 {A second piece supports the d5-knight.} 11.O-O O-O {Both kings are safe. White has an isolated d4 pawn: more space and activity, but a long-term weakness.}',
+  'White plays Rfe1 and Ne4 and uses the open e-file; the isolated pawn gives the pieces room. Black blockades with a piece on d5 and aims at d4 with ...c6 and ...Nf5.'],
+ ['Two Knights, quiet 4.d3','1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 {The Two Knights: Black counter-attacks e4 instead of copying White.} 4.d3 {Calmly guards e4 and avoids the wild lines after 4.Ng5.} Be7 {A solid square that guards the kingside.} 5.O-O O-O 6.Re1 d6 7.c3 {Prepares d4 and a retreat for the bishop on c2.} Na5 {Chases the strong c4-bishop.} 8.Bb5 {The bishop slips round to c2 via a4 instead of being traded.} a6 9.Ba4 b5 10.Bc2 {On c2 the bishop is safe and aims at Black’s kingside.} c5 {Black gains queenside space.} 11.Nbd2 {The knight heads for f1 and g3, just like in the Ruy Lopez.}',
+  'A slow manoeuvring game. White plays Nf1–g3 and looks for d4 or a kingside attack. Black expands with ...Nc6, ...Re8 and ...Bf8.'],
+ ['Two Knights, sharp 4.Ng5','1.e4 e5 2.Nf3 Nc6 3.Bc4 Nf6 4.Ng5 {Hits f7 twice with knight and bishop. Aggressive, but the knight moves twice.} d5 {The right answer: block the bishop’s line to f7.} 5.exd5 Na5 {Not 5...Nxd5?, when 6.Nxf7 (the Fried Liver) or 6.d4 gives White a huge attack. Na5 kicks the bishop instead.} 6.Bb5+ c6 7.dxc6 bxc6 {Black gives a pawn for fast development and open lines.} 8.Be2 h6 {Chases the knight back.} 9.Nf3 e4 {Kicks the knight again; Black is well ahead in development.} 10.Ne5 Bd6 11.d4 {White keeps the extra pawn; Black has the activity.}',
+  'White is a pawn up but behind in development. Black plays ...Qc7, ...O-O and ...c5 for strong play. Double-edged.']]],
+
+['ruy','For White','Ruy Lopez','♗','w','1.e4 e5 2.Nf3 Nc6 3.Bb5','Pressure the knight that defends e5, keep the bishop on the long a2–g8 diagonal, and win the slow fight for the centre with c3 and d4.',
+ ['Bb5 attacks the defender of e5, not e5 itself.','After ...a6 and ...b5 the bishop settles on b3, aiming at f7.','c3, h3 and d4 build a big centre; the b1-knight goes d2–f1–g3.'],[
+ ['Closed, Chigorin','1.e4 e5 2.Nf3 Nc6 3.Bb5 {The Spanish: the bishop attacks the knight that defends e5.} a6 {Asks the bishop what it wants.} 4.Ba4 {Keeps the pin. 4.Bxc6 dxc6 5.Nxe5? fails to 5...Qd4, winning the pawn back.} Nf6 {Counter-attacks e4.} 5.O-O {e4 is not really hanging: after ...Nxe4, Re1 wins it back.} Be7 {Solid: Black gets ready to castle.} 6.Re1 {Now e4 is guarded, and Bxc6 then Nxe5 becomes a real threat.} b5 {Ends the pin for good.} 7.Bb3 {The bishop settles on the a2–g8 diagonal, aiming at f7.} d6 {Defends e5 and opens the c8-bishop.} 8.c3 {Prepares d4 and keeps a home on c2 for the bishop.} O-O 9.h3 {Stops ...Bg4, which would pin the knight and pressure d4.} Na5 {Chases the strong bishop off its diagonal.} 10.Bc2 c5 {Black grabs queenside space and hits d4.} 11.d4 Qc7 {The queen guards e5 and joins the c-file.} 12.Nbd2 {The famous knight trip Nd2–f1–g3 begins.}',
+  'Classic Ruy Lopez play. White goes Nf1–g3 and may push d5 for space or attack the kingside. Black plays ...Nc6, ...cxd4 and presses on the c-file.'],
+ ['Berlin Defence','1.e4 e5 2.Nf3 Nc6 3.Bb5 Nf6 {The Berlin: very solid, a favourite of world champions.} 4.O-O {White ignores the attack on e4; the pawn can be won back.} Nxe4 {Black takes it anyway.} 5.d4 {Opens the centre while Black’s king is still in the middle.} Nd6 {Hits the bishop.} 6.Bxc6 dxc6 7.dxe5 Nf5 {The knight has to leave d6.} 8.Qxd8+ Kxd8 {The Berlin endgame: queens are off, and Black has lost castling but has the two bishops.}',
+  'White uses the e5 pawn and the kingside pawn majority (Nc3, h3, Rd1, g4 later). Black puts the king on e8 or c8, plays ...h6 and ...Be6, and trusts the two bishops.'],
+ ['Exchange Variation','1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Bxc6 {The Exchange: White gives up the bishop to damage Black’s pawns.} dxc6 {Take back towards the centre, opening the queen and bishop.} 5.O-O {Now 6.Nxe5 is a real threat.} f6 {A sturdy defence of e5.} 6.d4 exd4 7.Nxd4 {White’s plan is an endgame where his 4 against 3 kingside pawns make a passed pawn; Black’s doubled pawns cannot.} c5 8.Nb3 Qxd1 9.Rxd1 {Queens are off. Black has the two bishops as compensation.}',
+  'White plays Nc3, Be3 and f3, trades pieces and creates a passed pawn on the kingside. Black uses the bishop pair and tries to keep pieces on.'],
+ ['Marshall Attack','1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 4.Ba4 Nf6 5.O-O Be7 6.Re1 b5 7.Bb3 O-O 8.c3 d5 {The Marshall Attack: Black gives a pawn for a lasting attack on White’s king.} 9.exd5 Nxd5 10.Nxe5 Nxe5 11.Rxe5 c6 {Supports the d5-knight and frees the queen.} 12.d4 Bd6 {Hits the rook and aims at h2.} 13.Re1 Qh4 14.g3 Qh3 {The queen sits next to White’s king. White is a pawn up but must defend carefully.}',
+  'White defends with Be3, Qd3, Nd2 and Re4. Black throws in ...Bg4, ...Rae8 and ...f5. One slip by either side decides the game.']]],
+
+['sco','For White','Scotch Game','♘','w','1.e4 e5 2.Nf3 Nc6 3.d4','Open the centre at once with d4: fast development, free piece play and no slow manoeuvring.',
+ ['3.d4 trades White’s d-pawn for Black’s e-pawn and opens lines.','The knight on d4 is strong, but watch ...Bc5 and ...Qf6 hitting it and f2.','White often gets a healthier pawn structure after Nxc6.'],[
+ ['Classical 4...Bc5','1.e4 e5 2.Nf3 Nc6 3.d4 {The Scotch: blow open the centre right away.} exd4 {Black takes; holding e5 is hard.} 4.Nxd4 {White has a strong central knight and a free e4 pawn.} Bc5 {Develops with a threat on the d4-knight.} 5.Nxc6 {Trade first, so ...Bxd4 is no longer possible.} Qf6 {Threatens ...Qxf2 mate!} 6.Qd2 {Covers f2 and keeps the extra piece for a moment.} dxc6 {Takes back and opens the c8-bishop.} 7.Nc3 Be6 8.Na4 {Hunts the strong c5-bishop.} Bd4 9.Bd3 Ne7 10.O-O {Everyone is developed. White has the better pawn structure: 4 against 3 on the kingside.}',
+  'White plays c3, f4 and uses the healthy kingside majority. Black has the bishops and quick development, with ...O-O or ...O-O-O and central play.'],
+ ['Mieses 4...Nf6','1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 {Hits e4 at once.} 5.Nxc6 bxc6 {Black takes towards the centre: the pawns are a bit loose but central.} 6.e5 {Kicks the knight.} Qe7 {Attacks e5 and keeps the knight in play.} 7.Qe2 {Defends e5 and blocks the e-file.} Nd5 8.c4 {Chases the knight from its central post.} Nb6 9.Nd2 Qe6 {Hits c4 and e5 together.} 10.b3 a5 {Black wants ...a4 to undermine b3.} 11.Bb2 {White keeps the space-grabbing e5 pawn; Black has active pieces.}',
+  'White finishes development (g3, Bg2, O-O) and keeps the e5 bind. Black hits it with ...d6 and pushes ...a4.']]],
+
+['lon','For White','London System','♗','w','1.d4 2.Bf4 3.e3','One simple setup against almost anything: d4, Bf4, e3, Nf3, c3, Nbd2 and Bd3. Solid, quick castling, then a kingside attack.',
+ ['Bf4 comes out before e3 locks it in.','The c3–d4–e3 pyramid makes the centre rock-solid.','Bd3 aims at h7; Ne5, Qf3 or f4 start the attack.'],[
+ ['vs ...d5 and ...c5','1.d4 d5 2.Bf4 {The London bishop: out before e3 shuts it in.} Nf6 3.e3 {Supports d4 and opens the f1-bishop.} c5 {Black’s best try: hit d4.} 4.c3 {The c3–d4–e3 pyramid: the centre is rock-solid.} Nc6 5.Nd2 {The knight goes to d2, not c3, so the c3 pawn can keep supporting d4.} e6 6.Ngf3 Bd6 {Black offers to trade the London bishop.} 7.Bg3 {Keeps the bishop: after ...Bxg3, hxg3 opens the h-file for White’s rook.} O-O 8.Bd3 {Aims at h7: the classic London attacking diagonal.} b6 9.Ne5 {The knight jumps in. Qf3 or f4 may follow.}',
+  'Castle (or even keep the king in the centre), play Qf3 or f4 and attack on the kingside. Black plays ...Bb7 and ...Ne7 or ...Nd7 to challenge e5.'],
+ ['vs King’s Indian setup','1.d4 Nf6 2.Bf4 {London move order: the bishop comes out early.} g6 {Black goes for a King’s Indian setup.} 3.e3 Bg7 4.Nf3 O-O 5.Be2 {Against ...g6 the bishop is better on e2: h7 is covered by the g6 pawn anyway.} d6 6.h3 {Gives the f4-bishop a home on h2 and stops ...Bg4.} c5 7.c3 Nc6 8.O-O {A sound, compact setup. White waits for ...e5.}',
+  'Play Nbd2, Qc2 and a4. When Black pushes ...e5, choose between taking on e5 and keeping the tension with Bh2.'],
+ ['vs early ...Qb6','1.d4 d5 2.Bf4 c5 {Black hits d4 straight away.} 3.e3 Nc6 4.c3 Qb6 {Hits b2: the London’s usual weak spot.} 5.Qb3 {Simplest: offer a queen trade.} c4 {Black dodges the trade and chases the queen.} 6.Qc2 {On c2 the queen eyes h7 along the b1–h7 diagonal.} Nf6 7.Nd2 e6 8.Ngf3 Be7 9.e4 {With ...c4 played, d4 is under less pressure, so White opens the centre with e4.}',
+  'Open the centre with e4 and use the lead in development. Watch for ...b5–b4 on the queenside.']]],
+
+['qgw','For White','Queen’s Gambit','♙','w','1.d4 d5 2.c4','Offer the c-pawn to pull Black’s d-pawn away from the centre. Most lines give White a small, lasting edge in space.',
+ ['It is not a real gambit: the c4 pawn can almost always be won back.','Bg5 pins the knight that defends d5.','Rc1 and the c-file matter once the c-pawns are traded.'],[
+ ['Declined, Orthodox','1.d4 d5 2.c4 {The Queen’s Gambit: not a real gambit, the pawn can almost always be won back.} e6 {Declined: Black holds d5 solidly, but shuts in the c8-bishop.} 3.Nc3 Nf6 4.Bg5 {Pins the knight that defends d5.} Be7 {Breaks the pin.} 5.e3 O-O 6.Nf3 Nbd7 7.Rc1 {The rook goes to the c-file, where it will be useful after cxd5 or ...dxc4.} c6 8.Bd3 dxc4 {Black waits until the bishop has moved, so it loses time taking back.} 9.Bxc4 Nd5 {Capablanca’s freeing idea: trade pieces to get room.} 10.Bxe7 Qxe7 11.O-O Nxc3 12.Rxc3 e5 {The freeing break. The c8-bishop finally has a future.}',
+  'White keeps a small edge with Qc2, Bb3 and pressure on the centre. Black takes on d4 and develops the bishop to f5 or g4.'],
+ ['Accepted','1.d4 d5 2.c4 dxc4 {Accepted: Black takes but does not try to keep the pawn.} 3.Nf3 {First stop ...e5, then win the pawn back.} Nf6 4.e3 {Opens the bishop so it can take on c4.} e6 5.Bxc4 {Pawn regained, and White leads in development.} c5 6.O-O a6 {Prepares ...b5 to chase the bishop.} 7.dxc5 {Trade queens for a quiet, slightly better endgame.} Qxd1 8.Rxd1 Bxc5 {Equal material. White hopes the lead in development counts.}',
+  'Without queens both kings stay central. White plays Nbd2, a3, b4 and Bb2. Black plays ...b5, ...Bb7 and ...Ke7.'],
+ ['Slav Defence','1.d4 d5 2.c4 c6 {The Slav: defends d5 and keeps the c8-bishop free.} 3.Nf3 Nf6 4.Nc3 dxc4 {Black takes, hoping to keep it with ...b5.} 5.a4 {Stops ...b5 at once.} Bf5 {The point of the Slav: the bishop gets out before ...e6.} 6.e3 e6 7.Bxc4 {Pawn regained.} Bb4 {Pins the knight and slows down e4.} 8.O-O O-O 9.Qe2 {Prepares e4 to grab the centre.}',
+  'White pushes e4 when ready (Qe2, Rd1, Nh4). Black holds it back with ...Nbd7, ...Bg4 or ...Ne4.']]],
+
+['eng','For White','English Opening','♘','w','1.c4','Start on the flank with 1.c4, put the bishop on g2 and control d5. A Sicilian with colours reversed: flexible and positional.',
+ ['c4 controls d5 from the side.','The g2-bishop presses on the long diagonal.','Queenside expansion with a3, b4 and b5 is the main plan.'],[
+ ['Reversed Sicilian','1.c4 {The English: controls d5 from the side.} e5 {Black takes the centre, like a Sicilian with colours reversed.} 2.Nc3 Nf6 3.Nf3 {Hits e5.} Nc6 4.g3 {Prepares Bg2, aiming down the long diagonal.} d5 5.cxd5 Nxd5 6.Bg2 {The bishop presses on d5 and c6.} Nb6 {Steps out of the bishop’s line.} 7.O-O Be7 8.d3 O-O 9.a3 {Prepares b4: White plays on the queenside.} Be6 10.b4 {Gains space; b5 next hits the knight that guards e5.}',
+  'Queenside expansion: b5, Rb1, Bb2 and Ne4 or Na4. Black plays on the kingside with ...f5 or ...f6, ...Qd7 and ...Bh3.'],
+ ['Symmetrical','1.c4 c5 {Black copies: the Symmetrical English.} 2.Nc3 Nc6 3.g3 g6 4.Bg2 Bg7 {Both bishops fight for the long diagonal.} 5.Nf3 Nf6 6.O-O O-O 7.d4 {White breaks the symmetry and opens the centre.} cxd4 8.Nxd4 Nxd4 9.Qxd4 d6 10.Qd3 {The queen steps out of the g7-bishop’s line. White has a little more space.}',
+  'White plays Bd2, Rac1 and presses on the c-file and the long diagonal. Black answers with ...a6, ...Rb8 and ...b5.']]],
+
+['sic','For Black vs 1.e4','Sicilian Najdorf','♞','b','1.e4 c5 … 5...a6','Answer 1.e4 with ...c5: trade a wing pawn for White’s centre pawn, get the half-open c-file and play for a win. 5...a6 keeps every option open.',
+ ['...cxd4 swaps a wing pawn for a centre pawn.','...a6 stops Nb5 and Bb5 and prepares ...b5 and ...e5.','The d5 square is the key: keep it covered.'],[
+ ['English Attack 6.Be3','1.e4 {White’s most popular first move: it takes the centre.} c5 {The Sicilian: fights for d4 from the side and unbalances the game.} 2.Nf3 {Develops and prepares d4.} d6 {Keeps e5 covered and opens the c8-bishop.} 3.d4 cxd4 {Black trades a wing pawn for a centre pawn: a long-term plus.} 4.Nxd4 Nf6 {Hits e4, so White must defend it.} 5.Nc3 a6 {The Najdorf: stops Nb5 and Bb5, prepares ...e5 and ...b5.} 6.Be3 {The English Attack: Be3, f3, Qd2, O-O-O and g4.} e5 {Kicks the knight and takes space. d5 becomes a hole, so guard it.} 7.Nb3 Be6 {Controls d5, the key square.} 8.f3 Be7 9.Qd2 O-O 10.O-O-O {Opposite-side castling: a race of pawn storms.} Nbd7 11.g4 b5 {Black’s pawns attack White’s king as fast as White’s attack Black’s.}',
+  'A race! White pushes g5 and h4–h5. Black answers with ...b4, ...Nb6, ...Rc8 and ...a5–a4. Every tempo counts, and ...d5 is Black’s dream move.'],
+ ['Main line 6.Bg5','1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Bg5 {The old main line: pin the knight, then f4.} e6 {Solid: keeps d5 covered.} 7.f4 {Threatens e5.} Be7 8.Qf3 Qc7 9.O-O-O Nbd7 {Develops and backs up the f6-knight.} 10.g4 b5 {Black counter-attacks on the queenside.}',
+  'White plays Bxf6 and g5, or e5. Black plays ...Bb7, ...b4 and keeps the king in the centre for now.'],
+ ['Quiet 6.Be2','1.e4 c5 2.Nf3 d6 3.d4 cxd4 4.Nxd4 Nf6 5.Nc3 a6 6.Be2 {A quiet line: White just develops and castles.} e5 7.Nb3 Be7 8.O-O O-O 9.Be3 Be6 {The bishop fights for d5.} 10.Qd2 Nbd7 11.a4 {Stops ...b5.}',
+  'Black plays ...Rc8, ...Qc7 and aims for ...d5. White tries to plant a piece on d5.'],
+ ['Alapin 2.c3','1.e4 c5 2.c3 {The Alapin: White wants a pawn centre with d4 and avoids the open Sicilian.} Nf6 {Hits e4 at once.} 3.e5 Nd5 4.d4 cxd4 5.Nf3 Nc6 6.cxd4 d6 {Undermines e5 straight away.} 7.Bc4 Nb6 8.Bb5 dxe5 9.Nxe5 Bd7 {Black challenges the strong knight. White’s d4 pawn is isolated.}',
+  'White has an isolated d-pawn: active pieces with Nc3, O-O and Qe2. Black blockades d5 and trades pieces.']]],
+
+['fre','For Black vs 1.e4','French Defence','♟','b','1.e4 e6 2.d4 d5','After ...e6 and ...d5 Black builds a tough pawn chain and hits White’s centre with ...c5 and ...f6. The c8-bishop is the problem piece.',
+ ['...c5 hits the base of White’s pawn chain (d4).','...f6 hits the head (e5).','The light-squared bishop is often traded or rerouted via d7.'],[
+ ['Advance','1.e4 {White’s most popular first move: it takes the centre.} e6 {The French: prepares ...d5 with full support.} 2.d4 d5 {Black hits e4 at once.} 3.e5 {The Advance: White grabs space and cramps Black’s kingside.} c5 {Hit the base of the chain, d4, right away.} 4.c3 Nc6 5.Nf3 Qb6 {Three pieces now attack d4, and b2 is hit too.} 6.a3 {Prepares b4.} c4 {Shuts the queenside and takes the b3 and d3 squares from White.} 7.Nbd2 Na5 {Heads for b3, a beautiful outpost.} 8.Be2 Bd7 9.O-O Ne7 {This knight goes to c6 or f5 to pressure d4.}',
+  'Black uses the queenside: ...Nb3, ...h6 and often ...O-O-O. White plays for a kingside attack with Ne1, f4 and f5.'],
+ ['Winawer, poisoned pawn','1.e4 e6 2.d4 d5 3.Nc3 Bb4 {The Winawer: pins the knight and pressures e4.} 4.e5 c5 5.a3 {Asks the bishop to decide.} Bxc3+ 6.bxc3 {White gets the bishop pair but doubled pawns.} Ne7 {f6 is taken by White’s pawn, so the knight comes out via e7.} 7.Qg4 {Hits g7, which has lost its bishop.} Qc7 {Black counter-attacks: let White take on g7 and h7, and grab the centre.} 8.Qxg7 Rg8 9.Qxh7 cxd4 10.Ne2 Nbc6 11.f4 Bd7 12.Qd3 dxc3 {A wild fight: White’s passed h-pawn against Black’s strong centre and lead in development.}',
+  'Black castles queenside and attacks down the c- and d-files. White pushes the h-pawn and plays Nxc3.'],
+ ['Tarrasch 3.Nd2','1.e4 e6 2.d4 d5 3.Nd2 {The Tarrasch: avoids the Winawer pin.} Nf6 4.e5 Nfd7 5.Bd3 c5 6.c3 Nc6 7.Ne2 {This knight supports d4; the other goes to f3.} cxd4 8.cxd4 f6 {The second break: hit e5 too.} 9.exf6 Nxf6 {Black gets free piece play, but e6 is weak.} 10.Nf3 Bd6 11.O-O {Both sides are ready for the middlegame.}',
+  'Black aims for ...O-O, ...Qc7 and ...e5 to free the game. White blocks with Bf4 and Nc3 and attacks the backward e6 pawn.'],
+ ['Exchange','1.e4 e6 2.d4 d5 3.exd5 {The Exchange: a symmetrical, open position.} exd5 {Now Black’s c8-bishop is free: no more problem piece.} 4.Bd3 Nc6 5.c3 Bd6 6.Nf3 Nge7 {On e7 the knight cannot be pinned and keeps the f-pawn free.} 7.O-O Bg4 8.Re1 Qd7 {Black can castle on either side.}',
+  'An equal, open fight. Black may castle queenside and push ...h5 and ...g5. The open e-file matters for both sides.']]],
+
+['car','For Black vs 1.e4','Caro-Kann','♟','b','1.e4 c6 2.d4 d5','Like the French, but ...c6 keeps the c8-bishop free. Rock-solid: Black gets a sound pawn structure and good endgames.',
+ ['...c6 supports ...d5 without blocking the c8-bishop.','Get the bishop out to f5 or g4 before playing ...e6.','Strike back later with ...c5.'],[
+ ['Classical 4...Bf5','1.e4 {White’s most popular first move: it takes the centre.} c6 {The Caro-Kann: prepares ...d5.} 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 {The point: the bishop gets out before ...e6 shuts it in.} 5.Ng3 {Hits the bishop.} Bg6 6.h4 {Threatens h5 to trap the bishop.} h6 {Gives the bishop a hole on h7.} 7.Nf3 Nd7 {Stops Ne5, which would hit g6.} 8.h5 Bh7 9.Bd3 Bxd3 {Trades off White’s attacking bishop.} 10.Qxd3 e6 11.Bd2 Ngf6 12.O-O-O Be7 {No weaknesses: Black is solid and ready to castle.}',
+  'Black plays ...Qc7 and castles (often queenside), then ...c5 or ...Nd5. White uses the extra space with Kb1, Ne4, Qe2 and c4.'],
+ ['Advance','1.e4 c6 2.d4 d5 3.e5 {The Advance: White grabs space.} Bf5 {Again the bishop gets out first.} 4.Nf3 e6 5.Be2 {The calm Short System: develop and castle.} c5 {Strike the base of the chain, like the French, but with the bishop already outside.} 6.Be3 Nd7 7.O-O Ne7 {This knight heads for c6 to pile up on d4.}',
+  'Black plays ...Nc6, ...cxd4 and ...Be7 to pressure d4. White keeps the chain with c3 and Nbd2–b3, or opens lines with c4.'],
+ ['Exchange','1.e4 c6 2.d4 d5 3.exd5 cxd5 {The Exchange: a Queen’s Gambit structure with colours reversed.} 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 {The bishop gets out before ...e6, as always in the Caro-Kann.} 7.Qb3 {Hits b7 now the bishop has left c8.} Qd7 {Guards b7 along the seventh rank.} 8.Nd2 e6 9.Ngf3 Bd6 10.Bxd6 Qxd6 {Equal. Black is ready for the minority attack.}',
+  'Black often plays the minority attack: ...Rab8, ...b5 and ...b4 against White’s c3 pawn. White builds a kingside attack with Ne5 and Qc2.']]],
+
+['sca','For Black vs 1.e4','Scandinavian','♛','b','1.e4 d5','Hit e4 at once with 1...d5. Black accepts an early queen move and gets a clear, easy-to-learn structure.',
+ ['...d5 removes White’s e4 pawn straight away.','The queen retreats to a5 or d6, where it is hard to hit.','...c6 and ...Bf5 build a solid Caro-Kann-like setup.'],[
+ ['Main line 3...Qa5','1.e4 {White’s most popular first move: it takes the centre.} d5 {The Scandinavian: challenge e4 right now.} 2.exd5 Qxd5 {The queen takes back, knowing Nc3 will hit it.} 3.Nc3 {Develops with tempo.} Qa5 {On a5 the queen is out of the way and hard to hit.} 4.d4 Nf6 5.Nf3 c6 {Gives the queen a retreat on c7 and covers b5 and d5.} 6.Bc4 Bf5 {The bishop develops actively before ...e6.} 7.Bd2 {Now a knight jump from c3 would uncover an attack on the queen.} e6 {Solid: a Caro-Kann-like structure.}',
+  'Black plays ...Bb4, ...Nbd7 and ...O-O. White plays Qe2, Ne5 and often castles queenside.'],
+ ['Modern 3...Qd6','1.e4 d5 2.exd5 Qxd5 3.Nc3 Qd6 {The modern retreat: the queen is safe and watches the centre.} 4.d4 Nf6 5.Nf3 a6 {Keeps Nb5 and Bb5 out.} 6.g3 {Fianchetto: one of White’s best tries against ...Qd6.} Bg4 7.Bg2 Nc6 {Black presses on d4 and may castle queenside.}',
+  'Black castles queenside with ...e6 and ...O-O-O, or plays ...e5 to free the centre. White plays O-O, h3 and Be3.']]],
+
+['kid','For Black vs 1.d4','King’s Indian','♝','b','1.d4 Nf6 2.c4 g6','Let White build a big centre, then strike it with ...e5 or ...c5. When the centre closes, Black attacks the king with ...f5–f4 and ...g5.',
+ ['The g7-bishop is the heart of the opening.','...e5 (or ...c5) hits White’s centre.','Closed centre: Black attacks on the kingside, White on the queenside.'],[
+ ['Classical, Mar del Plata','1.d4 {White takes the centre and frees the c1-bishop.} Nf6 {Flexible: stops e4 for now.} 2.c4 g6 {Prepares the fianchetto.} 3.Nc3 Bg7 {The g7-bishop is the heart of the King’s Indian.} 4.e4 d6 5.Nf3 O-O 6.Be2 e5 {The key break: Black hits the centre.} 7.O-O Nc6 8.d5 {White closes the centre and gains space.} Ne7 9.Ne1 {Heads for d3 and makes room for f3.} Nd7 {Frees the f-pawn.} 10.Be3 f5 {The kingside attack begins.} 11.f3 f4 12.Bf2 g5 {Pawns roll towards White’s king: ...g4 is next.}',
+  'Black goes ...Ng6, ...Rf6–h6 and ...g4 for mating threats. White races on the queenside with c5, Nb5 and Rc1.'],
+ ['Sämisch 5.f3','1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 4.e4 d6 5.f3 {The Sämisch: guards e4 and prepares Be3, Qd2 and a kingside pawn storm.} O-O 6.Be3 c5 {A pawn sacrifice: hit d4 at once.} 7.dxc5 dxc5 8.Qxd8 Rxd8 9.Bxc5 {White takes the pawn but falls behind in development.} Nc6 {Black gets great activity and the d4 square for the pawn.}',
+  'Black plays ...Nd7 (hitting c5), ...Nd4 and ...Be6 and uses the weak dark squares. Strong players consider this fully playable for Black.'],
+ ['Fianchetto','1.d4 Nf6 2.c4 g6 3.Nf3 Bg7 4.g3 {The Fianchetto line: safe and positional.} O-O 5.Bg2 d6 6.O-O Nbd7 7.Nc3 e5 {Same idea: strike the centre.} 8.e4 c6 {Supports ...d5 one day and frees b6 for the queen.} 9.h3 Qb6 {Hits d4 and b2.}',
+  'Black often takes on d4 and presses e4 with ...Re8 and ...Nc5. White protects e4 and uses the extra space.']]],
+
+['nim','For Black vs 1.d4','Nimzo-Indian','♝','b','1.d4 Nf6 2.c4 e6 3.Nc3 Bb4','Pin the c3-knight with ...Bb4 to control e4, and be ready to give the bishop for a knight to double White’s pawns.',
+ ['The pin stops e4.','...Bxc3 gives White the bishop pair but doubled c-pawns.','If White avoids the pin with 3.Nf3, the Queen’s Indian ...b6 follows.'],[
+ ['Rubinstein 4.e3','1.d4 {White takes the centre and frees the c1-bishop.} Nf6 {Flexible: stops e4 for now.} 2.c4 {Grabs more of the centre and eyes d5.} e6 {Opens the f8-bishop.} 3.Nc3 Bb4 {The Nimzo-Indian: the pin stops e4.} 4.e3 {The Rubinstein: solid, quick development.} O-O 5.Bd3 d5 6.Nf3 c5 {Hits the centre from both sides.} 7.O-O Nc6 8.a3 Bxc3 9.bxc3 {White gets the bishop pair and a stronger centre, but doubled c-pawns.} dxc4 10.Bxc4 Qc7 {Prepares ...e5 to stop White’s e4 plans.}',
+  'Black plays ...e5 and ...Bg4 to fight for the centre. White aims for e4 and a kingside attack with the two bishops.'],
+ ['Classical 4.Qc2','1.d4 Nf6 2.c4 e6 3.Nc3 Bb4 4.Qc2 {Classical: if ...Bxc3, the queen takes back and White’s pawns stay healthy.} O-O 5.a3 Bxc3+ 6.Qxc3 b6 {The bishop goes to b7 to fight for e4 again.} 7.Bg5 Bb7 8.f3 {Fights for e4.} h6 9.Bh4 d5 {Black opens lines while White’s king is still in the centre.}',
+  'Black plays ...Nbd7, ...c5 and opens the centre. White wants e3, cxd5 and slow play with the two bishops.'],
+ ['Queen’s Indian 3.Nf3','1.d4 Nf6 2.c4 e6 3.Nf3 {Avoids the pin, so Black switches to the Queen’s Indian.} b6 {Queenside fianchetto: the bishop will fight for e4.} 4.g3 Ba6 {Hits c4 at once.} 5.b3 Bb4+ {Disrupts White: the bishop must block on d2.} 6.Bd2 Be7 {Now the d2-bishop is a bit misplaced.} 7.Bg2 c6 8.Bc3 d5 {Black builds a solid centre and keeps pressure on c4.}',
+  'Black plays ...Nbd7, ...O-O and ...c5. White plays Ne5, O-O and Nd2 to fight for the centre.']]]
+];
+
+function opParse(s){const out=[],g=new Chess();g.setFen(STARTFEN);const nm=t=>t.replace(/[+#!?=x]/g,'').replace(/^0-0-0$/,'O-O-O').replace(/^0-0$/,'O-O');
+ const re=/\{([^}]*)\}|(\S+)/g;let m;while((m=re.exec(s))){if(m[1]!=null){if(out.length)out[out.length-1].c=m[1].trim();continue}
+  const tk=m[2].replace(/^\d+\.+/,'');if(!tk)continue;const mv=g.legal().find(x=>nm(g.san(x))==nm(tk));if(!mv)throw new Error('Bad move '+tk);
+  out.push({u:xKey(mv),sq:[mv.from,mv.castle?mv.kTo:mv.to],san:g.san(mv),c:'',cap:!!g.b[mv.to]&&!mv.castle});g.push(mv)}return out}
+const OP={o:null,li:0,L:null,ply:0,g:null,mode:'learn',you:'w',B:null,tok:0,miss:0,help:false,bad:null,hint:false,state:'',wrong:0,msg:'',mt:0},OPC={};
+function opSt(){try{return JSON.parse(localStorage.getItem('hb_op')||'{}')}catch(e){return {}}}
+function opSave(s){try{localStorage.setItem('hb_op',JSON.stringify(s))}catch(e){}}
+function opLines(o){if(OPC[o[0]])return OPC[o[0]];const nt={},L=o[8].map(l=>opParse(l[1]));
+ // a move without its own note borrows the note from another line of the same opening that reached it the same way
+ L.forEach(r=>{let k='';r.forEach(x=>{k+=' '+x.san;if(x.c&&!nt[k])nt[k]=x.c})});L.forEach(r=>{let k='';r.forEach(x=>{k+=' '+x.san;if(!x.c&&nt[k])x.c=nt[k]})});return OPC[o[0]]=L}
+function opNum(i,san){return Math.floor(i/2)+1+(i%2?'...':'.')+san}
+function opShow(){xPage('opp',true);opHome()}
+function opClose(){OP.tok++;xPage('opp',false);homeShow()}
+function opHome(){OP.tok++;OP.o=null;$('ophome').style.display='block';$('opplay').style.display='none';const s=opSt();
+ const tot=OPD.reduce((a,o)=>a+o[8].length,0),done=OPD.reduce((a,o)=>a+o[8].filter((l,i)=>s[o[0]+i]).length,0),full=OPD.filter(o=>o[8].every((l,i)=>s[o[0]+i])).length;
+ $('opstats').innerHTML='<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:420px"><div class="pstat"><b>'+done+' / '+tot+'</b><span>Lines learned</span></div><div class="pstat"><b>'+full+' / '+OPD.length+'</b><span>Openings mastered</span></div></div>';
+ let h='',grp='';OPD.forEach((o,i)=>{if(o[1]!=grp){if(grp)h+='</div>';grp=o[1];h+='<div class="egg">'+grp+'</div><div class="eglist">'}const n=o[8].filter((l,j)=>s[o[0]+j]).length,all=n==o[8].length;
+  h+='<div class="egc'+(all?' done':'')+'" data-i="'+i+'"><div class="pzi opi '+o[4]+'">'+o[3]+'</div><div class="pzt"><div class="nm">'+esc(o[2])+'</div><div class="tg">'+esc(o[5])+'</div><div class="pzn">'+(n?(all?'✓ ':'')+n+' / '+o[8].length+' lines learned':o[8].length+' lines')+'</div><div class="opbar"><i style="width:'+(100*n/o[8].length)+'%"></i></div></div></div>'});
+ $('oplist').innerHTML=h+'</div>';$('oplist').querySelectorAll('.egc').forEach(c=>c.onclick=()=>opOpen(OPD[+c.dataset.i]))}
+function opBoard(){if(!OP.B)OP.B=xBoard($('opb'),{g:()=>OP.mode=='play'&&OP.P?OP.P.g:OP.g,pov:()=>OP.you,can:()=>OP.mode=='play'?!!OP.P&&OP.P.state=='you':OP.mode=='learn'?OP.ply<OP.L.length:OP.state=='you',move:opUser,deco:opDeco})}
+function opOpen(o,li){OP.o=o;OP.you=o[4];OP.mode='learn';opBoard();OP.B.flip=false;$('ophome').style.display='none';$('opplay').style.display='block';$('opp').scrollTop=0;
+ if(li==null){const s=opSt();li=o[8].findIndex((l,i)=>!s[o[0]+i]);if(li<0)li=0}opPick(li)}
+function opPick(i){OP.li=i;OP.L=opLines(OP.o)[i];opReset()}
+function opSetPly(n){OP.ply=Math.max(0,Math.min(OP.L.length,n));OP.g=xGame(STARTFEN,OP.L.slice(0,OP.ply).map(x=>x.u))}
+function opReset(){OP.tok++;OP.miss=0;OP.help=false;OP.hint=false;OP.bad=null;OP.wrong=0;OP.msg='';OP.state='';opSetPly(0);if(OP.mode=='play'){opPlayNew();return}opUI();if(OP.mode=='drill')opAuto()}
+function opMode(m){OP.mode=m;opReset()}
+function opMover(){return OP.ply%2?'b':'w'}
+function opDeco(){if(OP.mode=='play'&&OP.P)return opPlayDeco();const D={last:OP.ply?OP.L[OP.ply-1].sq:null,arrows:[],hl:{}},nx=OP.L[OP.ply];
+ if(nx&&(OP.mode=='learn'||OP.hint))D.arrows.push([nx.u,OP.mode=='learn'?'#15781bcc':'#4aa3ffcc']);if(OP.bad!=null)D.hl[OP.bad]='pzbad';return D}
+function opFlash(t){OP.msg=t;clearTimeout(OP.mt);OP.mt=setTimeout(()=>{OP.msg='';OP.bad=null;opUI()},1600)}
+function opUser(m){if(OP.mode=='play')return opPlayUser(m);const u=xKey(m),nx=OP.L[OP.ply];if(!nx)return;
+ if(OP.mode=='learn'){if(u==nx.u){snd(nx.cap);opSetPly(OP.ply+1);OP.msg='';opUI()}else{OP.bad=m.castle?m.kTo:m.to;opFlash('In this line the move is '+opNum(OP.ply,nx.san)+'. Follow the green arrow.');opUI()}return}
+ if(OP.state!='you')return;
+ if(u==nx.u){snd(nx.cap);OP.wrong=0;OP.hint=false;OP.bad=null;OP.msg='';clearTimeout(OP.mt);opSetPly(OP.ply+1);if(OP.ply>=OP.L.length){opDone();return}opAuto();return}
+ OP.miss++;OP.wrong++;OP.bad=m.castle?m.kTo:m.to;if(OP.wrong>=2)OP.hint=true;if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}
+ opFlash(OP.wrong>=2?'Not this one. The blue arrow shows the move.':'That is not the move in this line. Try again.');opUI()}
+function opAuto(){if(OP.ply>=OP.L.length){opDone();return}if(opMover()==OP.you){OP.state='you';opUI();return}
+ OP.state='auto';opUI();const tok=OP.tok;setTimeout(()=>{if(tok!=OP.tok||OP.mode!='drill')return;const x=OP.L[OP.ply];snd(x.cap);opSetPly(OP.ply+1);opAuto()},OP.ply?550:350)}
+function opDone(){if(typeof inPlanTick=='function')inPlanTick('op');OP.state='done';const s=opSt(),k=OP.o[0]+OP.li,clean=!OP.miss&&!OP.help;if(clean){s[k]=(s[k]||0)+1;opSave(s)}OP.res=clean;opUI()}
+function opHint(){if(OP.state!='you')return;OP.hint=true;OP.help=true;opUI()}
+function opAnalyse(){const pl=OP.mode=='play'&&OP.P&&OP.P.h.length,u=pl?OP.P.h.map(x=>x.u):OP.L.map(x=>x.u),p=pl?u.length:OP.ply||u.length;OP.tok++;xPage('opp',false);anBoard();anSet(STARTFEN,u,{Event:OP.o[2]+(pl?' vs bot':': '+OP.o[8][OP.li][0])});AN.ply=p;anOpen()}
+function opUI(){const o=OP.o,L=OP.L;if(!o)return;const s=opSt(),ln=o[8][OP.li],end=OP.ply>=L.length,col=c=>c=='w'?'White':'Black';
+ $('opname').textContent=o[2];
+ $('optabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.m==OP.mode));
+ if(OP.mode=='play'&&OP.P){opPlayUI();return}$('oplines').style.display='';
+ $('oplines').innerHTML=o[8].map((l,i)=>'<div class="opl'+(i==OP.li?' on':'')+(s[o[0]+i]?' done':'')+'" data-i="'+i+'"><span>'+esc(l[0])+'</span>'+(s[o[0]+i]?'<b>✓</b>':'')+'</div>').join('');
+ $('oplines').querySelectorAll('.opl').forEach(d=>d.onclick=()=>opPick(+d.dataset.i));
+ const T=$('opturn'),sw=c=>'<span class="sw" style="background:'+(c=='w'?'#f4f2ec':'#2b2a28')+'"></span>',nx=L[OP.ply];T.className='xturn';
+ if(OP.msg){T.className='xturn bad';T.innerHTML='<span>✗ '+esc(OP.msg)+'</span>'}
+ else if(OP.mode=='learn'){if(end){T.className='xturn ok';T.innerHTML='<span>✓ End of the line<small>Now try it from memory in Practice.</small></span>'}
+  else T.innerHTML=sw(opMover())+'<span>'+col(opMover())+' plays '+opNum(OP.ply,nx.san)+'<small>Play it on the board, or press ▶ (move '+(OP.ply+1)+' of '+L.length+')</small></span>'}
+ else if(OP.state=='done'){T.className='xturn '+(OP.res?'ok':'');T.innerHTML='<span>'+(OP.res?'🎉 Line learned!':'✓ Line finished')+'<small>'+(OP.res?'No mistakes. It is marked as learned.':OP.miss+' mistake'+(OP.miss==1?'':'s')+(OP.help?' and a hint':'')+'. Play it once with no mistakes to mark it learned.')+'</small></span>'}
+ else if(OP.state=='auto')T.innerHTML=sw(opMover())+'<span>Opponent is moving…<small>You play '+col(OP.you)+'</small></span>';
+ else T.innerHTML=sw(OP.you)+'<span>Your move ('+col(OP.you)+')<small>What is the next move in this line? ('+(OP.ply+1)+' of '+L.length+')</small></span>';
+ // idea box: the opening's big ideas at the start, the note on the last move, the plan at the end
+ const last=OP.ply?L[OP.ply-1]:null;let h='';
+ if(!last)h='<b>'+esc(o[2])+'</b> — '+esc(o[6])+'<ul>'+o[7].map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>';
+ else h='<b>'+opNum(OP.ply-1,last.san)+'</b> '+(last.c?esc(last.c):'<span style="color:var(--mut)">Book move.</span>');
+ if(end&&(OP.mode=='learn'||OP.state=='done'))h+='<div class="opplan"><b>🧭 What next</b><br>'+esc(ln[2])+'</div>';
+ $('opidea').innerHTML=h;
+ // move list
+ let m='';L.forEach((x,i)=>{const shown=OP.mode=='learn'||i<OP.ply;if(!shown&&i>OP.ply)return;if(i%2==0)m+='<span class="opn">'+(i/2+1)+'.</span> ';
+  m+=shown?'<span class="opm'+(i==OP.ply-1?' cur':'')+(OP.mode=='learn'&&i>=OP.ply?' fut':'')+'" data-p="'+(i+1)+'">'+x.san+'</span> ':'<span class="opm q">?</span>'});
+ $('opmoves').innerHTML=m;if(OP.mode=='learn')$('opmoves').querySelectorAll('.opm[data-p]').forEach(e=>e.onclick=()=>{opSetPly(+e.dataset.p);OP.msg='';opUI()});
+ const cur=$('opmoves').querySelector('.cur');$('opmoves').scrollTop=cur?cur.offsetTop-40:0;
+ const B=$('opbtns'),btn=(ic,t,f,hi)=>{const b=document.createElement('button');b.innerHTML=ic+'<small>'+t+'</small>';b.onclick=f;if(hi)b.style.background='var(--grn2)';B.appendChild(b)};B.innerHTML='';
+ if(OP.mode=='learn'){btn('⏮','Start',()=>{opSetPly(0);opUI()});btn('◀','Back',()=>{opSetPly(OP.ply-1);OP.msg='';opUI()});if(end)btn('🎯','Practise',()=>opMode('drill'),true);else btn('▶','Next',()=>{const x=OP.L[OP.ply];snd(x.cap);opSetPly(OP.ply+1);OP.msg='';opUI()},true)}
+ else if(OP.state=='done'){btn('▶','Next line',()=>opPick((OP.li+1)%o[8].length),true);btn('↻','Again',opReset);btn('📖','Learn',()=>opMode('learn'))}
+ else{btn('💡','Hint',opHint);btn('↻','Restart',opReset);btn('📖','Learn',()=>opMode('learn'))}
+ $('opyou').textContent='Play as '+col(OP.you=='w'?'b':'w');
+ OP.B.draw()}
+$('opback').onclick=()=>opClose();$('oplogo').addEventListener('click',()=>{OP.tok++;$('opp').style.display='none'});$('opall').onclick=()=>opHome();
+$('optabs').querySelectorAll('button').forEach(b=>b.onclick=()=>opMode(b.dataset.m));
+$('opflip').onclick=()=>{OP.B.flip=!OP.B.flip;OP.B.draw()};$('opyou').onclick=()=>{OP.you=OP.you=='w'?'b':'w';OP.B.flip=false;opReset()};$('opan').onclick=opAnalyse;
+document.addEventListener('keydown',e=>{if($('opp').style.display!='block'||!OP.o||$('opplay').style.display=='none'||OP.mode!='learn'||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+ const k={ArrowLeft:OP.ply-1,ArrowRight:OP.ply+1,Home:0,End:OP.L.length}[e.key];if(k==null)return;e.preventDefault();if(e.key=='ArrowRight'&&OP.L[OP.ply])snd(OP.L[OP.ply].cap);opSetPly(k);OP.msg='';opUI()});
+
+// ---- Play mode: a bot plays the other side and varies its replies (any book move, sometimes a sideline, then engine moves);
+// you play whatever you like and every move is judged, with the reason when it is a mistake
+const OPBK={},OPPN={P:'pawn',N:'knight',B:'bishop',R:'rook',Q:'queen',K:'king'};
+function opFk(g){return xFen(g).split(' ').slice(0,4).join(' ')}
+function opBook(o){if(OPBK[o[0]])return OPBK[o[0]];const T={};let mx=0;
+ opLines(o).forEach((L,li)=>{const g=xGame(STARTFEN,[]);mx=Math.max(mx,L.length);L.forEach(x=>{const k=opFk(g),a=T[k]||(T[k]=[]);let e=a.find(y=>y.u==x.u);
+  if(!e)a.push(e={u:x.u,san:x.san,c:x.c,li:[]});if(!e.c&&x.c)e.c=x.c;if(!e.li.includes(li))e.li.push(li);g.push(xMv(g,x.u))})});
+ return OPBK[o[0]]={T,mx}}
+function opPly(g){return (g.full-1)*2+(g.turn=='b'?1:0)}
+const opW=(e,s)=>{const w=wp(e);return s=='w'?w:100-w}; // win % for side s, e from White's side
+const opCp=(e,s)=>(e.mate!=null?(e.mate>0?1:-1)*(10000-Math.abs(e.mate)):e.cp)*(s=='w'?1:-1);
+async function opEval(g,mpv,go){const R=[],b=await xeGo('position fen '+xFen(g),go||'go depth 14 movetime 1500',l=>{const k=xeInfo(l);if(k.sc&&k.pv.length)R[k.k-1]={sc:xEvW(k.sc,g.turn),pv:k.pv}},mpv||1);
+ if(b==null)return null;const L=R.filter(Boolean);return {best:b&&b!='(none)'?b:(L[0]&&L[0].pv[0]),L,ev:L[0]?L[0].sc:{cp:0}}}
+function opMat(g,s){let m=0;for(const p of g.b){if(!p)continue;const U=p.toUpperCase(),v=MVAL[U];if(v)m+=(p==U)==(s=='w')?v:-v}return m}
+// material swing for side s along a line, read at the last quiet point (no capture pending) within n plies
+function opPvMat(g0,pv,s,n){const g=xGame(xFen(g0),[]),base=opMat(g0,s);let res=0;
+ for(let i=0;i<Math.min(pv.length,n||6);i++){const m=xMv(g,pv[i]);if(!m)break;g.push(m);const nx=pv[i+1]&&i+1<(n||6)?xMv(g,pv[i+1]):null;if(!nx||nx.castle||!g.b[nx.to])res=opMat(g,s)-base}return res}
+function opSanLine(g0,pv,n){const g=xGame(xFen(g0),[]);let s=[];for(const u of pv.slice(0,n||4)){const m=xMv(g,u);if(!m)break;const p=opPly(g);s.push(p%2&&s.length?g.san(m):opNum(p,g.san(m)));g.push(m)}return s.join(' ')}
+function opLoss(d){d=Math.abs(d);return d>=8?'your queen':d>=5?'a rook':d>=3?'a piece':d==2?'two pawns':'a pawn'}
+function opGain(d){return d>=8?'the queen':d>=5?'a rook':d>=3?'a piece':d==2?'two pawns':'a pawn'}
+function opPc(g,sq){const p=g.b[sq];return p?OPPN[p.toUpperCase()]:'piece'}
+// squares the piece on `from` attacks (let its side move again)
+function opAtt(g,from){const f=xFen(g).split(' ');f[1]=f[1]=='w'?'b':'w';f[3]='-';const h=new Chess();try{if(h.setFen(f.join(' ')))return [];return h.legal().filter(m=>m.from==from&&!m.castle).map(m=>m.to)}catch(e){return []}}
+// why a move is a mistake: g0 before it, m the move, A0 the analysis before, A1 after (opponent to move)
+function opWhy(g0,m,A0,A1,s,ev){const out=[],g1=xGame(xFen(g0),[]);g1.push(m);const to=m.castle?m.kTo:m.to,pc=(g0.b[m.from]||'').toUpperCase(),ply=opPly(g0);
+ const ref=A1&&A1.L[0]?A1.L[0].pv:[];let ud=0;
+ if(ev.mate!=null&&(ev.mate>0)!=(s=='w'))out.push('It allows a forced mate: '+opSanLine(g1,ref,Math.min(6,Math.abs(ev.mate)*2-1))+'.');
+ else if(ref.length){const d=opPvMat(g1,ref,s,6)+opMat(g1,s)-opMat(g0,s),r=xMv(g1,ref[0]);ud=d;
+  if(d<=-1&&r){const g2=xGame(xFen(g1),[]),rs=opSanLine(g1,ref,1);g2.push(r);const rt=r.castle?r.kTo:r.to;
+   let fork=null;{const at=opAtt(g2,rt).filter(q=>{const p=g2.b[q];return p&&(p==p.toUpperCase())==(s=='w')&&MVAL[p.toUpperCase()]>=3});if(g2.inCheck())at.unshift(g2.kingSq(g2.turn));if(at.length>=2)fork=at}
+   if(fork)out.push(rs+' attacks your '+fork.slice(0,2).map(q=>opPc(g2,q)+' on '+sqName(q)).join(' and ')+' at the same time. You lose '+opLoss(d)+'.');
+   else if(g1.b[rt]&&rt==to&&g0.b[to]&&MVAL[g0.b[to].toUpperCase()]<MVAL[pc])out.push('Your '+OPPN[pc]+' on '+sqName(to)+' can be taken back: after '+rs+' you have given a '+OPPN[pc]+' for a '+OPPN[g0.b[to].toUpperCase()]+'.');
+   else if(g1.b[rt]&&rt==to)out.push('Your '+OPPN[pc]+' on '+sqName(to)+' is not protected well enough: '+rs+' wins '+opLoss(d).replace('your ','the ')+'.');
+   else if(g1.b[rt])out.push('It leaves your '+opPc(g1,rt)+' on '+sqName(rt)+' hanging: '+rs+'.');
+   else out.push('After '+opSanLine(g1,ref,4)+' you lose '+opLoss(d)+'.')}
+ }
+ // the best move won something
+ if(!out.length&&A0&&A0.L[0]){const bd=opPvMat(g0,A0.L[0].pv,s,6);if(bd>=1&&bd-ud>=1){const bm=xMv(g0,A0.best);if(bm&&g0.b[bm.to])out.push('You missed '+opSanLine(g0,[A0.best],1)+', which wins '+opGain(bd)+'.')}}
+ if(!out.length){let prev=false;const H=OP.P.h;for(let i=H.length-3;i>=0;i-=2)if(H[i].sq&&H[i].sq[1]==m.from){prev=true;break}
+  if(pc=='Q'&&ply<16&&!g0.b[to])out.push('Bringing the queen out this early lets your opponent develop with gain of time by attacking it.');
+  else if(pc=='K'&&!m.castle)out.push('Moving the king gives up castling and leaves it stuck in the middle.');
+  else if(pc!='P'&&prev&&ply<20&&!g0.b[to])out.push('You moved the same piece twice while other pieces are still at home. Develop first.');
+  else if(pc=='P'&&'abgh'.includes(sqName(m.from)[0])&&ply<14)out.push('An edge pawn move does little for development or the fight for the centre.');
+  else if(pc=='P'&&sqName(m.from)[0]=='f'&&ply<20)out.push('Pushing the f-pawn weakens the squares around your king.');
+  else if(ref.length)out.push('It gives your opponent a strong answer: '+opSanLine(g1,ref,3)+'.')}
+ if(A0&&A0.best)out.push('Better was <b>'+opSanLine(g0,[A0.best],1)+'</b> ('+xEvTxt(A0.ev)+').');
+ return out}
+function opPlayNew(){const B=opBook(OP.o);OP.P={g:xGame(STARTFEN,[]),h:[],state:'',pre:null,A:null,j:null,hint:false,lim:Math.max(B.mx+8,20),ev:null};OP.tok++;opPlayNext()}
+function opPlayNext(){const P=OP.P,tok=OP.tok;P.j=P.state=='paused'?null:P.j;
+ if(P.g.outcome()||P.h.length>=P.lim){opPlayEnd();return}
+ if(P.g.turn==OP.you){P.state='you';P.hint=false;P.A=null;const key=P.h.length;P.pre=opEval(P.g);P.pre.then(a=>{if(tok!=OP.tok||P.h.length!=key)return;P.A=a;if(a)P.ev=a.ev;if(P.hint)opUI()});opUI()}
+ else{P.state='bot';opUI();opBot(tok)}}
+function opAdd(m,o){const P=OP.P,e=Object.assign({u:xKey(m),san:P.g.san(m),sq:[m.from,m.castle?m.kTo:m.to],cap:!!P.g.b[m.to]&&!m.castle,ply:P.h.length},o);P.g.push(m);P.h.push(e);return e}
+async function opBot(tok){const P=OP.P,g=P.g,bk=opBook(OP.o).T[opFk(g)],s=g.turn,t0=Date.now();let mv=null,k='bot',c='';
+ const pickBook=()=>{const e=bk[Math.floor(Math.random()*bk.length)];mv=xMv(g,e.u);k='book';c=e.c};
+ if(bk&&(P.h.length<2||Math.random()<0.75))pickBook();
+ else{const A=await opEval(g,4,'go depth 11 movetime 700');if(tok!=OP.tok)return;
+  if(A&&A.L.length){const top=opCp(A.L[0].sc,s),ok=A.L.filter(x=>top-opCp(x.sc,s)<=(bk?60:35));
+   if(bk){const side=ok.filter(x=>!bk.some(y=>y.u==x.pv[0]));if(side.length){mv=xMv(g,side[Math.floor(Math.random()*side.length)].pv[0]);k='side'}else pickBook()}
+   else{const w=ok.map((x,i)=>i?1:2),r=Math.random()*w.reduce((a,b)=>a+b,0);let a=0,i=0;for(;i<w.length;i++){a+=w[i];if(r<a)break}mv=xMv(g,ok[Math.min(i,ok.length-1)].pv[0])}
+   P.ev=A.ev}
+  if(!mv)mv=A&&A.best?xMv(g,A.best):g.legal()[0]}
+ const wait=Math.max(0,(P.h.length?600:350)-(Date.now()-t0));await new Promise(r=>setTimeout(r,wait));if(tok!=OP.tok||!mv)return;
+ const e=opAdd(mv,{me:false,k,c});snd(e.cap);P.j=e;opPlayNext()}
+async function opPlayUser(m){const P=OP.P;if(!P||P.state!='you')return;const tok=OP.tok,g0=xGame(xFen(P.g),[]),bk=opBook(OP.o).T[opFk(P.g)],u=xKey(m),inb=bk&&bk.find(x=>x.u==u);
+ const e=opAdd(m,{me:true,k:'check',hint:P.hint});snd(e.cap);P.state='check';P.j=e;opUI();
+ if(inb){e.k='book';e.c=inb.c;e.loss=0;setTimeout(()=>{if(tok==OP.tok)opPlayNext()},250);return}
+ let A0=await P.pre;if(tok!=OP.tok)return;if(!A0){A0=await opEval(g0);if(tok!=OP.tok)return}P.A=A0;
+ const oc=P.g.outcome();let A1=null,ev;
+ if(oc)ev=oc.winner?{cp:oc.winner=='w'?10000:-10000}:{cp:0};
+ else{A1=await opEval(P.g);if(tok!=OP.tok)return;ev=A1?A1.ev:{cp:0}}
+ const loss=u==A0.best?0:Math.max(0,opW(A0.ev,OP.you)-opW(ev,OP.you));e.loss=loss;e.best=A0.best;e.ref=A1&&A1.best;e.ev=ev;P.ev=ev;
+ e.k=u==A0.best?'best':loss<5?'good':loss<10?'inacc':loss<15?'mist':'blun';
+ const bookTxt=bk?'The book move here is <b>'+opNum(e.ply,bk[0].san)+'</b>'+(bk.length>1?' (or '+bk.slice(1).map(x=>x.san).join(', ')+')':'')+'.':'';
+ if(e.k=='best'||e.k=='good'){e.c=(e.k=='best'?'Stockfish’s top choice!':'A good move, it keeps the balance.')+(bk?' Not the book move, but fine. '+bookTxt:'');opPlayNext();return}
+ e.why=opWhy(g0,m,A0,A1,OP.you,ev);if(bk)e.why.push(bookTxt);P.state='paused';opUI()}
+function opPlayEnd(){const P=OP.P;P.state='done';P.j=null;if(typeof inPlanTick=='function')inPlanTick('op');opUI()}
+function opAcc(l){return Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*l)-3.1669))}
+function opRetry(){const P=OP.P;if(P.state!='paused')return;P.h.pop();P.g=xGame(STARTFEN,P.h.map(x=>x.u));P.j=null;P.state='you';P.hint=false;P.pre=Promise.resolve(P.A);opUI()}
+function opBack(){const P=OP.P;if(!['you','paused','done'].includes(P.state))return;OP.tok++;
+ // undo back to the previous position where it is your move
+ do{P.h.pop()}while(P.h.length&&P.h.length%2!=(OP.you=='w'?0:1));P.g=xGame(STARTFEN,P.h.map(x=>x.u));P.j=P.h.length&&!P.h[P.h.length-1].me?P.h[P.h.length-1]:null;P.state='';opPlayNext()}
+function opPlayHint(){const P=OP.P;if(P.state!='you')return;P.hint=true;opUI()}
+const OPK={book:['📖','Book move','#c9a26b'],best:['★','Best move','#81b64c'],good:['✓','Good move','#81b64c'],inacc:['?!','Inaccuracy','#e6b422'],mist:['?','Mistake','#e58f2a'],blun:['??','Blunder','#ca3431'],check:['…','Checking','#8d8b87']};
+function opLineNow(){const P=OP.P,L=opLines(OP.o),h=P.h.map(x=>x.u);return OP.o[8].filter((l,i)=>h.length<=L[i].length&&h.every((u,j)=>L[i][j].u==u)).map(l=>l[0])}
+function opPlayDeco(){const P=OP.P,D={last:P.h.length?P.h[P.h.length-1].sq:null,arrows:[],hl:{}},j=P.j;
+ if(P.state=='paused'&&j){if(j.best)D.arrows.push([j.best,'#15781bcc']);D.hl[j.sq[1]]='pzbad'}
+ else if(P.state=='you'&&P.hint&&P.A&&P.A.best)D.arrows.push([P.A.best,'#4aa3ffcc']);return D}
+function opPlayUI(){const P=OP.P,o=OP.o,col=c=>c=='w'?'White':'Black',sw=c=>'<span class="sw" style="background:'+(c=='w'?'#f4f2ec':'#2b2a28')+'"></span>';
+ $('oplines').style.display='none';const T=$('opturn'),bk=opBook(o).T[opFk(P.g)],ln=opLineNow(),j=P.j;T.className='xturn';
+ const where=ln.length?'Following: '+ln.slice(0,2).join(' / '):bk?'Still in the book':'Out of the book: play good chess';
+ if(P.state=='done'){T.className='xturn ok';T.innerHTML='<span>🏁 Opening played<small>'+Math.ceil(P.h.length/2)+' moves. See how you did below.</small></span>'}
+ else if(P.state=='bot')T.innerHTML=sw(P.g.turn)+'<span>Bot is thinking…<small>You play '+col(OP.you)+' · '+esc(where)+'</small></span>';
+ else if(P.state=='check')T.innerHTML=sw(OP.you)+'<span>Checking your move…<small>'+esc(where)+'</small></span>';
+ else if(P.state=='paused'){const K=OPK[j.k];T.className='xturn bad';T.innerHTML='<span>'+K[0]+' '+opNum(j.ply,j.san)+' is '+(j.k=='inacc'?'an inaccuracy':'a '+K[1].toLowerCase())+'<small>Try again, or play on.</small></span>'}
+ else T.innerHTML=sw(OP.you)+'<span>Your move ('+col(OP.you)+')<small>'+esc(where)+(P.ev?' · eval '+xEvTxt(P.ev):'')+'</small></span>';
+ // idea box: the bot's move and its idea, or the verdict on yours, or the summary
+ let h='';
+ if(P.state=='done'){const me=P.h.filter(x=>x.me),cnt=k=>me.filter(x=>x.k==k).length,acc=me.length?Math.round(me.reduce((a,x)=>a+(x.k=='book'?100:opAcc(x.loss||0)),0)/me.length):100,bad=me.filter(x=>['inacc','mist','blun'].includes(x.k));
+  h='<b>Accuracy '+acc+'%</b><div class="opsum">'+['book','best','good','inacc','mist','blun'].map(k=>'<span style="color:'+OPK[k][2]+'"><b>'+cnt(k)+'</b> '+(cnt(k)==1?OPK[k][1]:OPK[k][1].replace(/y$/,'ie')+'s')+'</span>').join('')+'</div>';
+  h+=bad.length?'<div class="opplan"><b>What to look at</b><ul>'+bad.map(x=>'<li><b style="color:'+OPK[x.k][2]+'">'+opNum(x.ply,x.san)+OPK[x.k][0]+'</b> '+(x.why?x.why[0]:'')+'</li>').join('')+'</ul></div>':'<div class="opplan">No mistakes in the opening. Well played!</div>'}
+ else if(P.state=='paused')h=j.why.map(t=>'<div style="margin:3px 0">'+t+'</div>').join('');
+ else if(j&&j.me&&j.k!='check'){const K=OPK[j.k];h='<b style="color:'+K[2]+'">'+K[0]+' '+opNum(j.ply,j.san)+' · '+K[1]+'</b> '+(j.c||'<span style="color:var(--mut)">Book move.</span>')}
+ else if(j&&!j.me){h=j.k=='book'?'<b>Bot: '+opNum(j.ply,j.san)+'</b> '+(j.c?esc(j.c):'<span style="color:var(--mut)">Book move.</span>'):j.k=='side'?'<b>🎲 Bot: '+opNum(j.ply,j.san)+'</b> The bot left the book to test you. There is no prepared answer, so use the ideas of the opening.':'<b>Bot: '+opNum(j.ply,j.san)+'</b> <span style="color:var(--mut)">Out of the book now. Develop, castle and fight for the centre.</span>';
+  const pv=P.h[P.h.length-2];if(pv&&pv.me&&pv.k!='book'&&pv.c)h='<div style="margin-bottom:6px"><b style="color:'+OPK[pv.k][2]+'">'+OPK[pv.k][0]+' '+opNum(pv.ply,pv.san)+'</b> '+pv.c+'</div>'+h}
+ else h='<b>🤖 Play the '+esc(o[2])+'</b> against a bot. It picks a different book reply each game and sometimes tries a sideline. Play your own moves: book moves show in gold, and if a move is a mistake you see why.';
+ if(P.state=='you'&&P.hint)h+='<div class="opplan">💡 '+(P.A&&P.A.best?'Stockfish suggests the blue arrow.':'Thinking…')+'</div>';
+ $('opidea').innerHTML=h;
+ // move list with verdicts
+ let m='';P.h.forEach((x,i)=>{if(i%2==0)m+='<span class="opn">'+(i/2+1)+'.</span> ';const K=OPK[x.k];
+  m+='<span class="opm'+(i==P.h.length-1?' cur':'')+(x.k=='book'?' bk':'')+'" style="cursor:default">'+x.san+(x.me&&K&&x.k!='book'&&x.k!='check'&&x.k!='good'?'<i style="color:'+K[2]+';font-style:normal">'+(x.k=='best'?'★':K[0])+'</i>':'')+'</span> '});
+ $('opmoves').innerHTML=m||'<span style="color:var(--mut)">No moves yet</span>';const cur=$('opmoves').querySelector('.cur');$('opmoves').scrollTop=cur?cur.offsetTop-40:0;
+ const B=$('opbtns'),btn=(ic,t,f,hi)=>{const b=document.createElement('button');b.innerHTML=ic+'<small>'+t+'</small>';b.onclick=f;if(hi)b.style.background='var(--grn2)';B.appendChild(b)};B.innerHTML='';
+ if(P.state=='paused'){btn('↶','Try again',opRetry,true);btn('▶','Play on',()=>{P.state='';opPlayNext()})}
+ else if(P.state=='done'){btn('↻','New game',opPlayNew,true);btn('↶','Take back',opBack);btn('📖','Learn',()=>opMode('learn'))}
+ else{btn('💡','Hint',opPlayHint);btn('↶','Take back',opBack);btn('↻','New game',opPlayNew)}
+ $('opyou').textContent='Play as '+col(OP.you=='w'?'b':'w');OP.B.draw()}
+BOTINFO.op=['📖','#8a5a2b',''];
+
+
+// ---- Insights: score six skills from the player's recent online games, then train on positions from them
+const IN={src:'li',u:'',G:[],busy:false,run:0,T:null,B:null,tok:0};
+const INV={n:3,b:3,r:5,q:9};
+function inKey(src,u){return 'hb_ins2_'+src+':'+u.toLowerCase()}
+function inLoad(src,u){try{return JSON.parse(localStorage.getItem(inKey(src,u))||'[]')}catch(e){return []}}
+function inSaveC(src,u,G){let g=G.slice(0,60);for(;;){try{localStorage.setItem(inKey(src,u),JSON.stringify(g));return}catch(e){if(g.length<5)return;g=g.slice(0,g.length-10)}}}
+function inCp(e){if(!e)return 0;if(e.mate!=null)return (e.mate||e.win)>0?1000:-1000;return Math.max(-999,Math.min(999,e.cp))} // ±1000 means a forced mate
+function inWp(cp,you){const w=wp({cp});return you=='w'?w:100-w} // win chance (0–100) for the player
+function inAcc(d){return Math.max(0,Math.min(100,103.1668*Math.exp(-0.04354*Math.max(0,d))-3.1669))}
+function inEst(acpl){return Math.round(Math.max(400,Math.min(2900,3100*Math.exp(-0.0105*acpl)))/10)*10}
+function inClk(pgn){const out=[],re=/\[%clk\s+(\d+):(\d+):(\d+(?:\.\d+)?)\]/g;let m;while((m=re.exec(pgn)))out.push(+m[1]*3600+ +m[2]*60+ +m[3]);return out}
+function inShow(){xPage('inp',true);$('inmain').style.display='block';$('intr').style.display='none';const s=LS('insuser','');
+ if(s&&!$('inuser').value){const [a,b]=s.split('|');$('insrc').value=a;$('inuser').value=b||''}
+ if(!IN.busy&&IN.G.length){inRender();return}
+ if(!IN.busy&&!IN.G.length&&$('inuser').value){const G=inLoad($('insrc').value,$('inuser').value);if(G.length){IN.src=$('insrc').value;IN.u=$('inuser').value;IN.G=G;inRender()}}}
+function inClose(){IN.tok++;if(IN.busy){IN.run++;IN.busy=false;xeStop()}xPage('inp',false);homeShow()}
+async function inGo(){if(IN.busy){IN.run++;IN.busy=false;xeStop();$('ingo').textContent='Analyse my games';$('inprog').innerHTML='Stopped.';return}
+ const src=$('insrc').value,u=$('inuser').value.trim(),N=+$('inn').value;if(!u){$('inuser').focus();return}
+ try{localStorage.setItem('hb_insuser',src+'|'+u)}catch(e){}
+ const run=++IN.run;IN.busy=true;$('ingo').textContent='Stop';IN.src=src;IN.u=u;$('inprog').innerHTML='Downloading your games…';
+ let list;try{list=await anFetch(src,u)}catch(e){IN.busy=false;$('ingo').textContent='Analyse my games';$('inprog').innerHTML='<span style="color:#e05a4f">'+esc(e.message)+'</span>';return}
+ if(run!=IN.run)return;const lu=u.toLowerCase();
+ list=list.filter(g=>g.res!='*'&&(String(g.w).toLowerCase()==lu||String(g.b).toLowerCase()==lu)).slice(0,N);
+ if(!list.length){IN.busy=false;$('ingo').textContent='Analyse my games';$('inprog').innerHTML='<span style="color:#e05a4f">No finished games found for "'+esc(u)+'".</span>';return}
+ const cache=inLoad(src,u),byId={};cache.forEach(g=>byId[g.id]=g);const G=[];IN.G=list.map(g=>byId[g.id]).filter(Boolean);if(IN.G.length)inRender();
+ for(let i=0;i<list.length;i++){const x=list[i];if(byId[x.id]){G.push(byId[x.id]);continue}
+  let r;try{r=anParse(x.pgn)}catch(e){continue}if(r.start!=STARTFEN||r.ucis.length<6)continue;
+  const you=String(x.w).toLowerCase()==lu?'w':'b',L=r.ucis,ev=[],best=[],g=xGame(STARTFEN,[]);
+  for(let n=0;n<=L.length;n++){const pc=Math.round(100*(i+n/(L.length+1))/list.length);
+   $('inprog').innerHTML='Stockfish is checking game '+(i+1)+' of '+list.length+' ('+esc(you=='w'?x.b:x.w)+')… '+pc+'%<a id="instop">Stop</a><div class="pb"><i style="width:'+pc+'%"></i></div>';$('instop').onclick=inGo;
+   const o=g.outcome();if(o){ev[n]=o.winner?(o.winner=='w'?1000:-1000):0;best[n]=null}
+   else{let sc=null;const b=await xeGo(xePos(STARTFEN,L.slice(0,n)),'go depth 10 movetime 120',l=>{const k=xeInfo(l);if(k.sc&&k.k==1)sc=k.sc});if(run!=IN.run)return;ev[n]=inCp(xEvW(sc||{cp:0},g.turn));best[n]=b&&b!='(none)'?b:null}
+   if(n<L.length){const m=xMv(g,L[n]);if(!m)break;g.push(m)}}
+  const tc=(r.hdr.TimeControl||'').split('+'),base=/^\d+$/.test(tc[0])?+tc[0]:0;
+  const rec={id:x.id,url:x.url,t:x.t,tc:x.tc,op:(x.op||r.hdr.Opening||'').split(':')[0].trim(),opf:x.op||'',res:x.res,you,opp:you=='w'?x.b:x.w,oppR:you=='w'?x.br:x.wr,myR:you=='w'?x.wr:x.br,to:x.to||null,
+   u:L,ev,best,clk:base?inClk(x.pgn).slice(0,L.length):[],base,inc:+(tc[1]||0)};
+  G.push(rec);byId[x.id]=rec;const all=G.concat(cache.filter(c=>!G.some(z=>z.id==c.id)));inSaveC(src,u,all);IN.G=G.slice();inRender()}
+ if(run!=IN.run)return;IN.busy=false;IN.G=G;inPlanTick('chk');{const P=plGet();if(P&&String(P.u).toLowerCase()==u.toLowerCase()){plSnap(P,inStats(G),G);plSet(P)}}$('ingo').textContent='Analyse my games';$('inprog').innerHTML='Done: '+G.length+' games checked. Your results stay on this device.';inRender()}
+// all the numbers, from the player's side
+function inStats(G){const S={games:G.length,w:0,d:0,l:0,acc:[],op:[],opEv:[],eg:[],ch:0,found:0,adv:0,conv:0,bad:0,saved:0,tm:{g:0,trouble:0,moves:0,to:0,fast:0},bl:0,mi:0,hang:0,mates:0,ttBl:0,thrown:0,ph:{op:0,mid:0,eg:0},col:{w:[],b:[]},est:[],T:{mis:[],tac:[],adv:[]},open:{w:{},b:{}},rows:[]};
+ G.forEach((x,gi)=>{const you=x.you,sc=x.res=='1-0'?(you=='w'?1:0):x.res=='0-1'?(you=='b'?1:0):.5;if(sc==1)S.w++;else if(sc==0)S.l++;else S.d++;
+  const g=xGame(STARTFEN,[]),acc=[],cpl=[],sg=you=='w'?1:-1;let mx=0,mn=100,bl=0;S.col[you].push(sc);
+  for(let n=0;n<x.u.length;n++){const mine=(n%2==0)==(you=='w'),a=inWp(x.ev[n],you),b=inWp(x.ev[n+1],you);let blu=false;
+   if(mine){cpl.push(Math.min(1000,Math.max(0,sg*(x.ev[n]-x.ev[n+1]))));if(sg*x.ev[n]==1000&&sg*x.ev[n+1]<1000)S.mates++;const d=a-b,ac=inAcc(d);acc.push(ac);S.acc.push(ac);if(n<24)S.op.push(ac);
+    let mat=0;for(const p of g.b)if(p&&INV[p.toLowerCase()])mat+=INV[p.toLowerCase()];if(mat<=26)S.eg.push(ac);
+    if(d>=30){bl++;S.bl++;blu=true;S.ph[n<24?'op':mat<=26?'eg':'mid']++;if(x.base&&x.clk[n]!=null&&x.clk[n]<Math.max(10,x.base*.1))S.ttBl++}else if(d>=20)S.mi++;
+    const m=xMv(g,x.u[n]),san=m?g.san(m):x.u[n],P={gi,n,fen:xFen(g),best:x.best[n],san,loss:d,you,opp:x.opp,mv:Math.floor(n/2)+1};
+    if(d>=15&&x.best[n]&&x.best[n]!=x.u[n])S.T.mis.push(P);
+    const prev=n?inWp(x.ev[n-1],you):a;if(n&&a-prev>=20&&a>=65){S.ch++;if(d<8)S.found++;else if(x.best[n])S.T.tac.push(P)} // the opponent just slipped: was the punishment found?
+    if(a>=80&&d>=12&&x.best[n])S.T.adv.push(P);
+    if(n==24||(n==23))S.opEv.push(x.ev[n]*(you=='w'?1:-1))}
+   mx=Math.max(mx,a);mn=Math.min(mn,a);const m=xMv(g,x.u[n]);if(!m)break;g.push(m);
+   if(blu&&x.best[n+1]){const r=x.best[n+1],t=(r.charCodeAt(2)-97)+8*(+r[3]-1),p=g.b[t];if(p&&(p==p.toUpperCase())==(you=='w'))S.hang++}} // the opponent's best answer just takes a piece: it was left hanging
+  if(mx>=85){S.adv++;if(sc==1)S.conv++;else S.thrown++}
+  const est=cpl.length>=8?inEst(cpl.reduce((a,b)=>a+b,0)/cpl.length):null;if(est)S.est.push(est);if(mn<=15){S.bad++;if(sc>0)S.saved++}
+  if(x.base&&x.clk.length>4){S.tm.g++;const my=x.clk.filter((c,i)=>(i%2==0)==(you=='w'));S.tm.moves+=my.length;S.tm.trouble+=my.filter(c=>c<Math.max(10,x.base*.1)).length;
+   if(x.to==you)S.tm.to++}
+  const ok=x.opf||x.op||'Unknown opening',k=x.op||'Unknown opening',O=S.open[you][k]=S.open[you][k]||{n:0,sc:0,ev:[]};O.n++;O.sc+=sc;if(x.ev.length>24)O.ev.push(x.ev[24]*(you=='w'?1:-1));
+  S.rows.push({gi,x,sc,est,acc:acc.length?Math.round(acc.reduce((a,b)=>a+b,0)/acc.length):0,bl,op:ok})});
+ const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null,cl=v=>Math.max(0,Math.min(100,Math.round(v)));
+ S.accAv=av(S.acc);S.estAv=S.est.length?Math.round(av(S.est)/10)*10:null;const oa=av(S.op),ea=av(S.eg),oe=av(S.opEv);
+ S.sk=[
+  {k:'op',ic:'📖',n:'Opening',s:oa==null?null:cl((oa-62)*100/34),r:oa==null?'Not enough moves yet.':'Accuracy in the first 12 moves: <b>'+Math.round(oa)+'%</b>'+(oe!=null?' · after move 12 you stand <b>'+(oe>=0?'+':'')+(oe/100).toFixed(1)+'</b> on average.':'.'),tip:'Learn your main lines in the Opening trainer.',go:()=>opShow()},
+  {k:'tac',ic:'⚔️',n:'Tactics',s:S.ch<3?null:cl(100*S.found/S.ch),r:S.ch<3?'Your opponents did not give you enough chances yet.':'When your opponent slipped, you punished it <b>'+S.found+' of '+S.ch+'</b> times.',tip:'Solve the shots you missed below, then do Puzzles.',go:()=>inTrain('tac')},
+  {k:'eg',ic:'♔',n:'Endgame',s:ea==null||S.eg.length<8?null:cl((ea-55)*100/40),r:ea==null||S.eg.length<8?'Not enough endgames in these games.':'Accuracy with little material left: <b>'+Math.round(ea)+'%</b> over '+S.eg.length+' moves.',tip:'Practise technique in the Endgame drills.',go:()=>egShow()},
+  {k:'adv',ic:'🏆',n:'Converting wins',s:S.adv<2?null:cl(100*S.conv/S.adv),r:S.adv<2?'You were rarely clearly winning in these games.':'You won <b>'+S.conv+' of '+S.adv+'</b> games where you were clearly winning.',tip:'Train the winning positions you let slip.',go:()=>inTrain('adv')},
+  {k:'res',ic:'🛡️',n:'Resourcefulness',s:S.bad<2?null:cl(100*S.saved/S.bad*1.5),r:S.bad<2?'You were rarely clearly losing in these games.':'You saved or won <b>'+S.saved+' of '+S.bad+'</b> games where you were clearly losing.',tip:'Keep making threats when worse: play on, set traps, ask questions.',go:null},
+  {k:'tm',ic:'⏱️',n:'Time management',s:!S.tm.g?null:cl(100-150*S.tm.trouble/Math.max(1,S.tm.moves)-120*S.tm.to/S.tm.g),r:!S.tm.g?'No clock data in these games.':'<b>'+Math.round(100*S.tm.trouble/Math.max(1,S.tm.moves))+'%</b> of your moves were played in time trouble (under 10% of your time) · lost on time in <b>'+S.tm.to+' of '+S.tm.g+'</b> games.',tip:'Spend less time on obvious moves early on.',go:null}];
+ const have=S.sk.filter(s=>s.s!=null).sort((a,b)=>a.s-b.s);if(have.length>=3){if(have[0].s<70)have[0].weak=true;if(have[have.length-1].s>=50)have[have.length-1].strong=true}
+ S.T.mis.sort((a,b)=>b.loss-a.loss);S.T.tac.sort((a,b)=>b.loss-a.loss);S.T.adv.sort((a,b)=>b.loss-a.loss);
+ return S}
+function inColor(s){return s==null?'#6a6865':s>=70?'#81b64c':s>=45?'#e8c44a':s>=25?'#ec8a3a':'#e05a4f'}
+function inRadar(sk){const W=260,c=W/2,R=95,pt=(i,v)=>{const a=-Math.PI/2+i*Math.PI/3;return [c+Math.cos(a)*R*v,c+Math.sin(a)*R*v]};let h='<svg viewBox="0 0 '+W+' '+W+'" style="width:100%;display:block">';
+ [.25,.5,.75,1].forEach(f=>h+='<polygon points="'+sk.map((s,i)=>pt(i,f).join(',')).join(' ')+'" fill="none" stroke="#4a4743" stroke-width="1"/>');
+ sk.forEach((s,i)=>{const [x,y]=pt(i,1),[lx,ly]=pt(i,1.2);h+='<line x1="'+c+'" y1="'+c+'" x2="'+x+'" y2="'+y+'" stroke="#4a4743"/><text x="'+lx+'" y="'+(ly+4)+'" fill="#bdbab4" font-size="11" font-weight="700" text-anchor="middle">'+s.ic+' '+(s.s==null?'–':s.s)+'</text>'});
+ h+='<polygon points="'+sk.map((s,i)=>pt(i,Math.max(.04,(s.s||0)/100)).join(',')).join(' ')+'" fill="#81b64c55" stroke="#81b64c" stroke-width="2"/></svg>';return h}
+function inRender(){const G=IN.G;if(!G.length){$('inres').innerHTML='';return}const S=inStats(G);IN.S=S;
+ const my=G.map(g=>+g.myR).filter(Boolean),rt=my.length?Math.round(my.reduce((a,b)=>a+b,0)/my.length):null;
+ let h='<div class="inhead"><div><div class="who">'+esc(IN.u)+'</div><div class="sub">'+(IN.src=='li'?'Lichess':'Chess.com')+' · last '+G.length+' games'+(rt?' · average rating '+rt:'')+'</div></div><div class="big">'+(S.estAv?'<div title="Estimated from how accurate your moves were"><b style="color:#9fcbff">≈'+S.estAv+'</b><span>Played like'+(rt?' ('+(S.estAv-rt>=0?'+':'')+(S.estAv-rt)+')':'')+'</span></div>':'')+'<div><b>'+(S.accAv==null?'–':Math.round(S.accAv)+'%')+'</b><span>Accuracy</span></div><div><b style="color:#81b64c">'+S.w+'</b><span>Wins</span></div><div><b>'+S.d+'</b><span>Draws</span></div><div><b style="color:#e05a4f">'+S.l+'</b><span>Losses</span></div><div><b>'+(S.bl/G.length).toFixed(1)+'</b><span>Blunders/game</span></div></div></div>';
+ h+=inPlanHtml(S,G);
+ h+='<div class="intop"><div class="inradar">'+inRadar(S.sk)+'</div><div class="inskills">'+S.sk.map(s=>'<div class="insk'+(s.weak?' weak':s.strong?' strong':'')+'"><div class="t"><span>'+s.ic+' '+s.n+(s.weak?'<span class="tag">Work on this</span>':s.strong?'<span class="tag">Strength</span>':'')+'</span><b style="color:'+inColor(s.s)+'">'+(s.s==null?'–':s.s)+'</b></div><div class="bar"><i style="width:'+(s.s||0)+'%;background:'+inColor(s.s)+'"></i></div><div class="r">'+s.r+(s.s!=null?'<br><span class="inmut">'+s.tip+'</span>':'')+'</div></div>').join('')+'</div></div>';
+ h+=inTipsHtml(S,G,rt)+inPzHtml(S,rt);
+ h+='<div class="egg">🎯 Train on your own games</div><div class="intrain">';
+ [['mis','🔁','Retry your mistakes','Positions where you went wrong'],['tac','⚔️','Shots you missed','Your opponent slipped: find the punishment'],['adv','🏆','Finish the job','You were winning here: keep the advantage']].forEach(([k,ic,n,t])=>{const c=S.T[k].length;
+  h+='<div class="egc'+(c?'':' off')+'" data-k="'+k+'"'+(c?'':' style="opacity:.5;cursor:default"')+'><div class="pzi" style="background:'+(k=='mis'?'#a8433b':k=='tac'?'#b5762a':'#5d8a35')+'">'+ic+'</div><div class="pzt"><div class="nm">'+n+'</div><div class="tg">'+t+'</div><div class="pzn">'+(c?c+' position'+(c==1?'':'s'):'None found 🎉')+'</div></div></div>'});
+ h+='</div>';
+ const ot=(you)=>{const O=Object.entries(S.open[you]).sort((a,b)=>b[1].n-a[1].n).slice(0,8);if(!O.length)return '<div class="inmut">No games with '+(you=='w'?'White':'Black')+'.</div>';
+  return '<table class="intab"><tr><th>Opening</th><th>Games</th><th>Score</th><th class="hm">After move 12</th></tr>'+O.map(([k,o])=>{const s=Math.round(100*o.sc/o.n),e=o.ev.length?o.ev.reduce((a,b)=>a+b,0)/o.ev.length/100:null;
+   return '<tr><td>'+esc(k)+'</td><td>'+o.n+'</td><td style="color:'+inColor(s)+';font-weight:800">'+s+'%</td><td class="hm">'+(e==null?'–':(e>=0?'+':'')+e.toFixed(1))+'</td></tr>'}).join('')+'</table>'};
+ h+='<div class="egg">📖 Your openings</div><div class="incols"><div><div class="inmut" style="margin-bottom:6px">♔ With White</div>'+ot('w')+'</div><div><div class="inmut" style="margin-bottom:6px">♚ With Black</div>'+ot('b')+'</div></div>';
+ h+='<div class="egg">♟ Games <span class="inmut" style="font-weight:500">· click one for a full review</span></div><table class="intab"><tr><th>Result</th><th>Opponent</th><th class="hm">Opening</th><th>Accuracy</th><th>Played like</th><th class="hm">Blunders</th><th class="hm">Date</th></tr>'+
+  S.rows.map(r=>'<tr class="ck" data-g="'+r.gi+'"><td class="'+(r.sc==1?'W':r.sc==0?'L':'D')+'">'+(r.sc==1?'Won':r.sc==0?'Lost':'Draw')+'</td><td>'+(r.x.you=='w'?'♚ ':'♔ ')+esc(r.x.opp)+(r.x.oppR?' <span class="inmut">('+r.x.oppR+')</span>':'')+'</td><td class="hm">'+esc(r.op.slice(0,38))+'</td><td>'+r.acc+'%</td><td>'+(r.est?'≈'+r.est:'–')+'</td><td class="hm">'+r.bl+'</td><td class="hm inmut">'+(r.x.t?new Date(r.x.t).toLocaleDateString():'')+'</td></tr>').join('')+'</table>';
+ $('inres').innerHTML=h;
+ $('inres').querySelectorAll('.intrain .egc').forEach(c=>c.onclick=()=>{if(S.T[c.dataset.k].length)inTrain(c.dataset.k)});
+ $('inres').querySelectorAll('.insk').forEach((c,i)=>{const s=S.sk[i];if(s.go&&s.s!=null){c.style.cursor='pointer';c.onclick=()=>{if(s.k=='op'||s.k=='eg'){IN.tok++;xPage('inp',false)}s.go()}}});
+ inPlanWire(S,G);
+ $('inres').querySelectorAll('.inpz .egc').forEach(c=>c.onclick=()=>inPuz(c.dataset.k,rt));
+ $('inres').querySelectorAll('tr.ck').forEach(t=>t.onclick=()=>inOpenGame(IN.G[+t.dataset.g]))}
+function inOpenGame(x,ply){IN.tok++;xPage('inp',false);xPage('anp',true);anBoard();anSet(STARTFEN,x.u,{White:x.you=='w'?IN.u:x.opp,Black:x.you=='b'?IN.u:x.opp,WhiteElo:String((x.you=='w'?x.myR:x.oppR)||''),BlackElo:String((x.you=='b'?x.myR:x.oppR)||''),Result:x.res,Opening:x.opf||'',Site:x.url||''});
+ AN.B.flip=x.you=='b';if(ply!=null)anGo(ply);else anReview()}
+// ---- trainer on the player's own positions
+const INT={mis:['🔁 Retry your mistakes','In your game you played {san} here. Find a better move.'],tac:['⚔️ Shots you missed','Your opponent just slipped, and you played {san}. Find the move that punishes it.'],adv:['🏆 Finish the job','You were winning here but played {san}. Find a move that keeps the advantage.']};
+function inTrain(k){const L=IN.S.T[k].slice(0,40);if(!L.length)return;IN.T={k,L,i:0,g:null,state:'',best:null,bev:null,pv:[],msg:'',ok:null,show:false,last:null};
+ $('inmain').style.display='none';$('intr').style.display='block';$('inp').scrollTop=0;
+ if(!IN.B)IN.B=xBoard($('inb'),{g:()=>IN.T.g,pov:()=>IN.T.L[IN.T.i].you,can:()=>IN.T.state=='you',move:inTry,deco:inDeco});inPos()}
+async function inPos(){const T=IN.T,P=T.L[T.i],tok=++IN.tok;T.g=new Chess();T.g.setFen(P.fen);T.state='load';T.msg='';T.ok=null;T.show=false;T.last=null;T.tries=0;inUI();
+ let sc=null,pv=[];const b=await xeGo('position fen '+P.fen,'go depth 14',l=>{const k=xeInfo(l);if(k.sc&&k.k==1){sc=k.sc;pv=k.pv}});if(tok!=IN.tok)return;
+ T.best=b&&b!='(none)'?b:P.best;T.bev=inCp(xEvW(sc||{cp:0},T.g.turn));T.pv=pv;T.state='you';inUI()}
+async function inTry(m){const T=IN.T,P=T.L[T.i];if(T.state!='you')return;const u=xKey(m),tok=IN.tok;T.state='check';snd(!!T.g.b[m.to]&&!m.castle);T.g.push(m);T.last=[m.from,m.castle?m.kTo:m.to];T.tries++;inUI();
+ let ev;if(u==T.best)ev=T.bev;else{const o=T.g.outcome();if(o)ev=o.winner?(o.winner=='w'?1000:-1000):0;else{let sc=null;await xeGo('position fen '+P.fen+' moves '+u,'go depth 13',l=>{const k=xeInfo(l);if(k.sc&&k.k==1)sc=k.sc});if(tok!=IN.tok)return;ev=inCp(xEvW(sc||{cp:0},T.g.turn))}}
+ const loss=inWp(T.bev,P.you)-inWp(ev,P.you),t=x=>((x>=0?'+':'')+(x/100).toFixed(1)).replace('+10.0','+M').replace('-10.0','−M'),side=P.you=='w'?1:-1;
+ if(u==T.best||loss<6){T.ok=true;inPlanTick('tr');T.state='done';T.msg=(u==T.best?'That is Stockfish’s move!':'Good move! It keeps nearly all of the advantage.')+' ('+t(ev*side)+' for you)'}
+ else{T.ok=false;T.msg='Not quite: after that you stand '+t(ev*side)+', but '+t(T.bev*side)+' is possible. Try again.';setTimeout(()=>{if(tok!=IN.tok||T.ok!==false)return;T.g.pop();T.last=null;T.state='you';inUI()},1400)}
+ inUI()}
+function inDeco(){const T=IN.T,D={last:T.last,arrows:[],hl:{}};if(T.show&&T.best)D.arrows.push([T.best,'#4aa3ffcc']);else if(T.hint&&T.best){D.hl[(T.best.charCodeAt(0)-97)+8*(+T.best[1]-1)]='pzhint'}return D}
+function inPvSan(){const T=IN.T,g=new Chess();g.setFen(T.L[T.i].fen);let s='',w=g.turn=='w',mv=g.full;for(const u of T.pv.slice(0,6)){const m=xMv(g,u);if(!m)break;s+=(w?mv+'. ':s?'':mv+'… ')+g.san(m)+' ';g.push(m);if(!w)mv++;w=!w}return s.trim()}
+function inUI(){const T=IN.T,P=T.L[T.i],col=P.you=='w'?'White':'Black';$('inname').textContent=INT[T.k][0];
+ const sw='<span class="sw" style="background:'+(P.you=='w'?'#f4f2ec':'#2b2a28')+'"></span>',X=$('inturn');X.className='xturn';
+ if(T.ok===true){X.className='xturn ok';X.innerHTML='<span>✓ '+esc(T.msg)+'</span>'}
+ else if(T.ok===false&&T.state!='check'){X.className='xturn bad';X.innerHTML='<span>✗ '+esc(T.msg)+'</span>'}
+ else if(T.state=='load')X.innerHTML=sw+'<span>Setting up…<small>Position '+(T.i+1)+' of '+T.L.length+'</small></span>';
+ else if(T.state=='check')X.innerHTML=sw+'<span>Checking your move…</span>';
+ else X.innerHTML=sw+'<span>Your move ('+col+')<small>Position '+(T.i+1)+' of '+T.L.length+'</small></span>';
+ $('intip').innerHTML=esc(INT[T.k][1]).replace('{san}','<b>'+P.mv+(P.you=='w'?'. ':'… ')+esc(P.san)+'</b>')+'<div class="inmut" style="margin-top:6px">From your game vs '+esc(P.opp)+'.</div>'+(T.show&&T.pv.length?'<div style="margin-top:8px">Best line: <b>'+esc(inPvSan())+'</b></div>':'');
+ const B=$('inbtns'),btn=(ic,t,f,hi)=>{const b=document.createElement('button');b.innerHTML=ic+'<small>'+t+'</small>';b.onclick=f;if(hi)b.style.background='var(--grn2)';B.appendChild(b)};B.innerHTML='';
+ const next=()=>{T.i=(T.i+1)%T.L.length;T.hint=false;inPos()};
+ if(T.state=='done')btn('▶','Next',next,true);else{btn('💡','Hint',()=>{T.hint=true;IN.B.draw()});btn('👁','Answer',()=>{if(T.state=='load')return;T.show=true;T.state='done';inUI()})}
+ btn('🔍','In game',()=>inOpenGame(IN.G[P.gi],P.n));if(T.state!='done')btn('⏭','Skip',next);
+ IN.B.draw()}
+$('inback').onclick=()=>inClose();$('inlogo').addEventListener('click',()=>{IN.tok++;$('inp').style.display='none'});$('ingo').onclick=inGo;
+$('inuser').addEventListener('keydown',e=>{if(e.key=='Enter')inGo()});$('inall').onclick=()=>{IN.tok++;xeStop();$('intr').style.display='none';$('inmain').style.display='block'};
+function inTipsHtml(S,G,rt){const T=[],n=G.length,bpg=S.bl/n,pct=v=>Math.round(100*v)+'%',av=a=>a.reduce((x,y)=>x+y,0)/a.length;
+ if(bpg>=.7)T.push([bpg*10,'🚨','Cut down the blunders','You make <b>'+bpg.toFixed(1)+'</b> blunders a game. Before every move, ask what your opponent is threatening, and check every check, capture and threat for both sides.']);
+ if(S.hang>=2)T.push([S.hang*4,'🎯','Watch for loose pieces',S.hang+' of your blunders let your opponent win material straight away with a capture. Before you let go of a piece, check what can be taken and what is left undefended.']);
+ if(S.mates)T.push([S.mates*6,'♚','Look for mate first','You had a forced checkmate <b>'+S.mates+'</b> time'+(S.mates==1?'':'s')+' and missed it. When the enemy king is exposed, look at every check before anything else.']);
+ const ph=Object.entries(S.ph).sort((a,b)=>b[1]-a[1])[0],tot=S.ph.op+S.ph.mid+S.ph.eg;
+ if(ph[1]>=2&&ph[1]/tot>=.5)T.push([ph[1]*3,ph[0]=='op'?'📖':ph[0]=='eg'?'♔':'⚔️','Most blunders: '+(ph[0]=='op'?'the opening':ph[0]=='eg'?'the endgame':'the middlegame'),
+  ph[1]+' of your '+tot+' blunders came '+(ph[0]=='op'?'in the first 12 moves. Develop your pieces and castle before attacking, and learn your lines in the Opening trainer.':ph[0]=='eg'?'in the endgame. Slow down when few pieces are left, and learn the key techniques in the Endgame drills.':'in the middlegame, where most tactics happen. A few puzzles every day train exactly this.')]);
+ if(S.ttBl>=2)T.push([S.ttBl*4,'⏱️','Time trouble costs you',S.ttBl+' of your blunders came with less than 10% of your time left. Play obvious moves faster early on so you have time when it matters.']);
+ if(S.thrown>=2)T.push([S.thrown*5,'🏆','Finish winning games','You let <b>'+S.thrown+'</b> winning games slip away. When you are clearly ahead, trade pieces, stop counterplay and don\'t rush: there is no need for brilliance.']);
+ if(S.col.w.length>=3&&S.col.b.length>=3){const w=av(S.col.w),b=av(S.col.b);if(Math.abs(w-b)>=.25)T.push([Math.abs(w-b)*20,w>b?'♚':'♔','Your '+(w>b?'Black':'White')+' games need work','You score <b>'+pct(w)+'</b> with White but <b>'+pct(b)+'</b> with Black. Build a solid repertoire for '+(w>b?'Black':'White')+' in the Opening trainer.'])}
+ for(const c of ['w','b'])for(const [k,o] of Object.entries(S.open[c]))if(o.n>=2&&o.sc/o.n<=.3)T.push([o.n*2,'📕','Trouble in the '+esc(k),'You scored only <b>'+pct(o.sc/o.n)+'</b> in '+o.n+' games with '+(c=='w'?'White':'Black')+'. Learn its main ideas, or switch to something you know better.']);
+ if(S.estAv&&rt&&S.estAv-rt>=150)T.push([1,'📈','You play above your rating','Your moves were as accurate as a ≈'+S.estAv+' player\'s. Keep it up: your rating should follow.']);
+ if(S.estAv&&rt&&rt-S.estAv>=200)T.push([2,'📉','Slow down a little','Your moves were less accurate than your rating suggests (≈'+S.estAv+'). Taking a few more seconds on critical moves usually helps.']);
+ if(!T.length)T.push([0,'✅','No big leaks found','Nothing stands out in these games. Keep playing longer time controls and review your losses.']);
+ T.sort((a,b)=>b[0]-a[0]);
+ return '<div class="egg">💡 Tips for you</div><div class="intips">'+T.slice(0,5).map(([p,ic,t,x])=>'<div class="intip"><span class="ic">'+ic+'</span><div><b>'+t+'</b><div>'+x+'</div></div></div>').join('')+'</div>'}
+// puzzle sets aimed at the weak spots, built from the puzzle themes
+const INPZ={op:['📖','Opening tactics','Traps and early punches',['opening','attackingF2F7']],
+ tac:['⚔️','Tactics','Forks, pins, skewers and more',['fork','pin','skewer','discoveredAttack','deflection','attraction','doubleCheck','xRayAttack','intermezzo','capturingDefender']],
+ eg:['♔','Endgames','Rook, pawn and queen endings',['rookEndgame','pawnEndgame','queenEndgame','knightEndgame','bishopEndgame','queenRookEndgame','zugzwang']],
+ adv:['🏆','Finish them off','Turn a big advantage into a win',['crushing','kingsideAttack','exposedKing']],
+ res:['🛡️','Defence','Find the move that saves you',['defensiveMove','quietMove']],
+ tm:['⏱️','Quick sight','Short puzzles to think faster',['oneMove','mateIn1']],
+ hang:['🎯','Loose pieces','Spot pieces that can be taken',['hangingPiece','trappedPiece']],
+ mate:['♚','Checkmate patterns','Mates like the ones you missed',['mateIn2','mateIn3','backRankMate','smotheredMate']]};
+function inPzKeys(S){const k=S.sk.filter(s=>s.s!=null&&s.s<75).sort((a,b)=>a.s-b.s).map(s=>s.k);if(S.hang>=2)k.unshift('hang');if(S.mates)k.unshift('mate');
+ if(!k.length)S.sk.filter(s=>s.s!=null).sort((a,b)=>a.s-b.s).slice(0,2).forEach(s=>k.push(s.k));return [...new Set(k)].slice(0,4)}
+function inPzRange(rt){const s=pzSt();const r=s.n>=10?s.r:(rt||1500);return [Math.max(400,r-250),r+250]}
+function inPzList(key,rt){if(!PZ.data)return [];const tags=INPZ[key][3];let [lo,hi]=inPzRange(rt),out=[];
+ for(let w=0;w<4&&out.length<20;w++){out=[];const seen=new Set;for(const [k] of PZC)for(const p of PZ.data[k]||[])if(p[3]>=lo&&p[3]<=hi&&!seen.has(p[0])&&p[4].split(' ').some(t=>tags.includes(t))){seen.add(p[0]);out.push([p,k])}lo-=250;hi+=250}
+ return out}
+function inPzHtml(S,rt){if(!PZ.data){if(!IN.pzl){IN.pzl=1;pzLoad().then(()=>{if($('inp').style.display=='block'&&IN.G.length)inRender()}).catch(()=>{})}return ''}
+ const K=inPzKeys(S),[lo,hi]=inPzRange(rt);
+ return '<div class="egg">🧩 Puzzles for your weak spots <span class="inmut" style="font-weight:500">· around '+Math.round((lo+hi)/2)+' rating</span></div><div class="intrain inpz">'+K.map(k=>{const d=INPZ[k],n=inPzList(k,rt).length;
+  return '<div class="egc" data-k="'+k+'"><div class="pzi" style="background:#4a6fa5">'+d[0]+'</div><div class="pzt"><div class="nm">'+d[1]+'</div><div class="tg">'+d[2]+'</div><div class="pzn">'+n+' puzzles</div></div></div>'}).join('')+'</div>'}
+async function inPuz(key,rt){try{await pzLoad()}catch(e){alert('Could not load the puzzles. Check your connection.');return}const L=inPzList(key,rt);if(!L.length)return;
+ PZ.custom={name:INPZ[key][0]+' '+INPZ[key][1]+' · for you',list:L};IN.tok++;xPage('inp',false);$('home').style.display='none';$('puz').style.display='block';$('puz').scrollTop=0;pzStart()}
+
+// ---- Progression plan: a goal, a daily time budget, and day-by-day tasks built from the weak spots; tasks tick themselves off
+function plGet(){try{return JSON.parse(localStorage.getItem('hb_plan')||'null')}catch(e){return null}}
+function plSet(p){try{if(p)localStorage.setItem('hb_plan',JSON.stringify(p));else localStorage.removeItem('hb_plan')}catch(e){}}
+function plDay(t){const d=t?new Date(t):new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function plIdx(P,key){return Math.round((new Date(key+'T12:00')-new Date(P.start+'T12:00'))/864e5)}
+function plKeyAt(P,i){const d=new Date(P.start+'T12:00');d.setDate(d.getDate()+i);return plDay(d)}
+function inPlanTick(k,n){const P=plGet();if(!P)return;const key=plDay(),i=plIdx(P,key);if(i<0||i>=P.weeks*7)return;const D=P.days[key]=P.days[key]||{};D[k]=(D[k]||0)+(n||1);plSet(P)}
+const PLF={op:['📖','Openings'],tac:['⚔️','Tactics'],eg:['♔','Endgames'],adv:['🏆','Converting wins'],res:['🛡️','Defence'],tm:['⏱️','Time management'],hang:['🎯','Loose pieces'],mate:['♚','Checkmates']};
+function plGoTr(pref){const S=IN.S;if(!S)return;const k=[pref,'mis','tac','adv'].find(x=>S.T[x]&&S.T[x].length);if(k)inTrain(k)}
+function plLeave(f){IN.tok++;xPage('inp',false);f()}
+function plTasks(P,i){const m=P.mins,f=P.focus[Math.floor(i/7)%P.focus.length],T=[],pzk=INPZ[f]?f:'tac',npz=m>=60?20:m>=30?12:6;
+ T.push({id:'pz',k:'pz',n:npz,ic:'🧩',t:'Solve '+npz+' puzzles',s:'Suggested set: '+INPZ[pzk][1],go:()=>inPuz(pzk,P.r0)});
+ if(f=='op')T.push({id:'op',k:'op',n:m>=60?3:2,ic:'📖',t:'Practise '+(m>=60?3:2)+' opening lines',s:'Play them from memory in the Opening trainer',go:()=>plLeave(opShow)});
+ else if(f=='eg')T.push({id:'eg',k:'eg',n:m>=60?2:1,ic:'♔',t:m>=60?'Finish 2 endgame drills':'Finish an endgame drill',s:'Win it, or hold the draw',go:()=>plLeave(egShow)});
+ else{const n=m>=30?5:3,pref=f=='adv'?'adv':(f=='tac'||f=='mate'||f=='hang')?'tac':'mis';T.push({id:'tr',k:'tr',n,ic:'🔁',t:'Fix '+n+' positions from your games',s:pref=='adv'?'Finish the job: keep your winning positions':pref=='tac'?'Shots you missed':'Retry your mistakes',go:()=>plGoTr(pref)})}
+ if(m>=30&&f!='op'&&i%3==0)T.push({id:'op',k:'op',n:1,ic:'📖',t:'Practise an opening line',s:'Keep your repertoire fresh',go:()=>plLeave(opShow)});
+ if(m>=30&&f!='eg'&&i%3==1)T.push({id:'eg',k:'eg',n:1,ic:'♔',t:'Finish an endgame drill',s:'Technique wins points',go:()=>plLeave(egShow)});
+ if(i%2==1||m>=60)T.push({id:'game',k:'game',n:1,ic:'♟',t:'Play a game against a bot',s:f=='tm'?'Use a clock and keep an eye on your time':'Then press 🔍 Analyse to review it',go:()=>plLeave(()=>homeGo('human'))});
+ if(i%7==6)T.push({id:'chk',k:'chk',n:1,ic:'📊',t:'Weekly check-in',s:'Re-analyse your games to measure progress',go:()=>{$('inp').scrollTop=0;inGo()}});
+ return T}
+function plProg(P,i){const D=P.days[plKeyAt(P,i)]||{},T=plTasks(P,i);return T.map(t=>({t,v:D.man&&D.man[t.id]?t.n:Math.min(t.n,D[t.k]||0)}))}
+function plDone(P,i){const R=plProg(P,i);return R.filter(r=>r.v>=r.t.n).length/R.length}
+function plStreak(P){const today=plIdx(P,plDay());let s=0,i=Math.min(today,P.weeks*7-1);if(i>=0&&plDone(P,i)<1)i--;for(;i>=0&&plDone(P,i)>=1;i--)s++;return s}
+function plSnap(P,S,G){const r=G.length?+G[0].myR||null:null,sk={};S.sk.forEach(s=>{if(s.s!=null)sk[s.k]=s.s});const d=plDay();P.snap=P.snap.filter(x=>x.d!=d);P.snap.push({d,r,e:S.estAv,sk});}
+function plCreate(S,G){const g=+$('plgoal').value,cur=G.length&&+G[0].myR||1500;if(!(g>cur)){alert('Pick a goal above your current rating ('+cur+').');return}
+ let F=inPzKeys(S).filter(k=>PLF[k]);if(F.length<2)['tac','eg','op'].forEach(k=>{if(F.length<3&&!F.includes(k))F.push(k)});
+ const P={u:IN.u,src:IN.src,start:plDay(),goal:g,r0:cur,mins:+$('plmins').value,weeks:+$('plweeks').value,focus:F.slice(0,4),days:{},snap:[]};plSnap(P,S,G);plSet(P);inRender();setTimeout(()=>{const e=$('plan');if(e)e.scrollIntoView({behavior:'smooth'})},50)}
+function plChart(P){const Sn=P.snap.filter(x=>x.r||x.e);if(Sn.length<2)return '<div class="inmut">Do the weekly check-in (re-analyse your games) and your progress shows up here as a chart.</div>';
+ const vals=Sn.flatMap(x=>[x.r,x.e]).concat(P.goal,P.r0).filter(Boolean),lo=Math.min(...vals)-50,hi=Math.max(...vals)+50,W=320,H=110,t0=new Date(P.start+'T12:00')-0,t1=Math.max(new Date(Sn[Sn.length-1].d+'T12:00')-0,t0+864e5),
+  X=d=>(8+(new Date(d+'T12:00')-t0)/(t1-t0)*(W-16)).toFixed(1),Y=v=>(H-8-(v-lo)/(hi-lo)*(H-16)).toFixed(1),line=(k,c)=>{const p=Sn.filter(x=>x[k]);return p.length?'<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+p.map(x=>X(x.d)+','+Y(x[k])).join(' ')+'"/>'+p.map(x=>'<circle cx="'+X(x.d)+'" cy="'+Y(x[k])+'" r="3" fill="'+c+'"/>').join(''):''};
+ return '<svg viewBox="0 0 '+W+' '+H+'" class="plch"><line x1="0" x2="'+W+'" y1="'+Y(P.goal)+'" y2="'+Y(P.goal)+'" stroke="#81b64c" stroke-dasharray="4 4"/><text x="'+(W-4)+'" y="'+(+Y(P.goal)-4)+'" fill="#81b64c" font-size="10" text-anchor="end">goal '+P.goal+'</text>'+line('r','#e8e6e1')+line('e','#9fcbff')+'</svg><div class="inmut"><span style="color:#e8e6e1">●</span> Your rating &nbsp; <span style="color:#9fcbff">●</span> Played like</div>'}
+function inPlanHtml(S,G){const P=plGet(),cur=G.length&&+G[0].myR||null;
+ if(!P||String(P.u).toLowerCase()!=String(IN.u).toLowerCase()){const g=Math.ceil(((cur||1500)+100)/50)*50,F=inPzKeys(S).filter(k=>PLF[k]);
+  return '<div class="plbox" id="plan"><div class="plh">📅 Create your progression plan</div><div class="inmut" style="margin:4px 0 10px">A day-by-day plan built from your weak spots: puzzles, positions from your own games, openings, endgames and games. Tasks tick themselves off as you do them.'+(P?' <b style="color:#ec8a3a">This replaces your plan for '+esc(P.u)+'.</b>':'')+'</div>'+
+   '<div class="plform"><label>Goal rating<input id="plgoal" type="number" step="50" value="'+g+'"></label><label>Time per day<select id="plmins"><option value="15">15 minutes</option><option value="30" selected>30 minutes</option><option value="60">1 hour</option></select></label><label>Length<select id="plweeks"><option value="2">2 weeks</option><option value="4" selected>4 weeks</option><option value="8">8 weeks</option></select></label><button id="plmk">Create my plan</button></div>'+
+   (F.length?'<div class="inmut" style="margin-top:8px">Focus, one per week: '+F.slice(0,4).map(k=>'<span class="plchip">'+PLF[k].join(' ')+'</span>').join(' ')+'</div>':'')+'</div>'}
+ const N=P.weeks*7,today=plIdx(P,plDay()),ti=Math.max(0,Math.min(N-1,today)),over=today>=N,wk=Math.floor(ti/7),f=P.focus[wk%P.focus.length],R=plProg(P,ti),dn=R.filter(r=>r.v>=r.t.n).length,
+  last=P.snap[P.snap.length-1]||{},now=cur||last.r||P.r0,pg=Math.max(0,Math.min(100,100*(now-P.r0)/(P.goal-P.r0))),end=plKeyAt(P,N-1);
+ let h='<div class="plbox" id="plan"><div class="plh"><span>📅 Your plan: '+P.goal+' by '+new Date(end+'T12:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})+'</span><a id="pledit">Change plan</a></div>'+
+  '<div class="plstats"><div><b>'+(over?N:ti+1)+' / '+N+'</b><span>Day</span></div><div><b>🔥 '+plStreak(P)+'</b><span>Day streak</span></div><div><b>'+P.r0+' → '+now+'</b><span>Rating ('+(now-P.r0>=0?'+':'')+(now-P.r0)+')</span></div><div><b>'+Math.round(pg)+'%</b><span>Of the way to '+P.goal+'</span></div></div>'+
+  '<div class="plbar"><i style="width:'+pg+'%"></i></div>';
+ if(over)h+='<div class="xturn ok" style="margin:10px 0"><span>🎉 Plan finished!<small>Do a check-in to see where you stand, then make a new plan.</small></span></div>';
+ else{h+='<div class="plwk">Week '+(wk+1)+' focus: <span class="plchip">'+PLF[f].join(' ')+'</span> · today '+dn+' of '+R.length+' done</div><div class="pltasks">'+R.map(({t,v},j)=>{const ok=v>=t.n;
+   return '<div class="pltask'+(ok?' ok':'')+'"><span class="ck" data-j="'+j+'" title="Mark as done">'+(ok?'✓':'')+'</span><span class="ic">'+t.ic+'</span><div class="tx"><b>'+t.t+'</b><span>'+t.s+'</span></div>'+(t.n>1?'<span class="pn">'+v+'/'+t.n+'</span>':'')+(ok?'':'<button data-j="'+j+'">Go</button>')+'</div>'}).join('')+'</div>'}
+ h+='<div class="plcal">'+Array.from({length:P.weeks},(_,w)=>'<div class="plrow"><span class="wl">W'+(w+1)+' '+PLF[P.focus[w%P.focus.length]][0]+'</span>'+Array.from({length:7},(_,d)=>{const i=w*7+d,fr=i>today?'':plDone(P,i);
+   return '<i class="'+(i==today?'td ':'')+(i>today?'fu':fr>=1?'d2':fr>0?'d1':i==today?'fu':'d0')+'" title="'+plKeyAt(P,i)+'"></i>'}).join('')+'</div>').join('')+'</div>';
+ const a=P.snap[0],b=last;let sk='';if(a&&b&&P.snap.length>1)sk='<div class="plsk">'+Object.keys(b.sk).filter(k=>a.sk[k]!=null).map(k=>{const d=b.sk[k]-a.sk[k],s=S.sk.find(x=>x.k==k);return '<span class="plchip">'+(s?s.ic+' '+s.n:k)+' '+a.sk[k]+' → '+b.sk[k]+' <b style="color:'+(d>0?'#81b64c':d<0?'#e05a4f':'#bbb')+'">'+(d>0?'+':'')+d+'</b></span>'}).join(' ')+'</div>';
+ return h+'<div class="plprog"><div class="inmut" style="margin-bottom:4px">Progress since you started</div>'+plChart(P)+sk+'</div></div>'}
+function inPlanWire(S,G){const P=plGet();if($('plmk'))$('plmk').onclick=()=>plCreate(S,G);if(!P||!$('pledit'))return;
+ $('pledit').onclick=()=>{if(confirm('Start a new plan? Your current plan and its progress will be replaced.')){plSet(null);inRender();setTimeout(()=>{const e=$('plan');if(e)e.scrollIntoView()},50)}};
+ const i=Math.max(0,Math.min(P.weeks*7-1,plIdx(P,plDay()))),T=plTasks(P,i);
+ document.querySelectorAll('.pltask button').forEach(b=>b.onclick=()=>T[+b.dataset.j].go());
+ document.querySelectorAll('.pltask .ck').forEach(c=>c.onclick=()=>{const Q=plGet(),key=plDay(),D=Q.days[key]=Q.days[key]||{};D.man=D.man||{};const id=T[+c.dataset.j].id;D.man[id]=!D.man[id];plSet(Q);inRender()})}
+BOTINFO.ins=['📊','#6b4fa0',''];
+
 function homeUI(){const fen=[];for(const row of HOMEPOS.split('/'))for(const ch of row)if(/\d/.test(ch))for(let i=0;i<+ch;i++)fen.push('');else fen.push(ch);
  const hb=$('hboard');hb.className='set-'+opts.set;hb.style.background=boardBg(opts.theme);hb.innerHTML=sqs(64,8,fen);
  const pros=BOTS.filter(([v])=>PB.test(v)),card=(v,name,tag,go)=>{const d=document.createElement('div');d.className='hcard';
@@ -3821,6 +4847,10 @@ function homeUI(){const fen=[];for(const row of HOMEPOS.split('/'))for(const ch 
  $('hpros').innerHTML='';pros.forEach(([v,t])=>$('hpros').appendChild(card(v,ttl(v)+esc(t)+BOTTAG,v=='magnus'?'World Champion · Prime 2014 or now':v=='hikaru'?'Speed chess legend · 79,000 games':(p=>p?'~'+p.rating+' · '+p.games.toLocaleString('en')+' games':'')(PLAYERS.find(p=>'p_'+p.id==v)),()=>homeGo('human',v))));
  $('hmore').innerHTML='';
  [['puz','Puzzles','Mates, forks, pins and more',()=>puzShow()],
+  ['eg','Endgame drills','From the queen mate to Lucena, vs Stockfish',()=>egShow()],
+  ['an','Analysis board','Import a game, review it with Stockfish',()=>anOpen()],
+  ['op','Opening trainer','Main lines with the ideas, then practise',()=>opShow()],
+  ['ins','Insights',(()=>{const P=typeof plGet=='function'&&plGet();if(!P)return 'Your strengths and weaknesses from your games';const i=plIdx(P,plDay());if(i<0||i>=P.weeks*7)return 'Your plan is finished: make a new one';const R=plProg(P,i);return '📅 Today\'s plan: '+R.filter(r=>r.v>=r.t.n).length+' of '+R.length+' tasks done'})(),()=>inShow()],
   ['humanbot','HumanBot','Plays like a real person at any rating',()=>homeGo('human','humanbot')],
   ['opp','Play online','Real opponents, ratings and a leaderboard',()=>homeGo('online')],
   ['gm','Masters','Famous games, explained move by move',()=>homeGo('lib')],
@@ -3829,7 +4859,7 @@ function homeUI(){const fen=[];for(const row of HOMEPOS.split('/'))for(const ch 
   ['setup','Set up a position','Any position, vs a bot or a friend',()=>{homeGo('human');posEdit()}]].forEach(([v,n,t,f])=>$('hmore').appendChild(card(v,n,t,f)));
  const R=REC(),s=Object.values(R).reduce((a,c)=>({w:a.w+c.w,d:a.d+c.d,l:a.l+c.l}),{w:0,d:0,l:0}),n=s.w+s.d+s.l;
  $('hstats').innerHTML=n?'Your games vs bots on this device: <b style="color:#81b64c">'+s.w+'</b> wins · <b>'+s.d+'</b> draws · <b style="color:#e05a4f">'+s.l+'</b> losses':''}
-function homeGo(vs,bot){if(vs=='puz'){puzShow();return}$('home').style.display='none';if(!gameOn)showView('setup');
+function homeGo(vs,bot){if(vs=='puz'){puzShow();return}if(vs=='eg'){egShow();return}if(vs=='an'){anOpen();return}if(vs=='op'){opShow();return}if(vs=='ins'){inShow();return}$('home').style.display='none';if(!gameOn)showView('setup');
  if(bot){const c=document.querySelector('#bots .card[data-v="'+bot+'"]');if(c)c.click()}
  opts.vs=vs;localStorage.setItem('hb_vs',vs);vsUI();window.scrollTo(0,0)}
 function homeShow(){homeUI();$('home').style.display='block';$('home').scrollTop=0}
