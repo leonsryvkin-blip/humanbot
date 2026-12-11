@@ -315,6 +315,7 @@
  .pzh{font-size:34px;margin:6px 0 4px}.pzsub{color:var(--mut);font-size:15px;margin-bottom:18px;line-height:1.45}
  #pzstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
  #pzcats{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.pzgrp{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;margin:10px 2px -2px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--mut)}.pzgrp:first-child{margin-top:0}.pzgrp a{text-transform:none;letter-spacing:0;font-weight:600;cursor:pointer}.pzgrp a:hover{color:#fff}
  .pzc{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:10px;padding:14px;cursor:pointer;transition:transform .12s,background .12s}
  .pzc:hover{background:var(--card2);transform:translateY(-2px)}
  .pzc{border:2px solid transparent;position:relative}.pzc.on{border-color:var(--grn);background:#3b4630}.pzc.on:hover{background:#45523a}
@@ -523,7 +524,7 @@
   <div class="pzrng"><span>From</span><input type="range" id="pzlo" min="400" max="3000" step="50"><b id="pzlov"></b><span>To</span><input type="range" id="pzhi" min="400" max="3000" step="50"><b id="pzhiv"></b></div>
   <div id="pzord"><span data-o="rand">🔀 Shuffled</span><span data-o="ladder">🪜 Ladder: easy → hard</span></div>
   <button class="play" id="pzgo"></button>
-  <div class="hfoot">Puzzles come from the Lichess puzzle database (database.lichess.org, public domain, CC0), picked across every rating from beginner to master. In mate puzzles any move that checkmates counts.</div>
+  <div class="hfoot">Puzzles come from the Lichess puzzle database (database.lichess.org, public domain, CC0): over 300,000 well-tested puzzles across every rating from beginner to master, downloaded only as you need them. In mate puzzles any move that checkmates counts.</div>
  </div>
  <div id="pzplay">
   <div class="pzwrap">
@@ -3929,19 +3930,58 @@ function modesUI(){const ms=$('mvar');if(!ms.children.length){
 const HOMEPOS='r1bq1rk1/pp2bppp/2n1pn2/3p4/2PP4/2N1PN2/PP1B1PPP/R2QKB1R'; // a calm Queen's Gambit middlegame
 // ---- Puzzles: themed puzzles from the Lichess puzzle database (CC0), solved on a board of their own
 BOTINFO.puz=['🧩','#b5762a',''];
-const PZC=[['backrank','Back-rank mate','♜','mt','The king is trapped behind its own pawns'],
- ['m1','Mate in 1','#1','mt','One move to checkmate'],
- ['m2','Mate in 2','#2','mt','Two moves to checkmate'],
- ['m3','Mate in 3','#3','mt','Three moves to checkmate'],
- ['m4','Mate in 3+','#4+','mt','Longer mates: four moves or more'],
- ['fork','Forks','♞','tc','One piece attacks two at once'],
- ['pin','Pins','📌','tc','Pin a piece to something worth more'],
- ['under','Underpromotion','♘','tc','Promote to a knight, rook or bishop'],
- ['game','Game tactics','♔','gm','Mixed tactics from titled players\' games']];
+const PZC=[
+ ['m1','Mate in 1','#1','mt','One move to checkmate','Checkmates','mateIn1'],
+ ['m2','Mate in 2','#2','mt','Two moves to checkmate','Checkmates','mateIn2'],
+ ['m3','Mate in 3','#3','mt','Three moves to checkmate','Checkmates','mateIn3'],
+ ['m4','Mate in 4','#4','mt','Four moves to checkmate','Checkmates','mateIn4'],
+ ['m5','Mate in 5+','#5','mt','Long forced mates','Checkmates','mateIn5'],
+ ['backrank','Back-rank mate','♜','mt','The king is trapped behind its own pawns','Checkmates','backRankMate'],
+ ['smother','Smothered mate','♞','mt','A knight mates a king boxed in by its own pieces','Checkmates','smotheredMate'],
+ ['mpat','Famous mates','♚','mt','Anastasia, Arabian, Boden, hook and more','Checkmates','anastasiaMate arabianMate bodenMate doubleBishopMate dovetailMate hookMate killBoxMate vukovicMate'],
+ ['fork','Forks','♞','tc','One piece attacks two at once','Tactics','fork'],
+ ['pin','Pins','📌','tc','Pin a piece to something worth more','Tactics','pin'],
+ ['skewer','Skewers','🗡️','tc','Hit a big piece, win the one behind it','Tactics','skewer'],
+ ['disc','Discovered attacks','💥','tc','Move one piece to unleash another','Tactics','discoveredAttack'],
+ ['dbl','Double check','‼️','tc','Check with two pieces at once','Tactics','doubleCheck'],
+ ['sac','Sacrifices','🔥','tc','Give material to get more back','Tactics','sacrifice'],
+ ['defl','Deflection','↪️','tc','Lure a defender away from its job','Tactics','deflection'],
+ ['attr','Attraction','🧲','tc','Drag a piece onto a fatal square','Tactics','attraction'],
+ ['capdef','Remove the defender','🎯','tc','Take the piece that holds it all together','Tactics','capturingDefender'],
+ ['inter','In-between moves','⏸️','tc','A surprise move before the expected one','Tactics','intermezzo'],
+ ['xray','X-ray attacks','🔭','tc','Attack through another piece','Tactics','xRayAttack'],
+ ['clear','Clearance','🧹','tc','Clear a square or line for another piece','Tactics','clearance'],
+ ['interf','Interference','🚧','tc','Cut the line between two enemy pieces','Tactics','interference'],
+ ['trap','Trapped pieces','🪤','tc','A piece with nowhere to go','Tactics','trappedPiece'],
+ ['hang','Free pieces','🎁','tc','Spot what is left unprotected','Tactics','hangingPiece'],
+ ['attack','King attack','⚔️','tc','Go after an exposed king','Tactics','kingsideAttack exposedKing'],
+ ['promo','Promotion','♛','tc','Push a pawn through to queen','Tactics','promotion advancedPawn'],
+ ['under','Underpromotion','♘','tc','Promote to a knight, rook or bishop','Tactics','underPromotion'],
+ ['def','Defence','🛡️','wn','Find the move that saves you','Defence and quiet moves','defensiveMove'],
+ ['quiet','Quiet moves','🤫','wn','No check, no capture, still crushing','Defence and quiet moves','quietMove'],
+ ['zug','Zugzwang','⏳','wn','Every move your opponent has makes it worse','Defence and quiet moves','zugzwang'],
+ ['eq','Save the draw','🤝','wn','You are worse: find the way to hold','Defence and quiet moves','equality'],
+ ['rook','Rook endgames','♜','dr','The most common endgame of all','Endgames','rookEndgame'],
+ ['pawn','Pawn endgames','♟','dr','King and pawns only: every tempo counts','Endgames','pawnEndgame'],
+ ['queen','Queen endgames','♛','dr','Queens on the board, few pieces left','Endgames','queenEndgame queenRookEndgame'],
+ ['minor','Bishop and knight endgames','♝','dr','Minor pieces in the endgame','Endgames','bishopEndgame knightEndgame'],
+ ['opening','Opening traps','📖','gm','Punish mistakes in the first moves','More','opening attackingF2F7'],
+ ['game','Game tactics','♔','gm','Mixed tactics from titled players\' games','More','master masterVsMaster']];
 const PZ={data:null,cat:null,p:null,g:null,sol:[],step:0,you:'w',sel:null,flip:false,state:'',note:'',failed:false,hint:0,tok:0,last:null,bad:null,ok:null,delta:null};
 function pzSt(){const d={r:1500,n:0,f:0,done:{},streak:0,best:0};try{return Object.assign(d,JSON.parse(localStorage.getItem('hb_pz')||'{}'))}catch(e){return d}}
 function pzSave(s){try{localStorage.setItem('hb_pz',JSON.stringify(s))}catch(e){}}
-async function pzLoad(){if(!PZ.data)PZ.data=await (await fetchSide('puzzles.json')).json();return PZ.data}
+async function pzLoad(){if(!PZ.data){const x=await (await fetchSide('pz/index.json')).json();PZ.idx=x;PZ.got=new Set;PZ.ld={};PZ.data={}}return PZ.data}
+// shard ids ('fork-1200') for these themes and ratings; a shard holds one theme and a 200-point band (the last one is 2800+)
+function pzShards(cats,lo,hi){const out=[];if(!PZ.idx)return out;for(const b of PZ.idx.bands)if(b+200>lo&&(b<hi||b<=lo))for(const k of cats)if((PZ.idx.n[k]||{})[b])out.push(k+'-'+b);return out}
+function pzCount(cats,lo,hi){return pzShards(cats,lo,hi).reduce((a,id)=>{const [k,b]=id.split('-');return a+PZ.idx.n[k][b]},0)}
+function pzFetch(id){if(PZ.got.has(id))return Promise.resolve();if(!PZ.ld[id])PZ.ld[id]=fetchSide('pz/'+id+'.json').then(r=>r.json()).then(a=>{const k=id.split('-')[0];(PZ.data[k]=PZ.data[k]||[]).push(...a);PZ.got.add(id)}).catch(e=>{delete PZ.ld[id];throw e});return PZ.ld[id]}
+// make sure enough of the chosen set is loaded to pick from, then keep loading the rest in the background
+async function pzFill(){const S=pzSelGet(),ids=pzShards(S.cats,S.lo,S.hi);if(!ids.length)return false;
+ let miss=ids.filter(i=>!PZ.got.has(i));if(S.order!='ladder')miss.sort(()=>Math.random()-.5);
+ const need=Math.max(0,Math.min(ids.length,6)-(ids.length-miss.length));
+ if(need){const go=$('pzgo');if(go&&$('pzhome').style.display!='none'){go.disabled=true;go.innerHTML='Loading puzzles…'}
+  try{await Promise.all(miss.slice(0,need).map(pzFetch))}catch(e){alert('Could not load the puzzles. Check your connection and try again.');pzHome();return false}}
+ miss.slice(need,need+2).forEach(i=>pzFetch(i).catch(()=>{}));return true}
 async function puzShow(){$('home').style.display='none';$('puz').style.display='block';$('puz').scrollTop=0;pzHome();
  if(!PZ.data){$('pzcats').innerHTML='<div class="small">Loading puzzles…</div>';try{await pzLoad()}catch(e){$('pzcats').innerHTML='<div class="small">Could not load the puzzles ('+esc(e.message)+'). Check your connection and try again.</div>';return}pzHome()}}
 function pzClose(){PZ.tok++;$('puz').style.display='none';homeShow()}
@@ -3952,9 +3992,11 @@ function pzPool(){if(PZ.custom)return PZ.custom.list;const S=pzSelGet(),seen=new
  PZC.forEach(([k])=>{if(!S.cats.includes(k))return;for(const p of PZ.data[k]||[])if(p[3]>=S.lo&&p[3]<=S.hi&&!seen.has(p[0])){seen.add(p[0]);out.push([p,k])}});return out}
 function pzHome(){PZ.tok++;PZ.p=null;PZ.custom=null;$('pzhome').style.display='block';$('pzplay').style.display='none';const s=pzSt(),S=pzSelGet();
  $('pzstats').innerHTML=[[s.r,'Puzzle rating'],[s.n,'Solved'],[s.streak,'Streak'],[s.best,'Best streak']].map(([v,t])=>'<div class="pstat"><b>'+v+'</b><span>'+t+'</span></div>').join('');
- const el=$('pzcats');if(!PZ.data)return;el.innerHTML='';
- PZC.forEach(([k,n,ic,cl,t])=>{const L=(PZ.data[k]||[]).filter(p=>p[3]>=S.lo&&p[3]<=S.hi),d=L.filter(p=>s.done[p[0]]!=null).length,on=S.cats.includes(k),c=document.createElement('div');c.className='pzc'+(on?' on':'');
-  c.innerHTML='<span class="ck">'+(on?'✓':'')+'</span><div class="pzi '+cl+'">'+ic+'</div><div class="pzt"><div class="nm">'+n+'</div><div class="tg">'+t+'</div><div class="pzbar"><i style="width:'+(L.length?d/L.length*100:0).toFixed(1)+'%"></i></div><div class="pzn">'+d+' of '+L.length+' done in this range</div></div>';
+ const el=$('pzcats');if(!PZ.data)return;el.innerHTML='';let grp='';
+ PZC.forEach(([k,n,ic,cl,t,gr])=>{if(gr!=grp){grp=gr;const ks=PZC.filter(c=>c[5]==gr).map(c=>c[0]),all=ks.every(x=>S.cats.includes(x)),h=document.createElement('div');h.className='pzgrp';
+   h.innerHTML='<span>'+gr+'</span><a>'+(all?'Clear':'Select all')+'</a>';h.querySelector('a').onclick=()=>{const x=pzSelGet();x.cats=all?x.cats.filter(y=>!ks.includes(y)):[...new Set(x.cats.concat(ks))];pzSelSet(x);pzHome()};el.appendChild(h)}
+  const N=pzCount([k],S.lo,S.hi),L=(PZ.data[k]||[]).filter(p=>p[3]>=S.lo&&p[3]<=S.hi),d=L.filter(p=>s.done[p[0]]!=null).length,on=S.cats.includes(k),c=document.createElement('div');c.className='pzc'+(on?' on':'');
+  c.innerHTML='<span class="ck">'+(on?'✓':'')+'</span><div class="pzi '+cl+'">'+ic+'</div><div class="pzt"><div class="nm">'+n+'</div><div class="tg">'+t+'</div><div class="pzbar"><i style="width:'+(N?Math.min(100,d/N*100):0).toFixed(1)+'%"></i></div><div class="pzn">'+(N?N.toLocaleString()+' puzzles'+(d?' · '+d+' done':''):'None in this range')+'</div></div>';
   c.onclick=()=>{const x=pzSelGet();x.cats=on?x.cats.filter(y=>y!=k):x.cats.concat(k);pzSelSet(x);pzHome()};el.appendChild(c)});
  $('pzallt').textContent=S.cats.length==PZC.length?'Clear all':'Select all';
  $('pzlad').innerHTML=PZLAD.map(([lo,hi,t],i)=>'<div data-i="'+i+'" class="'+(S.lo<=lo&&S.hi>=hi?'on':'')+'"><b>'+t+'</b><span>'+lo+(hi>=3000?'+':'–'+hi)+'</span></div>').join('');
@@ -3964,8 +4006,8 @@ function pzHome(){PZ.tok++;PZ.p=null;PZ.custom=null;$('pzhome').style.display='b
   pzSelSet(x);pzHome()});
  $('pzlo').value=S.lo;$('pzhi').value=S.hi;$('pzlov').textContent=S.lo;$('pzhiv').textContent=S.hi>=3000?'3000+':S.hi;
  $('pzord').querySelectorAll('span').forEach(x=>{x.classList.toggle('on',x.dataset.o==S.order);x.onclick=()=>{const y=pzSelGet();y.order=x.dataset.o;pzSelSet(y);pzHome()}});
- const P=pzPool(),nw=P.filter(([p])=>s.done[p[0]]==null).length,go=$('pzgo');go.disabled=!P.length;
- go.innerHTML=!S.cats.length?'Pick at least one theme':!P.length?'No puzzles in this range':'Start puzzles<small>'+P.length+' puzzles match · '+nw+' new</small>'}
+ const N=pzCount(S.cats,S.lo,S.hi),go=$('pzgo');go.disabled=!N;
+ go.innerHTML=!S.cats.length?'Pick at least one theme':!N?'No puzzles in this range':'Start puzzles<small>'+N.toLocaleString()+' puzzles match</small>'}
 function pzRng(w){const x=pzSelGet();let lo=+$('pzlo').value,hi=+$('pzhi').value;if(lo>hi){if(w=='lo')hi=lo;else lo=hi}x.lo=lo;x.hi=hi>=3000?3400:hi;pzSelSet(x);pzHome()}
 function pzPick(){const s=pzSt(),S=pzSelGet(),cur=PZ.p&&PZ.p[0],P=pzPool().filter(([p])=>p[0]!=cur);if(!P.length)return null;
  let c=P.filter(([p])=>s.done[p[0]]==null);if(!c.length)c=P;
@@ -3973,7 +4015,7 @@ function pzPick(){const s=pzSt(),S=pzSelGet(),cur=PZ.p&&PZ.p[0],P=pzPool().filte
 function pzKey(m){return sqName(m.from)+sqName(m.castle?m.kTo:m.to)+(m.promo||'')}
 function pzMv(u){const g=PZ.g;return g.legal().find(m=>pzKey(m)==u)||g.fromUci(u)}
 function pzPush(u){const m=pzMv(u);if(!m)return false;const cap=!!PZ.g.b[m.to]&&!m.castle;PZ.g.push(m);PZ.last=[m.from,m.castle?m.kTo:m.to];snd(cap);return true}
-function pzStart(p,k){if(!p){const x=pzPick();if(!x){pzHome();return}[p,k]=x}PZ.cat=k;const tok=++PZ.tok,g=new Chess(),e=g.setFen(p[1]);if(e){alert('This puzzle could not be loaded: '+e);return}
+async function pzStart(p,k){if(!p){if(!PZ.custom&&!(await pzFill()))return;const x=pzPick();if(!x){pzHome();return}[p,k]=x}PZ.cat=k;const tok=++PZ.tok,g=new Chess(),e=g.setFen(p[1]);if(e){alert('This puzzle could not be loaded: '+e);return}
  Object.assign(PZ,{p,g,sol:p[2].split(' '),step:0,you:g.turn=='w'?'b':'w',sel:null,flip:false,state:'wait',note:'',failed:false,shown:false,hint:0,last:null,bad:null,ok:null,delta:null});
  $('pzhome').style.display='none';$('pzplay').style.display='block';$('pzpro').style.display='none';$('puz').scrollTop=0;pzSide();pzDraw();
  setTimeout(()=>{if(tok!=PZ.tok)return;pzPush(PZ.sol[0]);PZ.step=1;PZ.state='you';pzSide();pzDraw()},700)}
@@ -4775,10 +4817,12 @@ const INPZ={op:['📖','Opening tactics','Traps and early punches',['opening','a
 function inPzKeys(S){const k=S.sk.filter(s=>s.s!=null&&s.s<75).sort((a,b)=>a.s-b.s).map(s=>s.k);if(S.hang>=2)k.unshift('hang');if(S.mates)k.unshift('mate');
  if(!k.length)S.sk.filter(s=>s.s!=null).sort((a,b)=>a.s-b.s).slice(0,2).forEach(s=>k.push(s.k));return [...new Set(k)].slice(0,4)}
 function inPzRange(rt){const s=pzSt();const r=s.n>=10?s.r:(rt||1500);return [Math.max(400,r-250),r+250]}
+function inPzCats(key){const tags=INPZ[key][3];return PZC.filter(c=>c[6].split(' ').some(t=>tags.includes(t))).map(c=>c[0]).slice(0,3)}
+function inPzNeed(S,rt){if(!PZ.data)return [];const [lo,hi]=inPzRange(rt),m=(lo+hi)/2;let ids=[];inPzKeys(S).forEach(k=>ids.push(...pzShards(inPzCats(k),m-100,m+100)));return [...new Set(ids)].filter(i=>!PZ.got.has(i))}
 function inPzList(key,rt){if(!PZ.data)return [];const tags=INPZ[key][3];let [lo,hi]=inPzRange(rt),out=[];
  for(let w=0;w<4&&out.length<20;w++){out=[];const seen=new Set;for(const [k] of PZC)for(const p of PZ.data[k]||[])if(p[3]>=lo&&p[3]<=hi&&!seen.has(p[0])&&p[4].split(' ').some(t=>tags.includes(t))){seen.add(p[0]);out.push([p,k])}lo-=250;hi+=250}
  return out}
-function inPzHtml(S,rt){if(!PZ.data){if(!IN.pzl){IN.pzl=1;pzLoad().then(()=>{if($('inp').style.display=='block'&&IN.G.length)inRender()}).catch(()=>{})}return ''}
+function inPzHtml(S,rt){if(!PZ.data||inPzNeed(S,rt).length){if(!IN.pzl){IN.pzl=1;pzLoad().then(()=>Promise.all(inPzNeed(S,rt).map(pzFetch))).then(()=>{IN.pzl=0;if($('inp').style.display=='block'&&IN.G.length)inRender()}).catch(()=>{IN.pzl=0})}return ''}
  const K=inPzKeys(S),[lo,hi]=inPzRange(rt);
  return '<div class="egg">🧩 Puzzles for your weak spots <span class="inmut" style="font-weight:500">· around '+Math.round((lo+hi)/2)+' rating</span></div><div class="intrain inpz">'+K.map(k=>{const d=INPZ[k],n=inPzList(k,rt).length;
   return '<div class="egc" data-k="'+k+'"><div class="pzi" style="background:#4a6fa5">'+d[0]+'</div><div class="pzt"><div class="nm">'+d[1]+'</div><div class="tg">'+d[2]+'</div><div class="pzn">'+n+' puzzles</div></div></div>'}).join('')+'</div>'}
