@@ -3567,8 +3567,8 @@ function bvbRow(el,key,def){const st=JSON.parse(localStorage.getItem('hb_bvb_'+k
  rg.value=st.v;upd(true);sel.onchange=()=>upd(false);rg.oninput=()=>upd(true);
  el.spec=()=>{const b=sel.value,v=+rg.value;if(PB.test(b))return {bot:b,era:v?'now':'prime',calc:true,lvl:2800,opp:2800,shown:2800,mode:'human',temp:1};return {bot:b,lvl:v,opp:v,shown:v,sfelo:v,nodes:NODES[v]||1,mode:'human',cutoff:0.05,temp:1}}}
 bvbRow($('bvbA'),'a',{bot:'humanbot',v:1500});bvbRow($('bvbB'),'b',{bot:'maia1',v:1500});
-opts.games=+LS('games','2');chips($('bvbn'),[['1','1'],['2','2'],['4','4'],['10','10']].map(([v,t])=>[v,t]),'games',()=>{opts.games=+opts.games});
-document.querySelectorAll('#bvbn .chip').forEach(c=>c.classList.toggle('on',+c.dataset.v==opts.games));
+opts.mgames=+LS('mgames','2')||2;chips($('bvbn'),[['1','1'],['2','2'],['4','4'],['10','10']].map(([v,t])=>[v,t]),'mgames',()=>{opts.mgames=+opts.mgames});
+document.querySelectorAll('#bvbn .chip').forEach(c=>c.classList.toggle('on',+c.dataset.v==opts.mgames));
 function vsUI(){document.querySelectorAll('#vsmode span').forEach(s=>s.classList.toggle('on',s.dataset.v==opts.vs));
  const L=opts.vs=='lib';$('lib').style.display=L?'block':'none';['tcwrap','moreopts','start'].forEach(id=>$(id).style.display=L?'none':'');
  $('bvb').style.display=opts.vs=='bots'?'block':'none';$('pvb').style.display=$('colwrap').style.display=opts.vs=='human'?'block':'none';
@@ -3578,7 +3578,7 @@ function vsUI(){document.querySelectorAll('#vsmode span').forEach(s=>s.classList
  const M=opts.vs=='modes';$('gmodes').style.display=M?'block':'none';if(M)['tcwrap','moreopts','start'].forEach(id=>$(id).style.display='none');
  setTimeout(modesUI)}
 opts.vs=LS('vs','human');document.querySelectorAll('#vsmode span').forEach(s=>s.onclick=()=>{opts.vs=s.dataset.v;localStorage.setItem('hb_vs',opts.vs);vsUI()});vsUI();
-async function startMatch(){MATCH={A:$('bvbA').spec(),B:$('bvbB').spec(),n:+opts.games,g:0,a:0,b:0,log:[]};await nextMatchGame()}
+async function startMatch(){MATCH={A:$('bvbA').spec(),B:$('bvbB').spec(),n:+opts.mgames,g:0,a:0,b:0,log:[]};await nextMatchGame()}
 async function nextMatchGame(){const M=MATCH;if(!M)return;const aWhite=M.g%2==0;
  S=await newGame(aWhite?M.A:M.B,aWhite?M.B:M.A);if(!S||S.error)return;M.aWhite=aWhite;scoreUI();botTurn()}
 function scoreUI(){const M=MATCH;if(!M)return;const f=x=>String(x).replace('.5','½').replace(/^0½/,'½');
@@ -3654,7 +3654,7 @@ async function fbLoad(){if(ON.fb)return ON.fb;if(!FBCFG)throw new Error('Online 
 // Every synced key remembers when it last changed on this device (hb_mt); on a sync the newer copy wins, except
 // saved games (merged by id, deletions remembered) and the activity calendar (merged day by day).
 const CS={uid:null,busy:false,again:false,tm:null,at:0,err:'',gsig:'',applying:false,first:true};
-const CSKEYS=new Set(['rec','pz','pzsel','rush','op','eg','egz','daily','act','plan2','link','insuser','intcl','lname','theme','snd','set','lang','andep','revdep','aneng','bot','tcrecent','ghosts','explain','course','anuser','gsdel','vs','mode','rule','tc','variant','era','vis','bossCol','bossWho','frhide','tour'].map(k=>'hb_'+k));
+const CSKEYS=new Set(['rec','pz','pzsel','rush','op','eg','egz','daily','act','plan2','link','insuser','intcl','lname','theme','snd','set','lang','andep','revdep','aneng','bot','tcrecent','ghosts','explain','course','anuser','gsdel','vs','mode','mgames','rule','tc','variant','era','vis','bossCol','bossWho','frhide','tour'].map(k=>'hb_'+k));
 function csMt(){try{return JSON.parse(localStorage.getItem('hb_mt')||'{}')||{}}catch(e){return {}}}
 (()=>{const P=Storage.prototype,set=P.setItem,rm=P.removeItem;CS.set=(k,v)=>set.call(localStorage,k,v);
  const mark=k=>{if(CS.applying||(!CSKEYS.has(k)&&k!='hb_games'))return;const M=csMt();M[k]=Date.now();try{set.call(localStorage,'hb_mt',JSON.stringify(M))}catch(e){}csSoon()};
@@ -6050,7 +6050,10 @@ document.querySelectorAll('.logo,.shead .ttl').forEach(l=>l.onclick=()=>{$('prof
 // ---- Saved games: every finished game (bots and online) is kept on this device
 function gsDel(){try{return (JSON.parse(localStorage.getItem('hb_gsdel')||'[]')||[]).map(String)}catch(e){return []}}
 function gsDelAdd(id){const L=gsDel();L.push(String(id));try{localStorage.setItem('hb_gsdel',JSON.stringify(L.slice(-800)))}catch(e){}}
-function gsAll(){try{return JSON.parse(localStorage.getItem('hb_games')||'[]')}catch(e){return []}}
+function gsAll(){try{const G=JSON.parse(localStorage.getItem('hb_games')||'[]');return Array.isArray(G)?G.filter(g=>g&&typeof g=='object'):[]}catch(e){return []}}
+(()=>{let v;try{v=JSON.parse(localStorage.getItem('hb_games')||'[]')}catch(e){v=null}if(Array.isArray(v))return; // the old Bot vs bot setting wrote a number here
+ if(typeof v=='number'&&!localStorage.getItem('hb_mgames')){localStorage.setItem('hb_mgames',String(v));if([1,2,4,10].includes(v)){opts.mgames=v;document.querySelectorAll('#bvbn .chip').forEach(c=>c.classList.toggle('on',+c.dataset.v==v))}}localStorage.setItem('hb_games','[]');
+ try{const L=JSON.parse(localStorage.getItem('hb_link')||'{}')||{};for(const a of Object.values(L))if(a){delete a.last;delete a.chk;a.n=0}localStorage.setItem('hb_link',JSON.stringify(L))}catch(e){}})(); // linked accounts import their games again
 function gsPut(G){G=G.slice(0,500);for(;;){try{localStorage.setItem('hb_games',JSON.stringify(G));return}catch(e){if(G.length<10)return;G=G.slice(0,Math.floor(G.length*.7))}}}
 function gsOpName(ucis){try{const book=crBook(),g=xGame(STARTFEN,[]);let nm='',miss=0;for(let n=0;n<Math.min(ucis.length,30);n++){const m=xMv(g,ucis[n]);if(!m)break;g.push(m);const k=opFk(g);if(book.has(k)){miss=0;if(book.get(k))nm=book.get(k)}else if(++miss>4)break}return nm}catch(e){return ''}}
 function gsSave(t,r){if(!S||!S.sans||S.sans.length<2||!GAME)return;const O=GAME.online,sp=GAME.spec&&GAME.spec.bot;
