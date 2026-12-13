@@ -75,6 +75,11 @@
  #evopick{position:fixed;inset:0;background:#000a;z-index:70;display:none;align-items:center;justify-content:center}
  #evopick .box{background:#262522;border-radius:12px;padding:18px;width:min(360px,92vw);color:#fff}
  .pav.onav{width:42px;height:42px;font-size:19px;border-radius:10px}.hbm{position:fixed;inset:0;z-index:90;background:#000a;display:none;align-items:center;justify-content:center;padding:14px}#picm{z-index:98}
+.rvsv{display:block!important;width:72%!important;height:72%!important;margin:0!important;border-radius:0!important;cursor:inherit!important;filter:drop-shadow(0 .5px .5px #0004);overflow:visible}
+.crb{width:42%!important;height:42%!important;max-width:30px!important;max-height:30px!important;min-width:16px!important;min-height:16px!important;top:1.5%!important;right:1.5%!important;box-shadow:0 2px 4px #0009,0 0 0 1.5px #ffffff30!important;display:grid;place-items:center}
+.crg{display:inline-grid!important;place-items:center;width:18px;min-width:18px!important;height:18px!important;padding:0!important;margin-left:5px!important;vertical-align:-3.5px!important;box-shadow:0 1px 2px #0006}
+.rvic{display:inline-grid;place-items:center;width:26px;min-width:26px;height:26px;padding:0;box-shadow:0 1px 3px #0006;flex:none}.rvic.sm{width:20px;min-width:20px;height:20px}.rvic .rvsv{width:20px!important;height:20px!important}.rvic.sm .rvsv{width:15px!important;height:15px!important}.crg .rvsv{width:14px!important;height:14px!important}
+.m:has(>.crg[data-k=brilliant]){color:#26c2a3;font-weight:800}.m:has(>.crg[data-k=great]){color:#7fa8d0;font-weight:800}.m:has(>.crg[data-k=inaccuracy]){color:#f7c631}.m:has(>.crg[data-k=mistake]){color:#ffa459}.m:has(>.crg[data-k=miss]){color:#ff7769}.m:has(>.crg[data-k=blunder]){color:#fa412d;font-weight:800}
 #scprog .pb{height:6px;background:#2a2826;border-radius:3px;margin-top:6px;overflow:hidden}#scprog .pb i{display:block;height:100%;background:var(--grn)}
 .scpl{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:12px;margin-top:14px}.scpl b{font-size:20px;display:block}.scpl small{color:var(--mut)}.scav{width:48px;height:48px;border-radius:10px;background:#3a5a7a;display:grid;place-items:center;font-size:28px;flex:none}
 .scwdl{margin-left:auto;text-align:right;font-weight:800;font-size:17px}.scwdl .w{color:#81b64c}.scwdl .l{color:#e05a4f}.scwdl small{display:block;font-weight:600;font-size:12px}
@@ -3313,7 +3318,7 @@ $('board').addEventListener('pointerup',e=>{if(e.button!=2||!RCL)return;const t=
 function wp(e){if(!e)return null;const cp=e.mate!=null?((e.mate||e.win)>0?1000:-1000):Math.max(-1000,Math.min(1000,e.cp));return 50+50*(2/(1+Math.exp(-0.00368208*cp))-1)}
 function cls(n){const a=RV.ev[n-1],b=RV.ev[n];if(!a||!b)return 0;const w=n%2==1,d=w?wp(a)-wp(b):wp(b)-wp(a);return d>=30?3:d>=20?2:d>=10?1:0}
 const GL=['','?!','?','??'];
-function glyph(n){if(RV.cr)return crGlyph(RV.cr.cl[n]);if(RV.evo){const k=RV.evo.cl[n];return k&&['brilliant','great','inaccuracy','mistake','miss','blunder'].includes(k)?'<span class="g" style="color:'+RVL[k][1]+'">'+RVL[k][0]+'</span>':''}const c=cls(n);return c?'<span class="g b'+c+'">'+GL[c]+'</span>':''}
+function glyph(n){if(RV.cr)return crGlyph(RV.cr.cl[n]);if(RV.evo){const k=RV.evo.cl[n];return crGlyph(k)}const c=cls(n);return c?'<span class="g b'+c+'">'+GL[c]+'</span>':''}
 function evTxt(e){if(!e)return '';if(e.mate!=null)return e.mate==0?'#':'M'+Math.abs(e.mate);const v=e.cp/100;return (Math.abs(v)<10?Math.abs(v).toFixed(1):Math.round(Math.abs(v)))}
 function evalUI(wb){const bar=$('evalbar');const rv=reviewOn()&&(IMG.sf||S&&S.rule=='evo')&&!(GAME&&GAME.lib&&!$('explain').checked);bar.style.display=rv?'block':'none';if(!rv)return;
  const e=RV.ev[view];bar.classList.toggle('fl',!wb);
@@ -3354,6 +3359,14 @@ function evoEval(ucis,played,ms){const w=evoWorker();if(!w)return Promise.resolv
 const RVL={brilliant:['!!','#1baca6','Brilliant'],great:['!','#5c8bb0','Great move'],best:['★','#81b64c','Best move'],excellent:['👍','#96bc4b','Excellent'],good:['✓','#97af8b','Good'],
  inaccuracy:['?!','#f7c631','Inaccuracy'],mistake:['?','#e6912c','Mistake'],miss:['✗','#ff7769','Miss'],blunder:['??','#fa412d','Blunder'],forced:['□','#97af8b','Forced']};
 const RVORDER=['brilliant','great','best','excellent','good','inaccuracy','mistake','miss','blunder'];
+function rvSvg(k){const T=(t,sz)=>'<text x="12" y="13" text-anchor="middle" dominant-baseline="central" font-size="'+(sz||16)+'" font-weight="900" font-family="Segoe UI,Arial,sans-serif" letter-spacing="-1.2" fill="#fff">'+t+'</text>',
+ ex=(x,w)=>{w=w||4;return '<rect x="'+(x-w/2)+'" y="3.5" width="'+w+'" height="11.5" rx="'+w/2+'"/><circle cx="'+x+'" cy="19" r="'+(w*.55)+'"/>'},
+ qm=(x,w)=>'<path d="M'+(x-3.2)+' 8.4a3.2 3.2 0 1 1 4.9 2.7c-1.1.7-1.7 1.4-1.7 2.7v.6" fill="none" stroke="#fff" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/><circle cx="'+x+'" cy="19.2" r="'+(w*.64)+'"/>',st=d=>'<path d="'+d+'" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>';
+ const P={brilliant:ex(8)+ex(16),great:ex(12),best:'<path d="M12 2.6l2.85 5.95 6.45.8-4.75 4.45 1.2 6.45L12 17.1l-5.75 3.15 1.2-6.45L2.7 9.35l6.45-.8z"/>',
+  excellent:'<path d="M3.5 10.5h3.2v9.5H3.5zM8.4 20V10.3l3.9-6.1c.5-.8 1.6-1 2.3-.3.5.4.6 1.1.4 1.7L13.9 9.6h4.6c1.4 0 2.4 1.3 2.1 2.6l-1.6 6.2c-.3 1-1.1 1.6-2.1 1.6z"/>',
+  good:st('M5.5 12.5l4.2 4.2 8.8-9.4'),book:'<path d="M3 5.2c2.9-1 6-.7 8.2 1v13.3c-2.2-1.5-5.3-1.8-8.2-.8zM21 5.2c-2.9-1-6-.7-8.2 1v13.3c2.2-1.5 5.3-1.8 8.2-.8z"/>',
+  inaccuracy:qm(9,3)+ex(17.6,3.3),mistake:qm(12.2,3.5),miss:st('M7 7l10 10M17 7 7 17'),blunder:qm(7.6,2.9)+qm(17,2.9),forced:st('M5 12h12.5M13 7l5 5-5 5')};
+ return '<svg class="rvsv" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">'+(P[k]||T((RVL[k]||['?'])[0],14))+'</svg>'}
 const evMateN=v=>Math.max(1,Math.ceil((100000-Math.abs(v))/2));
 const evCp=v=>v==null?0:Math.abs(v)>50000?(v>0?10000:-10000):v; // side-to-move centipawns (mates as ±100 pawns)
 const winP=v=>{const c=Math.max(-1000,Math.min(1000,evCp(v)));return 50+50*(2/(1+Math.exp(-0.00368208*c))-1)};
@@ -3438,7 +3451,7 @@ function evoRevUI(){const R=RV.evo,el=$('review');if(!R||!el||!S)return;const n=
  const row=(lbl,f)=>'<tr><td>'+lbl+'</td><td>'+f(R.w)+'</td><td>'+f(R.b)+'</td></tr>';
  h+='<table class="rvtab"><tr><th></th><th>♔ '+esc(nm(true))+'</th><th>♚ '+esc(nm(false))+'</th></tr>'+
   row('Accuracy',s=>s.acc==null?'–':'<b class="rvacc">'+s.acc.toFixed(1)+'</b>')+row('Game rating',s=>s.elo==null?'–':'≈ '+s.elo)+
-  RVORDER.map(k=>row('<span class="rvic sm" style="background:'+RVL[k][1]+'">'+RVL[k][0]+'</span> '+RVL[k][2],s=>'<span style="color:'+(s.n[k]?RVL[k][1]:'#777')+'">'+(s.n[k]||0)+'</span>')).join('')+'</table>'+
+  RVORDER.map(k=>row(crIcon(k,1)+' '+RVL[k][2],s=>'<span style="color:'+(s.n[k]?RVL[k][1]:'#777')+'">'+(s.n[k]||0)+'</span>')).join('')+'</table>'+
   '<div class="small" style="margin-top:6px">Checked by HumanBot\'s Evolution engine. The game rating is a rough estimate from how much each move lost. Green arrow = the engine\'s best move.</div>';
  el.innerHTML=h;
  const key=i=>R.cl[i]&&['brilliant','great','inaccuracy','mistake','miss','blunder'].includes(R.cl[i]);
@@ -4557,7 +4570,7 @@ function brUI(){const el=$('brbody');if(!el)return;const D=brGet(),all=brGames()
   h+=S.length?'<div class="brl">'+S.map((b,j)=>{const g=b.g,res=g.r=='win'?'Won':g.r=='loss'?'Lost':'Drew',dt=new Date(g.t).toLocaleDateString((document.documentElement.lang||undefined),{month:'short',day:'numeric',year:'numeric'});
    const why=b.ok?'<div class="brok">✓ <span>It worked: you followed it up</span>'+(g.r=='win'?' <span>and won</span>':'')+'</div>':
     '<div class="brno">✗ '+(b.lost&&b.slip?'<span>Then</span> <b data-noi18n>'+esc(b.slip.san)+'</b> <span>gave the advantage back and you lost the game</span>':b.lost?'<span>You lost the game</span>':'<span>Then</span> <b data-noi18n>'+esc(b.slip.san)+'</b> <span>gave the advantage back</span>')+'</div>';
-   return '<div class="brc'+(b.ok?'':' x')+'" data-j="'+j+'"><div class="brb xb"></div><div class="brm"><div class="brmv"><span class="rvic" style="background:'+RVL.brilliant[1]+'">!!</span><b data-noi18n>'+esc(b.san)+'</b></div>'+
+   return '<div class="brc'+(b.ok?'':' x')+'" data-j="'+j+'"><div class="brb xb"></div><div class="brm"><div class="brmv">'+crIcon('brilliant')+'<b data-noi18n>'+esc(b.san)+'</b></div>'+
     '<div class="small"><span>vs</span> <span data-noi18n>'+esc(g.opp)+(g.oppR?' ('+g.oppR+')':'')+'</span> · <span>'+res+'</span> · '+dt+(g.src?' · '+LKN[g.src]:'')+'</div>'+(g.op?'<div class="small" data-noi18n>'+esc(g.op)+'</div>':'')+why+
     '<div class="brbs"><button data-a="mv">▶ <span>Load this move</span></button><button data-a="g">📄 <span>Game</span></button>'+(g.url?'<button data-a="url">↗ <span>'+(g.src=='li'?'Lichess':g.src=='cc'?'Chess.com':'Original')+'</span></button>':'')+'</div></div></div>'}).join('')+'</div>':'<div class="small">'+(BR.f=='ok'?'None counted yet.':'Nothing here.')+'</div>';
   BR.S=S}
@@ -4567,7 +4580,7 @@ function brUI(){const el=$('brbody');if(!el)return;const D=brGet(),all=brGames()
  if($('brredo'))$('brredo').onclick=()=>{{const q='Check all your saved games again?';let t=q;try{t=(I18.D&&t18(q))||q}catch(e){}if(!confirm(t))return}brPut({v:1,g:{}});brScan()};
  el.querySelectorAll('.brf>span').forEach(s=>s.onclick=()=>{BR.f=s.dataset.f;brUI()});
  el.querySelectorAll('.brc').forEach(c=>{const b=BR.S[+c.dataset.j],x=xGame(b.fen,[]),you=b.g.you=='b'?'b':'w';let last=null;try{const p=anParse(b.g.pgn),gg=xGame(p.start,p.ucis.slice(0,b.i-1)),m=xMv(gg,b.u);if(m)last=[m.from,m.castle?m.kTo:m.to]}catch(e){}
-  const B=xBoard(c.querySelector('.brb'),{g:()=>x,pov:()=>you,can:()=>false,move:()=>{},deco:()=>({last,badge:last?[last[1],RVL.brilliant[1],'!!']:null})});B.draw();
+  const B=xBoard(c.querySelector('.brb'),{g:()=>x,pov:()=>you,can:()=>false,move:()=>{},deco:()=>({last,badge:last?[last[1],RVL.brilliant[1],rvSvg('brilliant')]:null})});B.draw();
   c.querySelectorAll('button').forEach(t=>t.onclick=e=>{e.stopPropagation();const A=t.dataset.a;
    if(A=='url'){window.open(b.g.url,'_blank','noopener');return}brStop();xPage('brp',false);gsOpen(b.g.id,false);if(A=='mv')setTimeout(()=>{try{anGo(b.i)}catch(e){}},60)})});
  if(!BR.busy&&!BR.prog&&left&&done&&$('brp').style.display!='none'&&!BR.auto){BR.auto=1;setTimeout(()=>{if($('brp').style.display!='none')brScan()},300)}}
@@ -4687,7 +4700,7 @@ function scRender(){const R=SC.R,el=$('scres');if(!R){el.innerHTML='';return}con
  if(!R.hab)h+='<div class="small">Stockfish is still checking…</div>';
  else if(!R.hab.length)h+='<div class="small">No repeated opening mistakes found: their usual moves hold up. Use the weak spots and the lines above instead.</div>';
  else h+='<div class="brl">'+R.hab.map((x,j)=>{const ln=x.pre.concat(x.u),sx=scSan1(ln),bx=x.best?scSan1(x.pre.concat(x.best)):'',px=x.pun?scSan1(ln.concat(x.pun)):'';
-  return '<div class="brc schb" data-h="'+j+'"><div class="brb xb"></div><div class="brm"><div class="brmv"><span class="rvic" style="background:'+RVL.mistake[1]+'">?</span><b data-noi18n>'+esc(sx)+'</b></div>'+
+  return '<div class="brc schb" data-h="'+j+'"><div class="brb xb"></div><div class="brm"><div class="brmv">'+crIcon('mistake')+'<b data-noi18n>'+esc(sx)+'</b></div>'+
    (x.op?'<div class="small" data-noi18n>'+esc(x.op)+'</div>':'')+'<div class="small">'+('Played in {} of {} games.').replace('{}',x.n).replace('{}',x.of)+'</div>'+
    (bx?'<div class="small">'+('Better was {}.').replace('{}',bx)+'</div>':'')+(px?'<div class="brok">'+('Punish it with {}').replace('{}',px)+'</div>':'')+
    '<div class="brbs"><button data-a="pr">▶ <span>Practise</span></button></div></div></div>'}).join('')+'</div>';
@@ -4701,7 +4714,7 @@ function scRender(){const R=SC.R,el=$('scres');if(!R){el.innerHTML='';return}con
  el.querySelectorAll('[data-tg]').forEach(b=>b.onclick=()=>{const c=b.dataset.tg;prac(R.tg[c].line,c=='w')});
  el.querySelectorAll('.schb').forEach(c=>{const x=R.hab[+c.dataset.h],ln=x.pre.concat(x.u),g=xGame(STARTFEN,ln),mv=xMv(xGame(STARTFEN,x.pre),x.u),last=mv?[mv.from,mv.castle?mv.kTo:mv.to]:null;
   const arrows=x.pun?[[x.pun.slice(0,4),'#3d9c3fd0']]:[];
-  const B=xBoard(c.querySelector('.brb'),{g:()=>g,pov:()=>x.c=='w'?'b':'w',can:()=>false,move:()=>{},deco:()=>({last,arrows,badge:last?[last[1],RVL.mistake[1],'?']:null})});B.draw();
+  const B=xBoard(c.querySelector('.brb'),{g:()=>g,pov:()=>x.c=='w'?'b':'w',can:()=>false,move:()=>{},deco:()=>({last,arrows,badge:last?[last[1],RVL.mistake[1],rvSvg('mistake')]:null})});B.draw();
   c.querySelector('[data-a="pr"]').onclick=()=>prac(ln,x.c=='w')})}
 $('brback').onclick=brClose;$('scback').onclick=scClose;$('scgo').onclick=scGo;$('scuser').onkeydown=e=>{if(e.key=='Enter')scGo()};
 
@@ -6049,7 +6062,7 @@ function crArrive(R,n,p){if(!R||!R.cl||!n||n==p)return;const k=R.cl[n];if(n==p+1
 let CRPOP='';
 function crDeco(R,n){if(!R||!n||!R.cl[n])return null;const k=R.cl[n],u=R.ucis[n-1],m=xMv(R.G[n-1],u),to=m.castle?m.kTo:m.to,b=R.best[n-1],key=R.ucis.length+':'+n+':'+k,pop=key!=CRPOP;CRPOP=key;
  const an=(R.an&&R.an[n])||{arrows:[],hl:{}},best=!['best','book','forced','brilliant','great'].includes(k)&&b&&b!=u?b:null;
- return {badge:[to,RVL[k][1],RVL[k][0],pop],arrow:best,arrows:(best?[[best,'#3d9c3fd0']]:[]).concat(an.arrows.filter(a=>a[0]!=best)),hl:an.hl}}
+ return {badge:[to,RVL[k][1],rvSvg(k),pop],arrow:best,arrows:(best?[[best,'#3d9c3fd0']]:[]).concat(an.arrows.filter(a=>a[0]!=best)),hl:an.hl}}
 // ---- retry: go back to a bad move on the analysis board and find a better one
 function crRetry(n){const R=AN.rev;if(!R||!R.cl||!R.cl[n])return;AN.retry={n,tries:0,msg:'',ok:null,show:false};AN.line=AN.main.slice();anSans();anGo(n-1)}
 function crRetryEnd(){const n=AN.retry&&AN.retry.n;AN.retry=null;AN.line=AN.main.slice();anSans();anGo(n||AN.ply)}
@@ -6060,8 +6073,8 @@ async function crRetryTry(u){const T=AN.retry,R=AN.rev,n=T.n,g0=R.G[n-1],s=g0.tu
  T.ok=ok;if(ok){T.msg=(u==A.best?'That’s the best move!':'Good find! That works too.');crSfx('great');AN.line=AN.main.slice(0,n-1).concat(u);anSans();anGo(n)}
  else{T.msg='Not quite. Try again'+(T.tries>=2?', or show the solution.':'.');crSfx('mistake');anRevUI();AN.B.draw()}}
 // ---- the review panel (shared by the game page and the analysis board)
-function crIcon(k,sm){const L=RVL[k];return L?'<span class="rvic'+(sm?' sm':'')+'" style="background:'+L[1]+'">'+L[0]+'</span>':''}
-function crGlyph(k){return k&&['brilliant','great','inaccuracy','mistake','miss','blunder'].includes(k)?'<span class="crg" style="background:'+RVL[k][1]+'">'+RVL[k][0]+'</span>':''}
+function crIcon(k,sm){const L=RVL[k];return L?'<span class="rvic'+(sm?' sm':'')+'" style="background:'+L[1]+'" title="'+L[2]+'">'+rvSvg(k)+'</span>':''}
+function crGlyph(k){return k&&['brilliant','great','inaccuracy','mistake','miss','blunder'].includes(k)?'<span class="crg" data-k="'+k+'" title="'+RVL[k][2]+'" style="background:'+RVL[k][1]+'">'+rvSvg(k)+'</span>':''}
 function crKey(k){return ['brilliant','great','inaccuracy','mistake','miss','blunder'].includes(k)}
 function crProg(i,N,txt){const p=Math.round(100*Math.min(i,N+1)/(N+2));return '<div class="rvprog">📊 '+(txt||'Game review')+': Stockfish is checking every move… <b>'+p+'%</b><div class="rvbar"><i style="width:'+p+'%"></i></div></div>'}
 function crGraph(R,n,id){const E=R.ev,N=E.length-1;if(N<1)return '';const W=300,H=70,x=i=>(i/N*W).toFixed(1),y=e=>(H-(e?(e.mate!=null?((e.mate||e.win)>0?100:0):wp(e)):50)/100*H).toFixed(1);
