@@ -8367,7 +8367,7 @@ function opHome(){OP.tok++;OP.o=null;$('ophome').style.display='block';$('opplay
  $('opchips').querySelectorAll('.chip').forEach(c=>c.onclick=()=>{OPQ.f=c.dataset.f;opHome()});
  const q=$('opq');if(q.value!=OPQ.q)q.value=OPQ.q;q.oninput=()=>{OPQ.q=q.value;opList()};try{if(I18.D)q.placeholder=t18('Search an opening, line or trap…')||q.placeholder}catch(e){}opList()}
 // filters: [key, label, test]
-const OPQ={q:'',f:'all'},OPGAM=/Gambit|Traxler|Benko/,OPF=[['all','All',()=>true],['w','White',o=>o[4]=='w'&&!/^Traps/.test(o[1])],['e4','Black vs 1.e4',o=>o[1]=='For Black vs 1.e4'],['d4','Black vs 1.d4',o=>/^For Black vs 1\.[dc]4/.test(o[1])],
+const OPQ={q:'',f:'all'},OPGAM=/^(?!Queen’s Gambit).*(Gambit|Traxler|Benko)/,OPF=[['all','All',()=>true],['w','White',o=>o[4]=='w'&&!/^Traps/.test(o[1])],['e4','Black vs 1.e4',o=>o[1]=='For Black vs 1.e4'],['d4','Black vs 1.d4',o=>/^For Black vs 1\.[dc]4/.test(o[1])],
  ['g','⚔️ Gambits',o=>OPGAM.test(o[2])||o[3]=='⚔️'],['t','🪤 Traps',o=>/^Traps/.test(o[1])],['s','In progress',(o,s)=>{const n=o[8].filter((l,i)=>s[o[0]+i]).length;return n>0&&n<o[8].length}]].map(x=>[x[0],/^\W/.test(x[1])?x[1].replace(/ (.*)/,' <span>$1</span>'):'<span>'+x[1]+'</span>',x[2]]);
 const opNorm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’'`]/g,'').replace(/defence/g,'defense').replace(/[-–]/g,' ');
 function opList(){const s=opSt(),f=OPF.find(x=>x[0]==OPQ.f)[2],W=opNorm(OPQ.q).split(/\s+/).filter(Boolean),has=t=>{const n=opNorm(t);return W.every(w=>n.includes(w))};
