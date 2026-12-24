@@ -14,3 +14,6 @@ icons/leela.png  Leela Chess Zero logo, from the LeelaChessZero GitHub organisat
 icons/maia.png  Maia logo, from github.com/CSSLab/maia-platform-frontend (public/icons/icon-192.png), GPL-3.0
 leela/703810.pb.gz  Leela Chess Zero network 703810 (last T70 net, 10x128), training.lczero.org, GPL-3.0
 maia1/*.pb.gz  Maia-1 nets, CSSLab (github.com/CSSLab/maia-chess), GPL-3.0
+maia/maia2-rapid.onnx  Maia-2 rapid, CSSLab (github.com/CSSLab/maia2), MIT, Copyright notice in maia/LICENSE-maia2.txt; weights from huggingface.co/shermansiu/maia2-rapid, converted to ONNX with 8/16-bit weights
+maia/maia3-23m.onnx  Maia-3 23M, CSSLab (github.com/CSSLab/maia3), AGPL-3.0; ONNX fp16 version from huggingface.co/bqrio/maia3-onnx
+maia/ort*  ONNX Runtime Web 1.31.1, Microsoft (github.com/microsoft/onnxruntime), MIT
