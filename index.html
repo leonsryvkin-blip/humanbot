@@ -4595,7 +4595,7 @@ function onGameData(w,b,tc,status,setup){const [m,i]=tc.split('+'),base=Math.rou
  return {white:w,black:b,players:[w&&w.uid,b&&b.uid].filter(x=>x),tc,base,inc,moves:[],wt:base,bt:base,status,result:null,reason:null,rated:{},setup:setup||null,
   mode:modeKey(),back:opts.variant=='960'&&!setup?rand960():null,vis:+opts.vis||0,rule:opts.rule&&opts.rule!='none'?opts.rule:null,created:ON.fb.F.serverTimestamp()}}
 // Both players need the same version of the site: before an online game, reload if a newer one is out. APPV = V in sw.js
-const APPV='hb-op12262400';let VCT=Date.now();
+const APPV='hb-op12262500';let VCT=Date.now();
 async function verNew(){VCT=Date.now();try{const v=/V='([^']+)'/.exec(await (await fetch('sw.js?t='+Date.now(),{cache:'no-store'})).text())[1];
  if(v!=APPV&&sessionStorage.getItem('hb_upd')!=v){sessionStorage.setItem('hb_upd',v);return v}}catch(e){}return null}
 async function verGo(play){const v=await verNew();if(!v)return false;if(play==null)sessionStorage.setItem('hb_upgo','1');location.replace(location.pathname+'?v='+v+(play?'&play='+play:''));return true}
@@ -6583,13 +6583,13 @@ $('ggback').onclick=()=>ggClose();$('gglogo').addEventListener('click',()=>{GG.t
 document.addEventListener('keydown',e=>{if($('ggp').style.display=='block'&&GG.state=='seen'&&(e.key=='Enter'||e.key=='ArrowRight'||e.key==' ')){e.preventDefault();ggNext()}});
 
 // ---- Grandmaster games: 30,000 tournament games with at least one grandmaster (gm/, from the Lichess broadcasts, CC BY-SA 4.0).
-// a-idx-4.json: columns, strongest first (w/b players, e/f ratings, r 1 White won 2 Black won 0 draw, d days since 2025-01-01, v event, o opening, k 0 classical 1 rapid 2 blitz, ply, g game number in a match (+100 in a tiebreak) or minus the round);
+// a-idx-5.json: columns, strongest first (w/b players, e/f ratings, r 1 White won 2 Black won 0 draw, d days since 2025-01-01, v event, o opening, k 0 classical 1 rapid 2 blitz, ply, g game number in a match (+100 in a tiebreak) or minus the round);
 // a-<k>.json: 500 games each, a move = its place among the legal moves sorted by name
 const GD={D:null,p:null,ch:{},res:[],show:40,r:'all',k:'all',s:'top',t:0,from:'',tab:'all',w:null};
 const GDA=[...Array(92)].map((_,i)=>String.fromCharCode(35+i)).filter(c=>c!='\\'&&c!='"').join('');
 const gdNorm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/['’]/g,'').replace(/[.,:-]/g,' ');
-async function gdLoad(){if(GD.D)return GD.D;if(!GD.p)GD.p=fetchSide('gm/a-idx-4.json').then(r=>r.json()).then(D=>{D.nP=D.P.map(p=>' '+gdNorm(p[0]));D.nE=D.E.map(x=>' '+gdNorm(x));D.nO=D.O.map(x=>' '+gdNorm(x));GD.D=D;return D}).catch(e=>{GD.p=null;throw e});return GD.p}
-async function gdUcis(i){const c=Math.floor(i/500);if(!GD.ch[c])GD.ch[c]=fetchSide('gm/a-'+c+'.json').then(r=>r.json()).catch(e=>{delete GD.ch[c];throw e});return gdDec((await GD.ch[c])[i%500])}
+async function gdLoad(){if(GD.D)return GD.D;if(!GD.p)GD.p=fetchSide('gm/a-idx-5.json').then(r=>r.json()).then(D=>{D.nP=D.P.map(p=>' '+gdNorm(p[0]));D.nE=D.E.map(x=>' '+gdNorm(x));D.nO=D.O.map(x=>' '+gdNorm(x));GD.D=D;return D}).catch(e=>{GD.p=null;throw e});return GD.p}
+async function gdUcis(i){const c=Math.floor(i/500);if(!GD.ch[c])GD.ch[c]=fetchSide('gm/a-'+(c==65?'65-2':c)+'.json').then(r=>r.json()).catch(e=>{delete GD.ch[c];throw e});return gdDec((await GD.ch[c])[i%500])}
 function gdDec(s){const g=new Chess(),N=GDA.length-3,U=[],S=[];g.setFen(STARTFEN);for(let k=0;k<s.length;k++){let x=GDA.indexOf(s[k]);if(x>=N)x=N+(x-N)*N+GDA.indexOf(s[++k]);const L=g.legal().map(m=>[xKey(m),m]).sort((a,b)=>a[0]<b[0]?-1:1),q=L[x];if(!q)throw new Error('bad move');U.push(q[0]);S.push(g.san(q[1]));g.push(q[1])}return {ucis:U,sans:S}}
 const gdNum=g=>g>=1000?'Round '+Math.floor(g/1000)+', game '+g%1000:g>100?'Tiebreak game '+(g-100):g>0?'Game '+g:g<0?'Round '+-g:'';
 const gdDate=d=>new Date(Date.UTC(2025,0,1+Math.floor(d))).toISOString().slice(0,d%1?4:10),gdRes=r=>r==1?'1-0':r==2?'0-1':'½-½';

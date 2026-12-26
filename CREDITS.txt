@@ -19,4 +19,4 @@ maia/maia3-23m.onnx  Maia-3 23M, CSSLab (github.com/CSSLab/maia3), AGPL-3.0; ONN
 maia/ort*  ONNX Runtime Web 1.31.1, Microsoft (github.com/microsoft/onnxruntime), MIT
 index.html (ANDEEP)  Stockfish evaluations of early positions, from the Lichess analysis database (database.lichess.org), public domain, CC0
 gm/*.json  30,000 tournament games from January to November 2026, from the Lichess broadcasts (database.lichess.org), CC BY-SA 4.0; selected, player names tidied and packed into a compact format, shared under the same licence
-gm/a-60.json to a-65.json  2,947 World Championship games, 1886 to 2024 (moves, players, dates and results), from PGN Mentor (www.pgnmentor.com)
+gm/a-60.json to a-65-2.json  World Championship games, 1886 to 2024 (moves, players, dates and results), from PGN Mentor (www.pgnmentor.com); the 2023 tiebreak and games 7 to 13 of 2026 from the Lichess broadcasts (lichess.org/broadcast), CC BY-SA 4.0
