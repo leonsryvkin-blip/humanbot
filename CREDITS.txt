@@ -17,3 +17,6 @@ maia1/*.pb.gz  Maia-1 nets, CSSLab (github.com/CSSLab/maia-chess), GPL-3.0
 maia/maia2-rapid.onnx  Maia-2 rapid, CSSLab (github.com/CSSLab/maia2), MIT, Copyright notice in maia/LICENSE-maia2.txt; weights from huggingface.co/shermansiu/maia2-rapid, converted to ONNX with 8/16-bit weights
 maia/maia3-23m.onnx  Maia-3 23M, CSSLab (github.com/CSSLab/maia3), AGPL-3.0; ONNX fp16 version from huggingface.co/bqrio/maia3-onnx
 maia/ort*  ONNX Runtime Web 1.31.1, Microsoft (github.com/microsoft/onnxruntime), MIT
+index.html (ANDEEP)  Stockfish evaluations of early positions, from the Lichess analysis database (database.lichess.org), public domain, CC0
+gm/*.json  30,000 tournament games from January to November 2026, from the Lichess broadcasts (database.lichess.org), CC BY-SA 4.0; selected, player names tidied and packed into a compact format, shared under the same licence
+gm/a-60.json to a-65.json  2,947 World Championship games, 1886 to 2024 (moves, players, dates and results), from PGN Mentor (www.pgnmentor.com)
